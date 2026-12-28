@@ -138,15 +138,18 @@
 
     <div class="byo-box hide" id="byoBox">
       <div class="row">
-        <div class="title">🔒 Private Company Manuals (Device-Only)</div>
-        <div style="display:flex; gap:6px;">
-          <input type="file" id="packFileInput" accept=".json,application/json" class="hide" />
-          <button class="btn btn-indigo btn-sm" id="btnImportPack">Load Private Pack (.json)</button>
-          <button class="btn btn-ghost btn-sm hide" id="btnClearPack">Clear</button>
-        </div>
+        <div class="title">🔒 Private Manuals (AES-256 Passcode Protected)</div>
+        <button class="btn btn-ghost btn-sm hide" id="btnClearPack">Lock &amp; Clear</button>
+      </div>
+      <div class="row" id="passcodeRow" style="margin-top:8px;">
+        <input type="password" id="passcodeInput" placeholder="Enter your passcode" autocomplete="current-password"
+          style="flex:1; min-width:160px; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:#0b1220; color:var(--text); font-size:13px;" />
+        <button class="btn btn-indigo btn-sm" id="btnUnlockPack">Unlock Manuals</button>
+        <input type="file" id="packFileInput" accept=".json,application/json" class="hide" />
+        <button class="btn btn-ghost btn-sm" id="btnImportPack" title="Or import a local JSON file">.json</button>
       </div>
       <div class="note" id="byoStatus">
-        Stays 100% in your browser's local storage — never uploaded or committed to GitHub. Load your private JSON pack to fill Airline Initial &amp; Captain Upgrade with your own manuals.
+        Enter your passcode to decrypt your private Airline Initial &amp; Captain Upgrade manuals locally in your browser (AES-256-GCM).
       </div>
     </div>
 
@@ -299,13 +302,13 @@ function renderHome(){
     if (PRIVATE_PACK && PRIVATE_PACK.tracks){
       const initN = (PRIVATE_PACK.tracks['airline-initial']||[]).reduce((a,s)=>a+s.questions.length,0);
       const upgN  = (PRIVATE_PACK.tracks['captain-upgrade']||[]).reduce((a,s)=>a+s.questions.length,0);
-      $('byoStatus').textContent = `Loaded "${PRIVATE_PACK.packName || 'Private Pack'}" locally on this device (${initN} Airline Initial Qs · ${upgN} Captain Upgrade Qs). Zero cloud upload.`;
+      $('byoStatus').textContent = `Unlocked locally on this device: ${initN} Airline Initial Qs · ${upgN} Captain Upgrade Qs. Tap Lock & Clear anytime.`;
       $('btnClearPack').classList.remove('hide');
-      $('btnImportPack').textContent = 'Replace Pack (.json)';
+      $('passcodeRow').classList.add('hide');
     } else {
-      $('byoStatus').textContent = "Stays 100% in your browser's local storage — never uploaded or committed to GitHub. Tap Load Private Pack and pick your private JSON file to unlock your manuals.";
+      $('byoStatus').textContent = "Enter your passcode to decrypt your private Airline Initial & Captain Upgrade manuals locally in your browser (AES-256-GCM).";
       $('btnClearPack').classList.add('hide');
-      $('btnImportPack').textContent = 'Load Private Pack (.json)';
+      $('passcodeRow').classList.remove('hide');
     }
   }
 
@@ -446,6 +449,51 @@ $('speedBtns').onclick = e => {
   SPEECH_RATE = parseFloat(b.dataset.rate);
   $('speedBtns').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
 };
+
+// Passcode Unlock (PBKDF2-SHA256 + AES-256-GCM in browser Web Crypto)
+function b64ToBytes(b64){
+  const bin = atob(b64);
+  const arr = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+  return arr;
+}
+async function unlockWithPasscode(){
+  const pw = ($('passcodeInput').value || '').trim();
+  if (!pw) return;
+  const btn = $('btnUnlockPack');
+  btn.disabled = true; btn.textContent = 'Unlocking…';
+  try {
+    const enc = await fetch('./data/private-pack.enc.json').then(r => {
+      if (!r.ok) throw new Error('Encrypted pack not found');
+      return r.json();
+    });
+    const encUtf8 = new TextEncoder().encode(pw);
+    const baseKey = await crypto.subtle.importKey('raw', encUtf8, 'PBKDF2', false, ['deriveKey']);
+    const aesKey = await crypto.subtle.deriveKey(
+      { name: 'PBKDF2', salt: b64ToBytes(enc.salt), iterations: enc.iterations || 300000, hash: 'SHA-256' },
+      baseKey,
+      { name: 'AES-GCM', length: 256 },
+      false,
+      ['decrypt']
+    );
+    const ptBuf = await crypto.subtle.decrypt(
+      { name: 'AES-GCM', iv: b64ToBytes(enc.iv) },
+      aesKey,
+      b64ToBytes(enc.ct)
+    );
+    const parsed = JSON.parse(new TextDecoder().decode(ptBuf));
+    if (!parsed || !parsed.tracks) throw new Error('Invalid decrypted pack');
+    $('passcodeInput').value = '';
+    savePrivatePack(parsed);
+    renderHome();
+  } catch (err) {
+    $('byoStatus').textContent = 'Incorrect passcode (or decryption failed). Please try again.';
+  } finally {
+    btn.disabled = false; btn.textContent = 'Unlock Manuals';
+  }
+}
+$('btnUnlockPack').onclick = unlockWithPasscode;
+$('passcodeInput').addEventListener('keydown', e => { if (e.key === 'Enter') unlockWithPasscode(); });
 
 // Private Pack Import / Clear
 $('btnImportPack').onclick = () => $('packFileInput').click();
