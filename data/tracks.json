@@ -1,0 +1,603 @@
+{
+  "tabs": [
+    {
+      "id": "pstar",
+      "label": "PSTAR",
+      "subtitle": "Pre-Solo Air Regs (TP 11919) \u00b7 Free",
+      "privateSupported": false
+    },
+    {
+      "id": "roca",
+      "label": "ROC-A",
+      "subtitle": "Restricted Operator Certificate (Aeronautical)",
+      "privateSupported": false
+    },
+    {
+      "id": "ppl",
+      "label": "PPL",
+      "subtitle": "Private Pilot Licence (PPAER)",
+      "privateSupported": false
+    },
+    {
+      "id": "cpl",
+      "label": "CPL",
+      "subtitle": "Commercial Pilot Licence (CPAER)",
+      "privateSupported": false
+    },
+    {
+      "id": "inrat",
+      "label": "INRAT",
+      "subtitle": "Instrument Rating (Group 1 / 3)",
+      "privateSupported": false
+    },
+    {
+      "id": "iatra",
+      "label": "IATRA",
+      "subtitle": "Two-Crew Aeroplane (704 / 705)",
+      "privateSupported": false
+    },
+    {
+      "id": "atpl",
+      "label": "ATPL",
+      "subtitle": "Airline Transport (SAMRA / SARON)",
+      "privateSupported": false
+    },
+    {
+      "id": "airline-initial",
+      "label": "Airline Initial",
+      "subtitle": "705 Type / Systems / SOPs \u00b7 BYO Private Manuals",
+      "privateSupported": true
+    },
+    {
+      "id": "captain-upgrade",
+      "label": "Captain Upgrade",
+      "subtitle": "PIC Authority / COM / CBA \u00b7 BYO Private Manuals",
+      "privateSupported": true
+    }
+  ],
+  "sectionsByTrack": {
+    "pstar": [
+      {
+        "id": "pstar-01",
+        "code": "PSTAR Section 1",
+        "title": "Collision Avoidance & Right of Way",
+        "minutes": 4,
+        "audioScript": "Welcome to PSTAR Section 1: Collision Avoidance and Right of Way, straight from CAR 602.19 and TC AIM RAC 1.8. First rule: right of way never beats safety. Even when you have right of way, if there is any risk of collision, you must take action to avoid it, and you always give way to an aircraft in an emergency. When two aircraft converge at roughly the same altitude, the aircraft with the other on its right gives way\u2014unless a category priority applies. Think least manoeuvrable first: balloons have priority over gliders, gliders over airships, and all three over power-driven heavier-than-air aircraft. Power-driven aircraft also give way to any aircraft towing gliders, towing objects, or carrying a slung load. If two balloons converge at different altitudes, the higher balloon gives way to the lower one. Head-on? Both pilots alter heading to the right. Overtaking? The aircraft being overtaken has right of way; the overtaking aircraft alters heading to the right and stays clear until completely passed. Finally, any aircraft in flight or on the surface gives way to an aircraft landing or about to land, and on approach, the higher aircraft gives way to the lower\u2014though the lower aircraft cannot cut in front of or overtake a higher aircraft in the final stages of approach. Ready for four quick drills?",
+        "bullets": [
+          "Safety overrides right of way: even with right of way, take avoiding action if there is any collision risk, and always give way to an aircraft in an emergency (CAR 602.19(1)).",
+          "Converging at the same altitude: give way to the aircraft on your right, except power-driven heavier-than-air gives way to airships, gliders, balloons, and aircraft towing or carrying a slung load (CAR 602.19(2)).",
+          "Head-on and overtaking: both aircraft alter heading to the right when approaching head-on; an overtaking aircraft alters heading to the right until entirely passed and clear (CAR 602.19(5)-(6)).",
+          "Landing priority: aircraft in flight or on the surface give way to aircraft landing or about to land; higher approaching aircraft give way to lower, but a lower aircraft may not overtake or cut in front of a higher aircraft on final (CAR 602.19(7)-(9)).",
+          "Why it matters: Before your first solo, right-of-way rules must be automatic\u2014hesitating for two seconds in a busy circuit or converging VFR corridor is how mid-airs happen."
+        ],
+        "citations": [
+          "CAR 602.19 (TC AIM RAC 1.8, Oct 1, 2026)",
+          "CAR 602.20 (TC AIM RAC 1.8, Oct 1, 2026)",
+          "CAR 602.21 (TC AIM RAC 1.8, Oct 1, 2026)"
+        ],
+        "questions": [
+          {
+            "id": "pstar-01-q1",
+            "prompt": "Two power-driven aeroplanes are converging at approximately the same altitude with a risk of collision. Which aircraft must give way?",
+            "options": [
+              "The aircraft that has the other on its right.",
+              "The aircraft that has the other on its left.",
+              "The faster aircraft, regardless of relative position.",
+              "Both aircraft must alter heading to the left."
+            ],
+            "answerIdx": 0,
+            "explanation": "Under CAR 602.19(2), when two aircraft of the same category converge at approximately the same altitude, the pilot-in-command of the aircraft that has the other on its right shall give way.",
+            "sourceRef": "CAR 602.19(2); TC AIM RAC 1.8 (Oct 1, 2026)"
+          },
+          {
+            "id": "pstar-01-q2",
+            "prompt": "You are flying a single-engine aeroplane and converge at the same altitude with a towplane towing a glider on your left. Who has the right of way?",
+            "options": [
+              "You do, because the other aircraft is on your left.",
+              "The towplane towing the glider has the right of way.",
+              "Neither; both must climb 500 feet.",
+              "You do, because both aircraft are power-driven."
+            ],
+            "answerIdx": 1,
+            "explanation": "CAR 602.19(2)(d) requires a power-driven aircraft to give way to aircraft seen to be towing gliders or other objects or carrying a slung load, even when that aircraft is on your left.",
+            "sourceRef": "CAR 602.19(2)(d); TC AIM RAC 1.8 (Oct 1, 2026)"
+          },
+          {
+            "id": "pstar-01-q3",
+            "prompt": "While climbing en route, you are overtaking a slower aircraft ahead of you. What action must you take?",
+            "options": [
+              "Climb above it and pass directly overhead.",
+              "Alter heading to the left until abeam the other aircraft.",
+              "Alter heading to the right and remain clear until entirely passed.",
+              "Maintain heading because a climbing aircraft has right of way."
+            ],
+            "answerIdx": 2,
+            "explanation": "Under CAR 602.19(6), the aircraft being overtaken has the right of way. The overtaking aircraft\u2014whether climbing, descending, or level\u2014must alter heading to the right and stay clear until entirely passed and clear.",
+            "sourceRef": "CAR 602.19(6); TC AIM RAC 1.8 (Oct 1, 2026)"
+          },
+          {
+            "id": "pstar-01-q4",
+            "prompt": "Two aircraft are approaching an aerodrome to land. The higher aircraft must give way to the lower, EXCEPT the lower aircraft may not:",
+            "options": [
+              "Reduce airspeed below normal circuit speed.",
+              "Overtake or cut in front of a higher aircraft in the final stages of an approach to land.",
+              "Make a radio call on the aerodrome frequency.",
+              "Fly a left-hand circuit."
+            ],
+            "answerIdx": 1,
+            "explanation": "CAR 602.19(8)-(9) states that while a higher approaching aircraft gives way to a lower one, the lower aircraft shall not overtake or cut in front of a higher aircraft that is in the final stages of an approach to land.",
+            "sourceRef": "CAR 602.19(8)-(9); TC AIM RAC 1.8 (Oct 1, 2026)"
+          }
+        ]
+      },
+      {
+        "id": "pstar-02",
+        "code": "PSTAR Section 2",
+        "title": "Visual Signals & Tower Light Gun",
+        "minutes": 4,
+        "audioScript": "Welcome to PSTAR Section 2: Visual Signals from TC AIM RAC 4.2.11 and 4.4.7. If your radio fails at a controlled airport, the tower talks to you with a light gun. Lock in the ground signals first: steady green means cleared for takeoff; a series of green flashes means cleared to taxi; steady red means stop\u2014and wait for a further clearance before moving; a series of red flashes means taxi clear of the landing area or runway in use; and a flashing white light means return to your starting point on the aerodrome. Now in flight: steady green means cleared to land; a series of green flashes means return for landing, which will be followed at the proper time by a steady green light; steady red means give way to other aircraft and continue circling; and a series of red flashes means aerodrome unsafe, do not land. How do you acknowledge? On the ground by day, move your rudder or ailerons fully at least three times in succession\u2014or taxi to the authorized position. In flight, rock your wings distinctly by day, or give a single flash of your landing light at night. Let's drill it.",
+        "bullets": [
+          "On the ground (RAC 4.2.11, Table 4.2): Steady green = cleared for takeoff; flashing green = cleared to taxi; steady red = stop; flashing red = taxi clear of landing area/runway; flashing white = return to starting point.",
+          "In flight (RAC 4.4.7, Table 4.3): Steady green = cleared to land; flashing green = return for landing (followed by steady green); steady red = give way and continue circling; flashing red = aerodrome unsafe, do not land.",
+          "Acknowledgement on the ground by day: full movement of rudder or ailerons at least three times in succession, or taxiing to the authorized position (RAC 4.2.11).",
+          "Acknowledgement in flight: distinct rocking of the aircraft (wings), or at night a single flash of a landing light (RAC 4.4.7).",
+          "Why it matters: A dead comm radio in a Class C or D control zone is a classic student-pilot surprise\u2014knowing every light-gun signal cold keeps you calm and legal."
+        ],
+        "citations": [
+          "TC AIM RAC 4.2.11, Table 4.2 (Oct 1, 2026)",
+          "TC AIM RAC 4.4.7, Table 4.3 (Oct 1, 2026)"
+        ],
+        "questions": [
+          {
+            "id": "pstar-02-q1",
+            "prompt": "While taxiing without a functioning radio at a controlled aerodrome, the tower directs a series of red flashes at your aircraft. What does this mean?",
+            "options": [
+              "Stop immediately and hold your current position.",
+              "Taxi clear of the landing area or runway in use.",
+              "Return to your starting point on the aerodrome.",
+              "Cleared to cross the active runway."
+            ],
+            "answerIdx": 1,
+            "explanation": "Per TC AIM RAC 4.2.11 (Table 4.2), a series of red flashes directed at an aircraft on the ground means taxi clear of the landing area or runway in use. Steady red means stop, and flashing white means return to starting point.",
+            "sourceRef": "TC AIM RAC 4.2.11, Table 4.2 (Oct 1, 2026)"
+          },
+          {
+            "id": "pstar-02-q2",
+            "prompt": "In flight with a radio failure, you receive a series of green flashes from the control tower. What should you do?",
+            "options": [
+              "Land immediately on the runway in use.",
+              "Give way to other aircraft and continue circling.",
+              "Return for landing and watch for a steady green light at the proper time.",
+              "Divert immediately because the aerodrome is unsafe."
+            ],
+            "answerIdx": 2,
+            "explanation": "Per TC AIM RAC 4.4.7 (Table 4.3), a series of green flashes in flight means return for landing, and shall be followed at the proper time by a steady green light (cleared to land).",
+            "sourceRef": "TC AIM RAC 4.4.7, Table 4.3 (Oct 1, 2026)"
+          },
+          {
+            "id": "pstar-02-q3",
+            "prompt": "During daylight hours on the manoeuvring area, how should a pilot acknowledge a visual light signal from the tower if not yet taxiing to the authorized position?",
+            "options": [
+              "Flash the landing light three times.",
+              "Full movement of rudder or ailerons at least three times in succession.",
+              "Run the engine up to 2,000 RPM briefly.",
+              "Turn off the beacon light."
+            ],
+            "answerIdx": 1,
+            "explanation": "TC AIM RAC 4.2.11 states that by day on the ground, a pilot acknowledges visual signals by full movement of rudder or ailerons, whichever is seen most easily, repeated at least three times in succession (or by taxiing to the authorized position).",
+            "sourceRef": "TC AIM RAC 4.2.11 (Oct 1, 2026)"
+          },
+          {
+            "id": "pstar-02-q4",
+            "prompt": "At night in flight, how do you acknowledge a visual light signal from the control tower?",
+            "options": [
+              "A single flash of a landing light.",
+              "Turning navigation lights off for 5 seconds.",
+              "Three rapid flashes of the strobe lights.",
+              "A 360-degree turn to the right."
+            ],
+            "answerIdx": 0,
+            "explanation": "TC AIM RAC 4.4.7 specifies that in flight, visual signals may be acknowledged by distinct rocking of the aircraft, or at night by a single flash of a landing light.",
+            "sourceRef": "TC AIM RAC 4.4.7 (Oct 1, 2026)"
+          }
+        ]
+      },
+      {
+        "id": "pstar-03",
+        "code": "PSTAR Section 3",
+        "title": "Communications, MF/ATF & En-Route Monitoring",
+        "minutes": 4,
+        "audioScript": "Welcome to PSTAR Section 3: Communications at Uncontrolled Aerodromes and En-Route Monitoring, from TC AIM RAC 4.5.5 through 4.5.7 and CAR 602.97 to 602.103. When flying VFR en route in uncontrolled airspace or on an airway and not talking on an MF or ATF, continuously monitor 126.7 megahertz. At an uncontrolled aerodrome with an Aerodrome Traffic Frequency\u2014an ATF\u2014the frequency is normally the UNICOM, or 123.2 megahertz where no UNICOM exists. If you are arriving at or flying through a Mandatory Frequency area, you must maintain a listening watch and report before entering\u2014at least five minutes prior where circumstances permit\u2014giving your position, altitude, and intentions. On departure from an MF area, report intentions before entering the manoeuvring area and again before moving onto the takeoff surface; if delayed, broadcast the delay and rebroadcast before moving onto the runway. And if you call a ground station and get no reply, switch to broadcast format\u2014calling aerodrome Traffic\u2014until two-way contact is established. Let's test those calls.",
+        "bullets": [
+          "En-route VFR monitoring: continuously monitor 126.7 MHz when in uncontrolled airspace or on an airway and not communicating on an MF or ATF (TC AIM RAC 4.5.6 NOTE; RAC 4.2.9).",
+          "ATF frequency: normally the UNICOM frequency where one exists, or 123.2 MHz where no UNICOM exists (TC AIM RAC 4.5.5).",
+          "MF arrival / transit timing: report before entering the MF area\u2014at least 5 minutes prior where circumstances permit\u2014giving position, altitude, and intentions, and report clear when exiting (CAR 602.101, 602.103; TC AIM RAC 4.5.7).",
+          "No reply on directed call: switch to broadcast format ('[Aerodrome] Traffic') unless two-way contact is later established with the ground station or vehicle operator (TC AIM RAC 4.5.6).",
+          "Why it matters: Most Canadian student solo flying happens at uncontrolled MF/ATF aerodromes\u2014crisp, timely calls keep you predictable to every other airplane in the circuit."
+        ],
+        "citations": [
+          "TC AIM RAC 4.5.5, 4.5.6, 4.5.7 (Oct 1, 2026)",
+          "CAR 602.97, 602.99, 602.100, 602.101, 602.103",
+          "TC AIM RAC 4.2.9 (Oct 1, 2026)"
+        ],
+        "questions": [
+          {
+            "id": "pstar-03-q1",
+            "prompt": "When operating VFR en route in uncontrolled airspace and not communicating on an MF or ATF, which frequency should you continuously monitor?",
+            "options": [
+              "121.5 MHz",
+              "123.2 MHz",
+              "126.7 MHz",
+              "122.8 MHz"
+            ],
+            "answerIdx": 2,
+            "explanation": "TC AIM RAC 4.5.6 (NOTE) and RAC 4.2.9 state that pilots operating VFR en route in uncontrolled airspace or VFR on an airway should continuously monitor 126.7 MHz when not communicating on the MF or ATF.",
+            "sourceRef": "TC AIM RAC 4.5.6 NOTE; RAC 4.2.9 (Oct 1, 2026)"
+          },
+          {
+            "id": "pstar-03-q2",
+            "prompt": "At an uncontrolled aerodrome where an ATF is designated and no UNICOM exists, what is the normal ATF frequency?",
+            "options": [
+              "123.2 MHz",
+              "126.7 MHz",
+              "122.75 MHz",
+              "121.5 MHz"
+            ],
+            "answerIdx": 0,
+            "explanation": "Per TC AIM RAC 4.5.5, the ATF will normally be the frequency of the UNICOM where one exists, or 123.2 MHz where a UNICOM does not exist.",
+            "sourceRef": "TC AIM RAC 4.5.5 (Oct 1, 2026)"
+          },
+          {
+            "id": "pstar-03-q3",
+            "prompt": "When flying through an MF area under VFR, when should you make your initial report (where circumstances permit)?",
+            "options": [
+              "At least 10 minutes before entering the MF area.",
+              "At least 5 minutes before entering the MF area, giving position, altitude, and intentions.",
+              "Immediately after crossing the 5 NM boundary.",
+              "Only if other aircraft are heard on the frequency."
+            ],
+            "answerIdx": 1,
+            "explanation": "Under CAR 602.103 and TC AIM RAC 4.5.7(f), a pilot flying through an MF area must report before entering\u2014and where circumstances permit, at least 5 minutes prior\u2014giving position, altitude, and intentions, and report when clear.",
+            "sourceRef": "CAR 602.103; TC AIM RAC 4.5.7(f) (Oct 1, 2026)"
+          },
+          {
+            "id": "pstar-03-q4",
+            "prompt": "You make a directed call to a ground station on an MF or ATF and receive no acknowledgement. What should you do next?",
+            "options": [
+              "Switch to 121.5 MHz and repeat the call.",
+              "Make subsequent reports in the broadcast format ('[Aerodrome] Traffic') unless two-way contact is later established.",
+              "Remain silent until on final approach.",
+              "Abort the flight immediately because no ground station replied."
+            ],
+            "answerIdx": 1,
+            "explanation": "Per TC AIM RAC 4.5.6, if there is no acknowledgement of a directed transmission to a ground station or vehicle operator, reports shall be made in the broadcast format unless two-way contact is subsequently established.",
+            "sourceRef": "TC AIM RAC 4.5.6 (Oct 1, 2026)"
+          }
+        ]
+      },
+      {
+        "id": "pstar-04",
+        "code": "Section 4",
+        "title": "Aerodromes & Uncontrolled Circuits",
+        "minutes": 3,
+        "audioScript": "PSTAR Section 4 covers Aerodromes and Uncontrolled Circuits from CAR 602.96 and TC AIM RAC 4.5. Unless specified otherwise in the Canada Flight Supplement, all circuits are LEFT-HAND at 1,000 feet AGL. At an uncontrolled aerodrome, never join straight onto base or final if you can safely fly the standard circuit; join mid-downwind at circuit altitude, or cross overhead at least 500 feet above circuit altitude before descending on the non-active side. Always verify Mandatory Frequency (MF) versus Aerodrome Traffic Frequency (ATF) in the CFS \u2014 MF requires two-way radio communication within the specified radius, typically 5 NM.",
+        "bullets": [
+          "Standard circuit: LEFT-HAND turns at 1,000 ft AGL (unless CFS specifies right-hand).",
+          "Uncontrolled join: cross overhead \u2265500 ft above circuit altitude, descend on dead side, join mid-downwind.",
+          "MF (Mandatory Frequency): 2-way radio required (typically 5 NM / 3,000 ft AGL).",
+          "ATF (Aerodrome Traffic Frequency): broadcast intentions; no ground station required."
+        ],
+        "citations": [
+          "CAR 602.96\u2013602.104",
+          "TC AIM RAC 4.5.2"
+        ],
+        "questions": [
+          {
+            "id": "q4-1",
+            "prompt": "Unless otherwise specified in the Canada Flight Supplement (CFS), all turns in an aerodrome traffic circuit must be made to the:",
+            "options": [
+              "Right at 1,000 ft AGL",
+              "Left at 1,000 ft AGL",
+              "Left at 500 ft AGL",
+              "Right at 1,500 ft AGL"
+            ],
+            "answerIdx": 1,
+            "explanation": "CAR 602.96(3)(c) requires all turns to be made to the left unless a right-hand circuit is published in the CFS.",
+            "sourceRef": "CAR 602.96(3)(c) \u00b7 TP 11919 Sec 4"
+          },
+          {
+            "id": "q4-2",
+            "prompt": "When approaching an uncontrolled aerodrome to join the circuit from the opposite side, you should cross overhead at least:",
+            "options": [
+              "At circuit altitude (1,000 ft AGL)",
+              "500 feet above circuit altitude",
+              "1,500 feet above circuit altitude",
+              "200 feet above circuit altitude"
+            ],
+            "answerIdx": 1,
+            "explanation": "Cross overhead at least 500 ft above circuit altitude (1,500 ft AGL standard), observe wind and traffic, then descend on the non-active side to join mid-downwind.",
+            "sourceRef": "TC AIM RAC 4.5.2 \u00b7 TP 11919 Sec 4"
+          },
+          {
+            "id": "q4-3",
+            "prompt": "A white 'X' painted on a runway threshold indicates:",
+            "options": [
+              "Displaced threshold \u2014 available for takeoff only",
+              "Runway is closed",
+              "Helicopter landing pad",
+              "Glider operations in progress"
+            ],
+            "answerIdx": 1,
+            "explanation": "A white X (or yellow X on taxiways) indicates a closed runway or maneuvering area \u2014 do not land or taxi on it.",
+            "sourceRef": "TC AIM AGA 5.4 \u00b7 TP 11919 Sec 4"
+          }
+        ]
+      }
+    ],
+    "roca": [
+      {
+        "id": "roca-01",
+        "code": "Module 1",
+        "title": "Phonetics, Readability & Priority Calls",
+        "minutes": 2,
+        "audioScript": "ROC-A Module 1: Remember the readability scale from 1 to 5. 1 is unreadable, 2 is readable now and then, 3 is readable with difficulty, 4 is readable, and 5 is perfectly readable. Distress calls using MAYDAY always have absolute priority over every other transmission, followed by urgency calls using PAN-PAN.",
+        "bullets": [
+          "Readability scale: 1 (Unreadable) to 5 (Perfectly readable).",
+          "Priority order: Distress (MAYDAY) > Urgency (PAN-PAN) > ATC clearances > Flight safety.",
+          "Emergency VHF frequency: 121.5 MHz."
+        ],
+        "citations": [
+          "ISED RIC-21 (ROC-A Study Guide)",
+          "TC AIM COM 5.10"
+        ],
+        "questions": [
+          {
+            "id": "roca-q1",
+            "prompt": "On the aeronautical radio readability scale, what does 'Readability 3' mean?",
+            "options": [
+              "Unreadable",
+              "Readable now and then",
+              "Readable, but with difficulty",
+              "Perfectly readable"
+            ],
+            "answerIdx": 2,
+            "explanation": "Readability 3 means 'Readable, but with difficulty' per ISED RIC-21.",
+            "sourceRef": "ISED RIC-21 \u00b7 ROC-A"
+          }
+        ]
+      }
+    ],
+    "ppl": [
+      {
+        "id": "ppl-01",
+        "code": "Module 1",
+        "title": "VFR Weather Minima & Airspace (CAR 602.114)",
+        "minutes": 3,
+        "audioScript": "PPL Module 1: VFR weather minima in controlled airspace under CAR 602.114 require 3 statute miles flight visibility, 500 feet vertical distance from cloud, and 1 mile horizontal distance from cloud. In uncontrolled airspace below 1,000 feet AGL by day, you need 2 miles flight visibility and clear of cloud.",
+        "bullets": [
+          "Controlled airspace VFR: 3 SM vis \u00b7 500 ft vertical \u00b7 1 SM horizontal from cloud (CAR 602.114).",
+          "Uncontrolled <1,000 ft AGL (Day): 2 SM vis \u00b7 clear of cloud (CAR 602.115).",
+          "Day VFR fuel reserve: destination + 30 min normal cruise (CAR 602.88)."
+        ],
+        "citations": [
+          "CAR 602.114 / 602.115",
+          "CAR 602.88"
+        ],
+        "questions": [
+          {
+            "id": "ppl-q1",
+            "prompt": "What are the minimum VFR flight visibility and cloud clearance requirements in controlled airspace (other than a control zone)?",
+            "options": [
+              "1 SM vis, clear of cloud",
+              "2 SM vis, 500 ft below cloud",
+              "3 SM vis, 500 ft vertical and 1 SM horizontal from cloud",
+              "5 SM vis, 1,000 ft vertical from cloud"
+            ],
+            "answerIdx": 2,
+            "explanation": "CAR 602.114 requires at least 3 SM flight visibility, 500 ft vertical, and 1 SM horizontal distance from cloud in controlled airspace.",
+            "sourceRef": "CAR 602.114 \u00b7 TP 12880 (PPL)"
+          }
+        ]
+      }
+    ],
+    "cpl": [
+      {
+        "id": "cpl-01",
+        "code": "Module 1",
+        "title": "Commercial Privileges & CAR 703/704 Basics",
+        "minutes": 3,
+        "audioScript": "CPL Module 1: A Canadian Commercial Pilot Licence allows you to act as PIC of a single-pilot commercial aeroplane and co-pilot of any aeroplane requiring two crew, subject to ratings and operator PPC.",
+        "bullets": [
+          "Category 1 medical required for CPL privileges (CAR 404.04).",
+          "Night VFR fuel reserve: destination + 45 min normal cruise (CAR 602.88).",
+          "703 Air Taxi: \u22649 passenger seats; 704 Commuter: 10\u201319 passenger seats."
+        ],
+        "citations": [
+          "CAR 401.30",
+          "CAR 602.88",
+          "CAR 703/704"
+        ],
+        "questions": [
+          {
+            "id": "cpl-q1",
+            "prompt": "Under CAR 602.88, what is the minimum VFR fuel reserve required for a NIGHT flight in an aeroplane?",
+            "options": [
+              "30 minutes at normal cruising speed",
+              "45 minutes at normal cruising speed",
+              "60 minutes at holding speed",
+              "15 minutes at normal cruising speed"
+            ],
+            "answerIdx": 1,
+            "explanation": "CAR 602.88(3)(a)(ii) requires enough fuel to fly to the destination and thereafter for 45 minutes at normal cruising speed for night VFR.",
+            "sourceRef": "CAR 602.88(3) \u00b7 TP 12881 (CPL)"
+          }
+        ]
+      }
+    ],
+    "inrat": [
+      {
+        "id": "inrat-01",
+        "code": "Module 1",
+        "title": "IFR Alternate Minima & Approach Ban (CAR 602.122)",
+        "minutes": 3,
+        "audioScript": "INRAT Module 1: Standard IFR alternate weather minima for a precision approach are 600 feet ceiling and 2 statute miles visibility; for a non-precision approach, 800 feet and 2 miles. Remember the commercial approach ban applies when reported RVR is below the published minimum in the CAP.",
+        "bullets": [
+          "Standard Alternate Minima: Precision 600-2 \u00b7 Non-Precision 800-2 (CAP GEN).",
+          "IFR Fuel: Destination + Alternate (if required) + 45 min normal cruise (CAR 602.88).",
+          "6-6-6 / IPC currency rules under CAR 401.05."
+        ],
+        "citations": [
+          "CAP GEN Alternate Minima",
+          "CAR 602.88",
+          "CAR 602.128"
+        ],
+        "questions": [
+          {
+            "id": "inrat-q1",
+            "prompt": "What are the standard IFR alternate weather minima for an aerodrome served by a single usable precision (ILS) approach?",
+            "options": [
+              "400 ft ceiling and 1 SM visibility",
+              "600 ft ceiling and 2 SM visibility",
+              "800 ft ceiling and 2 SM visibility",
+              "1,000 ft ceiling and 3 SM visibility"
+            ],
+            "answerIdx": 1,
+            "explanation": "Per CAP GEN, standard IFR alternate minima for one usable precision approach are 600 ft ceiling and 2 SM visibility (or 300 ft above HAT + 1 SM above landing vis, whichever is greater).",
+            "sourceRef": "CAP GEN \u00b7 TP 691 (INRAT)"
+          }
+        ]
+      }
+    ],
+    "iatra": [
+      {
+        "id": "iatra-01",
+        "code": "Module 1",
+        "title": "High-Altitude Aerodynamics & CAR 704/705 Ops",
+        "minutes": 3,
+        "audioScript": "IATRA Module 1: Above FL180 in the Southern Domestic Airspace, set 29.92 inches of mercury (standard pressure region). Remember Mach buffet margins narrow as altitude increases toward coffin corner.",
+        "bullets": [
+          "Standard Pressure Region: 29.92 inHg at/above FL180 in SDA (TC AIM RAC 8.6).",
+          "RVSM airspace: FL290 to FL410 inclusive (1,000 ft vertical separation).",
+          "CAR 700 Subpart 700 FDP limits apply across 703/704/705."
+        ],
+        "citations": [
+          "TC AIM RAC 8.6",
+          "TC AIM RAC 12.15 (RVSM)"
+        ],
+        "questions": [
+          {
+            "id": "iatra-q1",
+            "prompt": "In Canadian airspace, Reduced Vertical Separation Minimum (RVSM) applies between which flight levels?",
+            "options": [
+              "FL180 to FL410",
+              "FL240 to FL450",
+              "FL290 to FL410 inclusive",
+              "FL280 to FL430"
+            ],
+            "answerIdx": 2,
+            "explanation": "RVSM airspace in Canada extends from FL290 to FL410 inclusive, allowing 1,000 ft vertical separation for approved aircraft.",
+            "sourceRef": "TC AIM RAC 12.15 \u00b7 TP 13524 (IATRA)"
+          }
+        ]
+      }
+    ],
+    "atpl": [
+      {
+        "id": "atpl-01",
+        "code": "Module 1",
+        "title": "SAMRA / SARON \u2014 CARs 705 & Dispatch",
+        "minutes": 3,
+        "audioScript": "ATPL Module 1: Under CAR 705, operational control is shared between the Pilot-in-Command and the Flight Dispatcher under a Type A or B co-authority dispatch system. Both must agree on the operational flight plan before release.",
+        "bullets": [
+          "CAR 705 Co-Authority Dispatch: PIC and Flight Dispatcher share operational control.",
+          "CAR 700.28: Max FDP varies from 9h to 13h based on report time & sectors.",
+          "ATPL minimum hours: 1,500h total including 250h PIC / PICUS (CAR 421.34)."
+        ],
+        "citations": [
+          "CAR 705.20",
+          "CAR 421.34",
+          "CAR 700.28"
+        ],
+        "questions": [
+          {
+            "id": "atpl-q1",
+            "prompt": "Under CAR 421.34, what is the minimum total flight time required for a Canadian Airline Transport Pilot Licence (Aeroplane)?",
+            "options": [
+              "750 hours",
+              "1,000 hours",
+              "1,500 hours",
+              "2,000 hours"
+            ],
+            "answerIdx": 2,
+            "explanation": "CAR 421.34(4) requires a minimum of 1,500 hours total flight time for an ATPL-A.",
+            "sourceRef": "CAR 421.34 \u00b7 TP 690 (SAMRA/SARON)"
+          }
+        ]
+      }
+    ],
+    "airline-initial": [
+      {
+        "id": "init-pub-01",
+        "code": "Sample (Public 705)",
+        "title": "Airline Initial \u2014 Generic 705 SOP & Sterile Cockpit",
+        "minutes": 2,
+        "audioScript": "Airline Initial Training sample module. Load your private manual pack JSON below to unlock your own aircraft systems, AOM, and QRH memory item drills strictly on your device \u2014 zero cloud upload.",
+        "bullets": [
+          "Public placeholder: load your private JSON pack below for your actual AOM / QRH drills.",
+          "100% client-side: private manual packs stay strictly in your phone's localStorage and never touch GitHub."
+        ],
+        "citations": [
+          "CAR 705 Generic",
+          "BYO Private Pack Ready"
+        ],
+        "questions": [
+          {
+            "id": "init-pub-q1",
+            "prompt": "In a generic CAR 705 two-crew cockpit, what is the primary purpose of a sterile flight deck below 10,000 ft?",
+            "options": [
+              "Reduce radio congestion",
+              "Eliminate non-essential tasks and conversation during critical phases of flight",
+              "Save fuel during climb",
+              "Allow cabin crew to enter freely"
+            ],
+            "answerIdx": 1,
+            "explanation": "Sterile flight deck procedures eliminate non-essential conversation and duties during critical phases of flight.",
+            "sourceRef": "CAR 705 Standard SOP"
+          }
+        ]
+      }
+    ],
+    "captain-upgrade": [
+      {
+        "id": "upgr-pub-01",
+        "code": "Sample (Public PIC)",
+        "title": "Captain Upgrade \u2014 PIC Authority & CAR 602.02",
+        "minutes": 2,
+        "audioScript": "Captain Upgrade Training sample module. Load your private manual pack JSON below to unlock your own COM, Collective Agreement, and Captain command drills strictly on your device.",
+        "bullets": [
+          "Public placeholder: load your private JSON pack below for your actual COM / CBA drills.",
+          "CAR 602.02: Final authority and responsibility for the safety of the aircraft rests with the PIC."
+        ],
+        "citations": [
+          "CAR 602.02",
+          "BYO Private Pack Ready"
+        ],
+        "questions": [
+          {
+            "id": "upgr-pub-q1",
+            "prompt": "Under Canadian Aviation Regulations, who holds final authority for the operation and safety of the aircraft?",
+            "options": [
+              "The Flight Dispatcher",
+              "The Chief Pilot",
+              "The Pilot-in-Command (PIC)",
+              "Air Traffic Control"
+            ],
+            "answerIdx": 2,
+            "explanation": "The Pilot-in-Command (PIC) holds final authority and responsibility for the operation and safety of the aircraft and all persons on board.",
+            "sourceRef": "CAR 602.02 \u00b7 Captain Command"
+          }
+        ]
+      }
+    ]
+  }
+}

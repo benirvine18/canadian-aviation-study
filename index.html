@@ -2,317 +2,483 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="theme-color" content="#080f1e" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <title>CanAvStudy — 0 to Airline Captain (PSTAR v1)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>CanAvStudy — 0 to Airline Captain</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <style>
-    :root {
-      --bg: #080f1e; --panel: #101c33; --panel2: #172642; --border: #24385c;
-      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --danger: #ef4444;
+    :root{
+      --bg:#0b1220; --card:#131d31; --card2:#192640; --border:#243454;
+      --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --accent2:#818cf8;
+      --good:#22c55e; --bad:#ef4444; --warn:#f59e0b;
     }
-    * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; background: var(--bg); color: var(--text); }
-    .app { max-width: 540px; margin: 0 auto; padding: 14px 14px 48px; }
-    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
-    .brand { display: flex; align-items: center; gap: 10px; }
-    .mark { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #0284c7, #38bdf8); color: #04101f; font-weight: 900; display: grid; place-items: center; }
-    h1 { margin: 0; font-size: 1.08rem; }
-    .sub { font-size: 0.76rem; color: var(--muted); }
-    .pill { padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; border: 1px solid var(--border); background: var(--panel); }
-    .pill.ok { color: #4ade80; border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.12); }
-    .pill.warn { color: #fbbf24; border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); }
-    .pill.accent { color: #38bdf8; border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.12); }
-    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 15px; margin-top: 12px; }
-    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
-    .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
-    .stat .v { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
-    .stat .k { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
-    .sec-btn { width: 100%; text-align: left; background: var(--panel2); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 12px 14px; margin-top: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-    .sec-btn:hover { border-color: var(--accent); }
-    .btn { background: var(--accent); color: #04101f; border: none; border-radius: 10px; padding: 11px 14px; font-weight: 800; font-size: 0.92rem; cursor: pointer; width: 100%; }
-    .btn-ghost { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-weight: 600; font-size: 0.84rem; cursor: pointer; }
-    .audio-bar { display: flex; align-items: center; gap: 8px; background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
-    ul.bullets { margin: 8px 0; padding-left: 18px; line-height: 1.5; font-size: 0.9rem; }
-    ul.bullets li { margin-bottom: 6px; }
-    .opt-btn { width: 100%; text-align: left; background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 11px; padding: 12px 13px; margin-top: 8px; font-size: 0.9rem; line-height: 1.35; cursor: pointer; display: flex; gap: 10px; align-items: flex-start; }
-    .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
-    .opt-btn.correct { border-color: var(--ok); background: rgba(34,197,94,0.16); }
-    .opt-btn.wrong { border-color: var(--danger); background: rgba(239,68,68,0.16); }
-    .opt-letter { font-weight: 800; color: var(--accent); min-width: 18px; }
-    .explain { margin-top: 12px; padding: 12px; border-radius: 11px; background: var(--panel2); border-left: 3px solid var(--accent); font-size: 0.86rem; line-height: 1.45; }
-    .ladder { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-top: 10px; }
-    .lad-item { flex: 0 0 auto; background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 0.76rem; }
-    .lad-item.active { border-color: var(--accent); background: rgba(56,189,248,0.12); }
-    .view { display: none; }
-    .view.active { display: block; }
-    .footer { margin-top: 20px; font-size: 0.73rem; color: var(--muted); line-height: 1.4; border-top: 1px solid var(--border); padding-top: 10px; }
+    *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+    body{
+      margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
+      background:var(--bg); color:var(--text); line-height:1.45;
+      padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+    }
+    .wrap{max-width:680px; margin:0 auto; padding:12px 14px 48px;}
+    header{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:4px 0 10px;}
+    .brand{display:flex; align-items:center; gap:9px;}
+    .logo{width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,#0284c7,#6366f1); display:grid; place-items:center; font-weight:800; font-size:15px;}
+    h1{margin:0; font-size:16px; letter-spacing:-.2px;}
+    .sub{font-size:11px; color:var(--muted);}
+    .pill{font-size:11px; padding:4px 9px; border-radius:999px; background:var(--card2); border:1px solid var(--border); color:var(--accent); font-weight:600; white-space:nowrap;}
+
+    /* Rating/Exam Tabs */
+    .tabs{
+      display:flex; gap:6px; overflow-x:auto; padding:4px 0 10px; margin-bottom:4px;
+      scrollbar-width:none; -webkit-overflow-scrolling:touch;
+    }
+    .tabs::-webkit-scrollbar{display:none;}
+    .tab{
+      flex:0 0 auto; padding:7px 12px; border-radius:999px; font-size:12px; font-weight:700;
+      background:var(--card); border:1px solid var(--border); color:var(--muted); cursor:pointer;
+    }
+    .tab.active{background:var(--accent); color:#04121d; border-color:var(--accent);}
+    .tab.priv{border-color:#6366f1;}
+    .tab.priv.active{background:linear-gradient(135deg,#38bdf8,#818cf8); color:#04121d; border-color:transparent;}
+
+    .track-banner{
+      background:var(--card); border:1px solid var(--border); border-radius:12px;
+      padding:10px 12px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    }
+    .track-banner h2{margin:0; font-size:14px;}
+    .track-banner .desc{font-size:11.5px; color:var(--muted);}
+
+    /* Private BYO-Manual Box */
+    .byo-box{
+      background:#111c33; border:1px dashed #6366f1; border-radius:12px;
+      padding:11px 12px; margin-bottom:12px;
+    }
+    .byo-box .row{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;}
+    .byo-box .title{font-size:12.5px; font-weight:700; color:#c7d2fe;}
+    .byo-box .note{font-size:11.5px; color:var(--muted); margin-top:4px;}
+
+    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:8px 0 12px;}
+    .stat{background:var(--card); border:1px solid var(--border); border-radius:11px; padding:8px 10px;}
+    .stat .k{font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.4px;}
+    .stat .v{font-size:17px; font-weight:700; margin-top:2px;}
+
+    .card{background:var(--card); border:1px solid var(--border); border-radius:13px; padding:13px; margin-bottom:10px;}
+    .sec-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px;}
+    .sec-code{font-size:11px; color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:.4px;}
+    .sec-title{font-size:14.5px; font-weight:700; margin:2px 0 5px;}
+    .meta{font-size:11.5px; color:var(--muted); display:flex; gap:8px; flex-wrap:wrap;}
+    .badge{font-size:10.5px; padding:2px 7px; border-radius:6px; background:#0f172a; border:1px solid var(--border); color:#cbd5e1;}
+    .badge.done{border-color:rgba(34,197,94,.45); color:#86efac;}
+    .badge.priv{border-color:rgba(129,140,248,.5); color:#c7d2fe;}
+
+    .btn{
+      appearance:none; border:0; border-radius:9px; padding:9px 13px; font-weight:700; font-size:13px;
+      cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+    }
+    .btn-primary{background:var(--accent); color:#04121d;}
+    .btn-indigo{background:linear-gradient(135deg,#38bdf8,#818cf8); color:#04121d;}
+    .btn-ghost{background:var(--card2); color:var(--text); border:1px solid var(--border);}
+    .btn-sm{padding:6px 10px; font-size:12px;}
+    .btn-full{width:100%;}
+
+    .audio-bar{
+      display:flex; align-items:center; gap:7px; flex-wrap:wrap;
+      background:#0e172a; border:1px solid var(--border); border-radius:10px; padding:9px; margin:9px 0;
+    }
+    .speed{margin-left:auto; display:flex; gap:4px;}
+    .speed button{padding:4px 7px; border-radius:6px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer;}
+    .speed button.active{background:var(--accent); color:#04121d; border-color:var(--accent);}
+
+    .bullets{margin:8px 0 10px; padding-left:18px;}
+    .bullets li{margin:5px 0; font-size:13.5px; color:#e2e8f0;}
+    .cites{display:flex; gap:5px; flex-wrap:wrap; margin-top:7px;}
+
+    .q-prog{font-size:11.5px; color:var(--muted); display:flex; justify-content:space-between; margin-bottom:6px;}
+    .q-text{font-size:15px; font-weight:700; margin:4px 0 11px;}
+    .opts{display:grid; gap:7px;}
+    .opt{
+      text-align:left; background:var(--card2); border:1.5px solid var(--border); color:var(--text);
+      padding:10px 11px; border-radius:10px; font-size:13.5px; cursor:pointer; display:flex; gap:9px; align-items:flex-start;
+    }
+    .opt .ltr{font-weight:800; color:var(--accent); min-width:16px;}
+    .opt.correct{border-color:var(--good); background:rgba(34,197,94,.14);}
+    .opt.wrong{border-color:var(--bad); background:rgba(239,68,68,.14);}
+    .opt:disabled{cursor:default; opacity:.95;}
+
+    .explain{margin-top:11px; padding:10px; border-radius:9px; background:#0e172a; border-left:3px solid var(--accent); font-size:12.5px;}
+    .explain .ref{margin-top:5px; font-size:11px; color:var(--accent); font-weight:700;}
+    .nav-row{display:flex; gap:8px; margin-top:11px;}
+    .hide{display:none !important;}
+    .footer-note{text-align:center; font-size:11px; color:var(--muted); margin-top:16px;}
   </style>
 </head>
 <body>
-  <div class="app">
-    <header>
-      <div class="brand">
-        <div class="mark">0→A</div>
-        <div>
-          <h1>CanAvStudy</h1>
-          <div class="sub">0 to Airline Captain · Self-Paced 5-Min Drills</div>
-        </div>
+<div class="wrap">
+  <header>
+    <div class="brand">
+      <div class="logo">CA</div>
+      <div>
+        <h1>CanAvStudy</h1>
+        <div class="sub">0-to-Airline Captain · Offline PWA</div>
       </div>
-      <span id="offlinePill" class="pill ok">Offline Ready</span>
-    </header>
-
-    <!-- HOME VIEW -->
-    <section id="vHome" class="view active">
-      <div class="stats">
-        <div class="stat"><div id="stMastered" class="v">0%</div><div class="k">PSTAR Mastered</div></div>
-        <div class="stat"><div id="stDue" class="v">0</div><div class="k">Misses Due</div></div>
-        <div class="stat"><div id="stDone" class="v">0</div><div class="k">Drills Done</div></div>
-      </div>
-
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <strong>0 → Airline Captain Ladder</strong>
-          <span class="pill accent">Free PSTAR Wedge</span>
-        </div>
-        <div id="ladderRow" class="ladder"></div>
-      </div>
-
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
-          <strong>PSTAR (TP 11919) — Self-Paced Queue</strong>
-          <button id="btnReviewMisses" class="btn-ghost" style="display:none;">Review Misses (<span id="missCountBtn">0</span>)</button>
-        </div>
-        <div class="sub">Advance on completion — zero calendar backlog guilt. Tap any section for a 2-min audio briefing + cited 4-option quiz.</div>
-        <div id="sectionList"></div>
-      </div>
-    </section>
-
-    <!-- BRIEFING VIEW -->
-    <section id="vBrief" class="view">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <button id="btnBackHome1" class="btn-ghost">← Sections</button>
-          <span id="bCode" class="pill accent">Section 1</span>
-        </div>
-        <h2 id="bTitle" style="margin:12px 0 4px;font-size:1.15rem;">—</h2>
-        <div id="bCit" class="sub">—</div>
-
-        <div class="audio-bar">
-          <button id="btnPlayAudio" class="btn-ghost" style="white-space:nowrap;">▶ Listen (2 min)</button>
-          <button id="btnRateAudio" class="btn-ghost" style="white-space:nowrap;">1.0x</button>
-          <div id="audioStatus" class="sub" style="flex:1;">Hands-free drive-to-airport audio briefing</div>
-        </div>
-
-        <ul id="bBullets" class="bullets"></ul>
-
-        <button id="btnStartQuiz" class="btn" style="margin-top:12px;">Start 4-Option Quiz →</button>
-      </div>
-    </section>
-
-    <!-- QUIZ VIEW -->
-    <section id="vQuiz" class="view">
-      <div class="card">
-        <div style="display:flex;justify-content:space-between;align-items:center;">
-          <button id="btnBackHome2" class="btn-ghost">← Exit</button>
-          <span id="qProgress" class="pill">1 / 4</span>
-        </div>
-        <div id="qPrompt" style="margin:14px 0 8px;font-size:1.0rem;font-weight:700;line-height:1.4;">—</div>
-        <div id="qOptions"></div>
-        <div id="qExplain" class="explain" style="display:none;"></div>
-        <button id="btnNextQ" class="btn" style="display:none;margin-top:12px;">Next Question →</button>
-      </div>
-    </section>
-
-    <div class="footer">
-      <strong>Public TC Sources Only:</strong> Original study drills compiled from public Transport Canada CARs, TC AIM (2026-2), and TP 11919. For ground-school study aid only — always verify current regulations in the official TC AIM and CARs.
     </div>
-  </div>
+    <span class="pill" id="offlinePill">Offline Ready</span>
+  </header>
 
-  <script>
-    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
-    const $ = (id) => document.getElementById(id);
-    const KEY = 'canavstudy_pstar_v1';
+  <nav class="tabs" id="tabBar" aria-label="Ratings and Training Tracks"></nav>
 
-    let DATA = null;
-    let progress = loadProgress();
-    let curSection = null;
-    let quizQueue = [];
-    let qIdx = 0;
-    let speechRate = 1.0;
+  <!-- HOME / TRACK VIEW -->
+  <section id="viewHome">
+    <div class="track-banner">
+      <div>
+        <h2 id="trackTitle">PSTAR</h2>
+        <div class="desc" id="trackSub">Pre-Solo Air Regs</div>
+      </div>
+      <span class="badge" id="trackCount">0 modules</span>
+    </div>
 
-    function loadProgress() {
-      try { return JSON.parse(localStorage.getItem(KEY)) || { mastered: {}, misses: {}, totalAnswered: 0 }; }
-      catch { return { mastered: {}, misses: {}, totalAnswered: 0 }; }
-    }
-    function saveProgress() {
-      try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch {}
-    }
-
-    function showView(id) {
-      window.speechSynthesis?.cancel();
-      document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === id));
-    }
-
-    function renderHome() {
-      const allQs = DATA.sections.flatMap((s) => s.questions);
-      const masteredCount = allQs.filter((q) => (progress.mastered[q.id] || 0) >= 1 && !progress.misses[q.id]).length;
-      const missIds = Object.keys(progress.misses).filter((id) => progress.misses[id] > 0);
-
-      $('stMastered').textContent = `${Math.round((masteredCount / Math.max(1, allQs.length)) * 100)}%`;
-      $('stDue').textContent = String(missIds.length);
-      $('stDone').textContent = String(progress.totalAnswered || 0);
-
-      if (missIds.length > 0) {
-        $('btnReviewMisses').style.display = 'inline-block';
-        $('missCountBtn').textContent = String(missIds.length);
-      } else {
-        $('btnReviewMisses').style.display = 'none';
-      }
-
-      $('ladderRow').innerHTML = DATA.ladder.map((l) => `
-        <div class="lad-item ${l.active ? 'active' : ''}">
-          <div style="font-weight:800;">${l.name}</div>
-          <div class="sub">${l.status}</div>
+    <div class="byo-box hide" id="byoBox">
+      <div class="row">
+        <div class="title">🔒 Private Company Manuals (Device-Only)</div>
+        <div style="display:flex; gap:6px;">
+          <input type="file" id="packFileInput" accept=".json,application/json" class="hide" />
+          <button class="btn btn-indigo btn-sm" id="btnImportPack">Load Private Pack (.json)</button>
+          <button class="btn btn-ghost btn-sm hide" id="btnClearPack">Clear</button>
         </div>
-      `).join('');
+      </div>
+      <div class="note" id="byoStatus">
+        Stays 100% in your browser's local storage — never uploaded or committed to GitHub. Load your private JSON pack to fill Airline Initial &amp; Captain Upgrade with your own manuals.
+      </div>
+    </div>
 
-      $('sectionList').innerHTML = DATA.sections.map((s) => {
-        const done = s.questions.filter((q) => (progress.mastered[q.id] || 0) >= 1 && !progress.misses[q.id]).length;
-        const pct = Math.round((done / s.questions.length) * 100);
-        return `
-          <button class="sec-btn" data-sec="${s.id}">
-            <div>
-              <div style="font-weight:800;">${s.code}: ${s.title}</div>
-              <div class="sub">${s.minutes} min audio + ${s.questions.length} cited questions · ${s.citations[0]}</div>
-            </div>
-            <span class="pill ${pct === 100 ? 'ok' : ''}">${pct}%</span>
-          </button>`;
-      }).join('');
+    <div class="stats">
+      <div class="stat"><div class="k">Done</div><div class="v" id="stDone">0/0</div></div>
+      <div class="stat"><div class="k">Score</div><div class="v" id="stAcc">—</div></div>
+      <div class="stat"><div class="k">Missed</div><div class="v" id="stMiss">0</div></div>
+    </div>
 
-      document.querySelectorAll('[data-sec]').forEach((b) => b.addEventListener('click', () => openBrief(b.dataset.sec)));
-    }
+    <div class="card hide" id="reviewBanner" style="border-color:rgba(245,158,11,.5); background:#1d1a14;">
+      <div class="sec-head">
+        <div>
+          <div class="sec-code" style="color:var(--warn);">Spaced Repetition Queue</div>
+          <div class="sec-title" id="reviewTitle">Review missed questions</div>
+        </div>
+        <button class="btn btn-primary btn-sm" id="btnStartReview">Drill Now</button>
+      </div>
+    </div>
 
-    function openBrief(secId) {
-      curSection = DATA.sections.find((s) => s.id === secId);
-      if (!curSection) return;
-      $('bCode').textContent = curSection.code;
-      $('bTitle').textContent = curSection.title;
-      $('bCit').textContent = `Sources: ${curSection.citations.join(' · ')}`;
-      $('bBullets').innerHTML = curSection.bullets.map((x) => `<li>${x}</li>`).join('');
-      $('btnPlayAudio').textContent = '▶ Listen (2 min)';
-      $('audioStatus').textContent = 'Hands-free drive-to-airport audio briefing';
-      showView('vBrief');
-    }
+    <div id="sectionList"></div>
+  </section>
 
-    $('btnPlayAudio').addEventListener('click', () => {
-      if (!('speechSynthesis' in window) || !curSection) {
-        $('audioStatus').textContent = 'Audio playback unavailable in this browser.';
-        return;
-      }
-      if (window.speechSynthesis.speaking) {
-        window.speechSynthesis.cancel();
-        $('btnPlayAudio').textContent = '▶ Listen (2 min)';
-        $('audioStatus').textContent = 'Paused';
-        return;
-      }
-      const u = new SpeechSynthesisUtterance(curSection.audioScript);
-      u.rate = speechRate;
-      u.onend = () => {
-        $('btnPlayAudio').textContent = '▶ Replay';
-        $('audioStatus').textContent = 'Briefing complete — ready for quiz!';
-      };
-      window.speechSynthesis.speak(u);
-      $('btnPlayAudio').textContent = '⏹ Stop';
-      $('audioStatus').textContent = `Playing at ${speechRate.toFixed(2)}x...`;
-    });
+  <!-- BRIEFING VIEW -->
+  <section id="viewBrief" class="hide">
+    <button class="btn btn-ghost btn-sm" id="btnBackHome1">← All Modules</button>
+    <div class="card" style="margin-top:9px;">
+      <div class="sec-code" id="bCode"></div>
+      <div class="sec-title" id="bTitle"></div>
+      <div class="audio-bar">
+        <button class="btn btn-primary btn-sm" id="btnSpeak">▶ Listen</button>
+        <button class="btn btn-ghost btn-sm" id="btnStopSpeak">■ Stop</button>
+        <div class="speed" id="speedBtns">
+          <button data-rate="1" class="active">1.0×</button>
+          <button data-rate="1.25">1.25×</button>
+          <button data-rate="1.5">1.5×</button>
+        </div>
+      </div>
+      <ul class="bullets" id="bBullets"></ul>
+      <div class="cites" id="bCites"></div>
+      <div class="nav-row">
+        <button class="btn btn-primary btn-full" id="btnStartQuiz">Start Quiz →</button>
+      </div>
+    </div>
+  </section>
 
-    $('btnRateAudio').addEventListener('click', () => {
-      speechRate = speechRate === 1.0 ? 1.25 : speechRate === 1.25 ? 1.5 : 1.0;
-      $('btnRateAudio').textContent = `${speechRate}x`;
-    });
+  <!-- QUIZ VIEW -->
+  <section id="viewQuiz" class="hide">
+    <button class="btn btn-ghost btn-sm" id="btnBackHome2">← Exit Quiz</button>
+    <div class="card" style="margin-top:9px;">
+      <div class="q-prog"><span id="qCounter">Q 1 / 4</span><span id="qSectionTag"></span></div>
+      <div class="q-text" id="qText"></div>
+      <div class="opts" id="qOpts"></div>
+      <div class="explain hide" id="qExplain">
+        <div id="qExpBody"></div>
+        <div class="ref" id="qExpRef"></div>
+      </div>
+      <div class="nav-row">
+        <button class="btn btn-primary btn-full hide" id="btnNextQ">Next →</button>
+      </div>
+    </div>
+  </section>
 
-    $('btnStartQuiz').addEventListener('click', () => {
-      quizQueue = [...curSection.questions];
-      qIdx = 0;
-      showView('vQuiz');
-      renderQuestion();
-    });
+  <div class="footer-note">Public tabs: 100% Transport Canada CARs / TC AIM · Private manual packs stay strictly on your device.</div>
+</div>
 
-    $('btnReviewMisses').addEventListener('click', () => {
-      const missIds = new Set(Object.keys(progress.misses).filter((id) => progress.misses[id] > 0));
-      quizQueue = DATA.sections.flatMap((s) => s.questions).filter((q) => missIds.has(q.id));
-      if (!quizQueue.length) return;
-      qIdx = 0;
-      showView('vQuiz');
-      renderQuestion();
-    });
+<script>
+const STATE_KEY = 'canavstudy_v2_state';
+const PRIV_KEY  = 'canavstudy_private_pack_v1';
 
-    function renderQuestion() {
-      const q = quizQueue[qIdx];
-      $('qProgress').textContent = `${qIdx + 1} / ${quizQueue.length}`;
-      $('qPrompt').textContent = q.prompt;
-      $('qExplain').style.display = 'none';
-      $('btnNextQ').style.display = 'none';
-      const letters = ['A', 'B', 'C', 'D'];
-      $('qOptions').innerHTML = q.options.map((opt, idx) => `
-        <button class="opt-btn" data-idx="${idx}">
-          <span class="opt-letter">${letters[idx]}</span>
-          <span>${opt}</span>
-        </button>
-      `).join('');
+let DATA = null;
+let ACTIVE_TAB = 'pstar';
+let PRIVATE_PACK = loadPrivatePack();
+let STATE = loadState();
+let CURRENT_SEC = null;
+let QUIZ_QUEUE = [];
+let QUIZ_IDX = 0;
+let SPEECH_RATE = 1.0;
 
-      document.querySelectorAll('.opt-btn').forEach((btn) => {
-        btn.addEventListener('click', () => handleAnswer(Number(btn.dataset.idx)));
-      });
-    }
+function loadState(){
+  try {
+    const s = JSON.parse(localStorage.getItem(STATE_KEY));
+    if (s && s.completed) return s;
+  } catch {}
+  return { completed:{}, answered:0, correct:0, missed:{}, activeTab:'pstar' };
+}
+function saveState(){ localStorage.setItem(STATE_KEY, JSON.stringify(STATE)); }
 
-    function handleAnswer(picked) {
-      const q = quizQueue[qIdx];
-      const buttons = document.querySelectorAll('.opt-btn');
-      buttons.forEach((b, i) => {
-        b.disabled = true;
-        if (i === q.answerIdx) b.classList.add('correct');
-        else if (i === picked) b.classList.add('wrong');
-      });
+function loadPrivatePack(){
+  try { return JSON.parse(localStorage.getItem(PRIV_KEY)); } catch { return null; }
+}
+function savePrivatePack(p){
+  PRIVATE_PACK = p;
+  if (p) localStorage.setItem(PRIV_KEY, JSON.stringify(p));
+  else localStorage.removeItem(PRIV_KEY);
+}
 
-      progress.totalAnswered = (progress.totalAnswered || 0) + 1;
-      if (picked === q.answerIdx) {
-        progress.mastered[q.id] = (progress.mastered[q.id] || 0) + 1;
-        if (progress.misses[q.id]) {
-          progress.misses[q.id] = Math.max(0, progress.misses[q.id] - 1);
-          if (progress.misses[q.id] === 0) delete progress.misses[q.id];
-        }
-      } else {
-        // FSRS-lite miss-review: requires 2 consecutive right answers to clear
-        progress.misses[q.id] = 2;
-      }
-      saveProgress();
+const $ = id => document.getElementById(id);
 
-      $('qExplain').style.display = 'block';
-      $('qExplain').innerHTML = `<strong>${picked === q.answerIdx ? '✓ Correct' : '✕ Review Needed (queued in Misses)'}</strong><br>${q.explanation}<div class="sub" style="margin-top:6px;">Citation: ${q.sourceRef}</div>`;
-      $('btnNextQ').style.display = 'block';
-      $('btnNextQ').textContent = qIdx + 1 < quizQueue.length ? 'Next Question →' : 'Finish Drill ✓';
-    }
+function getSectionsForTab(tabId){
+  const pub = (DATA && DATA.sectionsByTrack && DATA.sectionsByTrack[tabId]) || [];
+  if (PRIVATE_PACK && PRIVATE_PACK.tracks && PRIVATE_PACK.tracks[tabId] && PRIVATE_PACK.tracks[tabId].length){
+    return PRIVATE_PACK.tracks[tabId].map(s => ({ ...s, _isPrivate: true }));
+  }
+  return pub;
+}
 
-    $('btnNextQ').addEventListener('click', () => {
-      if (qIdx + 1 < quizQueue.length) {
-        qIdx++;
-        renderQuestion();
-      } else {
-        renderHome();
-        showView('vHome');
-      }
-    });
+function getAllActiveSections(){
+  if (!DATA) return [];
+  return DATA.tabs.flatMap(t => getSectionsForTab(t.id));
+}
 
-    $('btnBackHome1').addEventListener('click', () => { renderHome(); showView('vHome'); });
-    $('btnBackHome2').addEventListener('click', () => { renderHome(); showView('vHome'); });
+function showView(name){
+  stopSpeech();
+  ['viewHome','viewBrief','viewQuiz'].forEach(v => $(v).classList.toggle('hide', v !== name));
+  window.scrollTo({top:0, behavior:'instant'});
+}
 
-    fetch('./data/pstar.json').then((r) => r.json()).then((d) => {
-      DATA = d;
+function renderTabs(){
+  const bar = $('tabBar');
+  bar.innerHTML = '';
+  DATA.tabs.forEach(t => {
+    const b = document.createElement('button');
+    b.className = 'tab' + (t.id === ACTIVE_TAB ? ' active' : '') + (t.privateSupported ? ' priv' : '');
+    b.textContent = t.label;
+    b.onclick = () => {
+      ACTIVE_TAB = t.id;
+      STATE.activeTab = t.id;
+      saveState();
+      showView('viewHome');
+      renderTabs();
       renderHome();
-    });
-  </script>
+    };
+    bar.appendChild(b);
+  });
+}
+
+function renderHome(){
+  const tabMeta = DATA.tabs.find(t => t.id === ACTIVE_TAB) || DATA.tabs[0];
+  const secs = getSectionsForTab(ACTIVE_TAB);
+
+  $('trackTitle').textContent = tabMeta.label;
+  $('trackSub').textContent = tabMeta.subtitle;
+  const totalQs = secs.reduce((n,s)=>n+(s.questions?s.questions.length:0), 0);
+  $('trackCount').textContent = `${secs.length} module${secs.length===1?'':'s'} · ${totalQs} Qs`;
+
+  // BYO Private Manual Box
+  const showByo = !!tabMeta.privateSupported;
+  $('byoBox').classList.toggle('hide', !showByo);
+  if (showByo){
+    if (PRIVATE_PACK && PRIVATE_PACK.tracks){
+      const initN = (PRIVATE_PACK.tracks['airline-initial']||[]).reduce((a,s)=>a+s.questions.length,0);
+      const upgN  = (PRIVATE_PACK.tracks['captain-upgrade']||[]).reduce((a,s)=>a+s.questions.length,0);
+      $('byoStatus').textContent = `Loaded "${PRIVATE_PACK.packName || 'Private Pack'}" locally on this device (${initN} Airline Initial Qs · ${upgN} Captain Upgrade Qs). Zero cloud upload.`;
+      $('btnClearPack').classList.remove('hide');
+      $('btnImportPack').textContent = 'Replace Pack (.json)';
+    } else {
+      $('byoStatus').textContent = "Stays 100% in your browser's local storage — never uploaded or committed to GitHub. Tap Load Private Pack and pick your private JSON file to unlock your manuals.";
+      $('btnClearPack').classList.add('hide');
+      $('btnImportPack').textContent = 'Load Private Pack (.json)';
+    }
+  }
+
+  // Stats for active tab
+  const doneInTab = secs.filter(s => STATE.completed[s.id]).length;
+  $('stDone').textContent = `${doneInTab}/${secs.length}`;
+  $('stAcc').textContent = STATE.answered ? Math.round((STATE.correct/STATE.answered)*100) + '%' : '—';
+
+  const tabQIds = new Set(secs.flatMap(s => (s.questions||[]).map(q => q.id)));
+  const missedInTab = Object.keys(STATE.missed).filter(id => tabQIds.has(id));
+  $('stMiss').textContent = missedInTab.length;
+
+  $('reviewBanner').classList.toggle('hide', missedInTab.length === 0);
+  if (missedInTab.length){
+    $('reviewTitle').textContent = `${missedInTab.length} missed ${tabMeta.label} question${missedInTab.length>1?'s':''} due`;
+  }
+
+  const list = $('sectionList');
+  list.innerHTML = '';
+  secs.forEach(sec => {
+    const done = !!STATE.completed[sec.id];
+    const div = document.createElement('div');
+    div.className = 'card';
+    div.innerHTML = `
+      <div class="sec-head">
+        <div>
+          <div class="sec-code">${sec.code} · ~${sec.minutes || 3} min</div>
+          <div class="sec-title">${sec.title}</div>
+          <div class="meta">
+            <span>${(sec.questions||[]).length} questions</span>
+            ${sec._isPrivate ? '<span class="badge priv">Private Manual</span>' : ''}
+            ${done ? '<span class="badge done">✓ Completed</span>' : '<span class="badge">Ready</span>'}
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm">${done ? 'Redo' : 'Start'}</button>
+      </div>`;
+    div.querySelector('button').onclick = () => openBriefing(sec);
+    list.appendChild(div);
+  });
+}
+
+function openBriefing(sec){
+  CURRENT_SEC = sec;
+  $('bCode').textContent = `${sec.code} · ~${sec.minutes || 3} min`;
+  $('bTitle').textContent = sec.title;
+  $('bBullets').innerHTML = (sec.bullets||[]).map(b => `<li>${b}</li>`).join('');
+  $('bCites').innerHTML = (sec.citations||[]).map(c => `<span class="badge">${c}</span>`).join('');
+  showView('viewBrief');
+}
+
+function stopSpeech(){
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+function playSpeech(){
+  if (!('speechSynthesis' in window) || !CURRENT_SEC) return;
+  stopSpeech();
+  const u = new SpeechSynthesisUtterance(CURRENT_SEC.audioScript || CURRENT_SEC.title);
+  u.lang = 'en-CA'; u.rate = SPEECH_RATE;
+  window.speechSynthesis.speak(u);
+}
+
+function startQuiz(questions, tag){
+  QUIZ_QUEUE = questions;
+  QUIZ_IDX = 0;
+  $('qSectionTag').textContent = tag;
+  showView('viewQuiz');
+  renderQuestion();
+}
+
+function renderQuestion(){
+  const q = QUIZ_QUEUE[QUIZ_IDX];
+  $('qCounter').textContent = `Q ${QUIZ_IDX+1} / ${QUIZ_QUEUE.length}`;
+  $('qText').textContent = q.prompt;
+  $('qExplain').classList.add('hide');
+  $('btnNextQ').classList.add('hide');
+
+  const opts = $('qOpts');
+  opts.innerHTML = '';
+  const letters = ['A','B','C','D'];
+  q.options.forEach((txt, idx) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = `<span class="ltr">${letters[idx]}.</span><span>${txt}</span>`;
+    b.onclick = () => selectOption(idx);
+    opts.appendChild(b);
+  });
+}
+
+function selectOption(idx){
+  const q = QUIZ_QUEUE[QUIZ_IDX];
+  const btns = [...$('qOpts').querySelectorAll('button')];
+  btns.forEach((b, i) => {
+    b.disabled = true;
+    if (i === q.answerIdx) b.classList.add('correct');
+    else if (i === idx) b.classList.add('wrong');
+  });
+  STATE.answered++;
+  if (idx === q.answerIdx){
+    STATE.correct++;
+    delete STATE.missed[q.id];
+  } else {
+    STATE.missed[q.id] = Date.now();
+  }
+  saveState();
+  $('qExpBody').textContent = (idx === q.answerIdx ? 'Correct. ' : 'Not quite. ') + (q.explanation || '');
+  $('qExpRef').textContent = 'Source: ' + (q.sourceRef || 'Manual');
+  $('qExplain').classList.remove('hide');
+  $('btnNextQ').textContent = QUIZ_IDX === QUIZ_QUEUE.length - 1 ? 'Finish Module ✓' : 'Next Question →';
+  $('btnNextQ').classList.remove('hide');
+}
+
+$('btnNextQ').onclick = () => {
+  if (QUIZ_IDX < QUIZ_QUEUE.length - 1){
+    QUIZ_IDX++;
+    renderQuestion();
+  } else {
+    if (CURRENT_SEC) { STATE.completed[CURRENT_SEC.id] = Date.now(); saveState(); }
+    showView('viewHome');
+    renderHome();
+  }
+};
+
+$('btnStartQuiz').onclick = () => CURRENT_SEC && startQuiz(CURRENT_SEC.questions, CURRENT_SEC.code);
+$('btnStartReview').onclick = () => {
+  CURRENT_SEC = null;
+  const secs = getSectionsForTab(ACTIVE_TAB);
+  const all = secs.flatMap(s => s.questions || []);
+  const qs = all.filter(q => STATE.missed[q.id]);
+  if (qs.length) startQuiz(qs, 'Miss Review');
+};
+$('btnBackHome1').onclick = () => { showView('viewHome'); renderHome(); };
+$('btnBackHome2').onclick = () => { showView('viewHome'); renderHome(); };
+$('btnSpeak').onclick = playSpeech;
+$('btnStopSpeak').onclick = stopSpeech;
+$('speedBtns').onclick = e => {
+  const b = e.target.closest('button[data-rate]');
+  if (!b) return;
+  SPEECH_RATE = parseFloat(b.dataset.rate);
+  $('speedBtns').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
+};
+
+// Private Pack Import / Clear
+$('btnImportPack').onclick = () => $('packFileInput').click();
+$('packFileInput').onchange = async e => {
+  const f = e.target.files && e.target.files[0];
+  if (!f) return;
+  try {
+    const parsed = JSON.parse(await f.text());
+    if (!parsed || !parsed.tracks) throw new Error('Invalid pack format');
+    savePrivatePack(parsed);
+    renderHome();
+  } catch (err) {
+    alert('Could not load private pack JSON: ' + err.message);
+  }
+  e.target.value = '';
+};
+$('btnClearPack').onclick = () => {
+  savePrivatePack(null);
+  renderHome();
+};
+
+if ('serviceWorker' in navigator){
+  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+}
+
+fetch('./data/tracks.json').then(r => r.json()).then(d => {
+  DATA = d;
+  if (STATE.activeTab && DATA.tabs.some(t => t.id === STATE.activeTab)){
+    ACTIVE_TAB = STATE.activeTab;
+  }
+  renderTabs();
+  renderHome();
+});
+</script>
 </body>
 </html>
