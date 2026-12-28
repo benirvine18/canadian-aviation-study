@@ -1,0 +1,9 @@
+{
+  "name": "CanAvStudy — 0 to Airline Captain",
+  "short_name": "CanAvStudy",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#080f1e",
+  "theme_color": "#080f1e",
+  "icons": []
+}

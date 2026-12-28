@@ -1,0 +1,318 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#080f1e" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <title>CanAvStudy — 0 to Airline Captain (PSTAR v1)</title>
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <style>
+    :root {
+      --bg: #080f1e; --panel: #101c33; --panel2: #172642; --border: #24385c;
+      --text: #f1f5f9; --muted: #94a3b8; --accent: #38bdf8; --ok: #22c55e; --warn: #f59e0b; --danger: #ef4444;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, sans-serif; background: var(--bg); color: var(--text); }
+    .app { max-width: 540px; margin: 0 auto; padding: 14px 14px 48px; }
+    header { display: flex; justify-content: space-between; align-items: center; padding-bottom: 12px; border-bottom: 1px solid var(--border); }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .mark { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, #0284c7, #38bdf8); color: #04101f; font-weight: 900; display: grid; place-items: center; }
+    h1 { margin: 0; font-size: 1.08rem; }
+    .sub { font-size: 0.76rem; color: var(--muted); }
+    .pill { padding: 4px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; border: 1px solid var(--border); background: var(--panel); }
+    .pill.ok { color: #4ade80; border-color: rgba(34,197,94,0.45); background: rgba(34,197,94,0.12); }
+    .pill.warn { color: #fbbf24; border-color: rgba(245,158,11,0.45); background: rgba(245,158,11,0.12); }
+    .pill.accent { color: #38bdf8; border-color: rgba(56,189,248,0.45); background: rgba(56,189,248,0.12); }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 15px; margin-top: 12px; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 12px; }
+    .stat { background: var(--panel); border: 1px solid var(--border); border-radius: 12px; padding: 10px; text-align: center; }
+    .stat .v { font-size: 1.25rem; font-weight: 800; color: var(--accent); }
+    .stat .k { font-size: 0.7rem; color: var(--muted); margin-top: 2px; }
+    .sec-btn { width: 100%; text-align: left; background: var(--panel2); border: 1px solid var(--border); color: var(--text); border-radius: 12px; padding: 12px 14px; margin-top: 8px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+    .sec-btn:hover { border-color: var(--accent); }
+    .btn { background: var(--accent); color: #04101f; border: none; border-radius: 10px; padding: 11px 14px; font-weight: 800; font-size: 0.92rem; cursor: pointer; width: 100%; }
+    .btn-ghost { background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 10px; padding: 9px 12px; font-weight: 600; font-size: 0.84rem; cursor: pointer; }
+    .audio-bar { display: flex; align-items: center; gap: 8px; background: var(--panel2); border: 1px solid var(--border); border-radius: 12px; padding: 10px 12px; margin: 10px 0; }
+    ul.bullets { margin: 8px 0; padding-left: 18px; line-height: 1.5; font-size: 0.9rem; }
+    ul.bullets li { margin-bottom: 6px; }
+    .opt-btn { width: 100%; text-align: left; background: var(--panel2); color: var(--text); border: 1px solid var(--border); border-radius: 11px; padding: 12px 13px; margin-top: 8px; font-size: 0.9rem; line-height: 1.35; cursor: pointer; display: flex; gap: 10px; align-items: flex-start; }
+    .opt-btn:hover:not(:disabled) { border-color: var(--accent); }
+    .opt-btn.correct { border-color: var(--ok); background: rgba(34,197,94,0.16); }
+    .opt-btn.wrong { border-color: var(--danger); background: rgba(239,68,68,0.16); }
+    .opt-letter { font-weight: 800; color: var(--accent); min-width: 18px; }
+    .explain { margin-top: 12px; padding: 12px; border-radius: 11px; background: var(--panel2); border-left: 3px solid var(--accent); font-size: 0.86rem; line-height: 1.45; }
+    .ladder { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 4px; margin-top: 10px; }
+    .lad-item { flex: 0 0 auto; background: var(--panel2); border: 1px solid var(--border); border-radius: 10px; padding: 8px 10px; font-size: 0.76rem; }
+    .lad-item.active { border-color: var(--accent); background: rgba(56,189,248,0.12); }
+    .view { display: none; }
+    .view.active { display: block; }
+    .footer { margin-top: 20px; font-size: 0.73rem; color: var(--muted); line-height: 1.4; border-top: 1px solid var(--border); padding-top: 10px; }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand">
+        <div class="mark">0→A</div>
+        <div>
+          <h1>CanAvStudy</h1>
+          <div class="sub">0 to Airline Captain · Self-Paced 5-Min Drills</div>
+        </div>
+      </div>
+      <span id="offlinePill" class="pill ok">Offline Ready</span>
+    </header>
+
+    <!-- HOME VIEW -->
+    <section id="vHome" class="view active">
+      <div class="stats">
+        <div class="stat"><div id="stMastered" class="v">0%</div><div class="k">PSTAR Mastered</div></div>
+        <div class="stat"><div id="stDue" class="v">0</div><div class="k">Misses Due</div></div>
+        <div class="stat"><div id="stDone" class="v">0</div><div class="k">Drills Done</div></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <strong>0 → Airline Captain Ladder</strong>
+          <span class="pill accent">Free PSTAR Wedge</span>
+        </div>
+        <div id="ladderRow" class="ladder"></div>
+      </div>
+
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:4px;">
+          <strong>PSTAR (TP 11919) — Self-Paced Queue</strong>
+          <button id="btnReviewMisses" class="btn-ghost" style="display:none;">Review Misses (<span id="missCountBtn">0</span>)</button>
+        </div>
+        <div class="sub">Advance on completion — zero calendar backlog guilt. Tap any section for a 2-min audio briefing + cited 4-option quiz.</div>
+        <div id="sectionList"></div>
+      </div>
+    </section>
+
+    <!-- BRIEFING VIEW -->
+    <section id="vBrief" class="view">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <button id="btnBackHome1" class="btn-ghost">← Sections</button>
+          <span id="bCode" class="pill accent">Section 1</span>
+        </div>
+        <h2 id="bTitle" style="margin:12px 0 4px;font-size:1.15rem;">—</h2>
+        <div id="bCit" class="sub">—</div>
+
+        <div class="audio-bar">
+          <button id="btnPlayAudio" class="btn-ghost" style="white-space:nowrap;">▶ Listen (2 min)</button>
+          <button id="btnRateAudio" class="btn-ghost" style="white-space:nowrap;">1.0x</button>
+          <div id="audioStatus" class="sub" style="flex:1;">Hands-free drive-to-airport audio briefing</div>
+        </div>
+
+        <ul id="bBullets" class="bullets"></ul>
+
+        <button id="btnStartQuiz" class="btn" style="margin-top:12px;">Start 4-Option Quiz →</button>
+      </div>
+    </section>
+
+    <!-- QUIZ VIEW -->
+    <section id="vQuiz" class="view">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <button id="btnBackHome2" class="btn-ghost">← Exit</button>
+          <span id="qProgress" class="pill">1 / 4</span>
+        </div>
+        <div id="qPrompt" style="margin:14px 0 8px;font-size:1.0rem;font-weight:700;line-height:1.4;">—</div>
+        <div id="qOptions"></div>
+        <div id="qExplain" class="explain" style="display:none;"></div>
+        <button id="btnNextQ" class="btn" style="display:none;margin-top:12px;">Next Question →</button>
+      </div>
+    </section>
+
+    <div class="footer">
+      <strong>Public TC Sources Only:</strong> Original study drills compiled from public Transport Canada CARs, TC AIM (2026-2), and TP 11919. For ground-school study aid only — always verify current regulations in the official TC AIM and CARs.
+    </div>
+  </div>
+
+  <script>
+    if ('serviceWorker' in navigator) navigator.serviceWorker.register('./sw.js').catch(() => {});
+    const $ = (id) => document.getElementById(id);
+    const KEY = 'canavstudy_pstar_v1';
+
+    let DATA = null;
+    let progress = loadProgress();
+    let curSection = null;
+    let quizQueue = [];
+    let qIdx = 0;
+    let speechRate = 1.0;
+
+    function loadProgress() {
+      try { return JSON.parse(localStorage.getItem(KEY)) || { mastered: {}, misses: {}, totalAnswered: 0 }; }
+      catch { return { mastered: {}, misses: {}, totalAnswered: 0 }; }
+    }
+    function saveProgress() {
+      try { localStorage.setItem(KEY, JSON.stringify(progress)); } catch {}
+    }
+
+    function showView(id) {
+      window.speechSynthesis?.cancel();
+      document.querySelectorAll('.view').forEach((v) => v.classList.toggle('active', v.id === id));
+    }
+
+    function renderHome() {
+      const allQs = DATA.sections.flatMap((s) => s.questions);
+      const masteredCount = allQs.filter((q) => (progress.mastered[q.id] || 0) >= 1 && !progress.misses[q.id]).length;
+      const missIds = Object.keys(progress.misses).filter((id) => progress.misses[id] > 0);
+
+      $('stMastered').textContent = `${Math.round((masteredCount / Math.max(1, allQs.length)) * 100)}%`;
+      $('stDue').textContent = String(missIds.length);
+      $('stDone').textContent = String(progress.totalAnswered || 0);
+
+      if (missIds.length > 0) {
+        $('btnReviewMisses').style.display = 'inline-block';
+        $('missCountBtn').textContent = String(missIds.length);
+      } else {
+        $('btnReviewMisses').style.display = 'none';
+      }
+
+      $('ladderRow').innerHTML = DATA.ladder.map((l) => `
+        <div class="lad-item ${l.active ? 'active' : ''}">
+          <div style="font-weight:800;">${l.name}</div>
+          <div class="sub">${l.status}</div>
+        </div>
+      `).join('');
+
+      $('sectionList').innerHTML = DATA.sections.map((s) => {
+        const done = s.questions.filter((q) => (progress.mastered[q.id] || 0) >= 1 && !progress.misses[q.id]).length;
+        const pct = Math.round((done / s.questions.length) * 100);
+        return `
+          <button class="sec-btn" data-sec="${s.id}">
+            <div>
+              <div style="font-weight:800;">${s.code}: ${s.title}</div>
+              <div class="sub">${s.minutes} min audio + ${s.questions.length} cited questions · ${s.citations[0]}</div>
+            </div>
+            <span class="pill ${pct === 100 ? 'ok' : ''}">${pct}%</span>
+          </button>`;
+      }).join('');
+
+      document.querySelectorAll('[data-sec]').forEach((b) => b.addEventListener('click', () => openBrief(b.dataset.sec)));
+    }
+
+    function openBrief(secId) {
+      curSection = DATA.sections.find((s) => s.id === secId);
+      if (!curSection) return;
+      $('bCode').textContent = curSection.code;
+      $('bTitle').textContent = curSection.title;
+      $('bCit').textContent = `Sources: ${curSection.citations.join(' · ')}`;
+      $('bBullets').innerHTML = curSection.bullets.map((x) => `<li>${x}</li>`).join('');
+      $('btnPlayAudio').textContent = '▶ Listen (2 min)';
+      $('audioStatus').textContent = 'Hands-free drive-to-airport audio briefing';
+      showView('vBrief');
+    }
+
+    $('btnPlayAudio').addEventListener('click', () => {
+      if (!('speechSynthesis' in window) || !curSection) {
+        $('audioStatus').textContent = 'Audio playback unavailable in this browser.';
+        return;
+      }
+      if (window.speechSynthesis.speaking) {
+        window.speechSynthesis.cancel();
+        $('btnPlayAudio').textContent = '▶ Listen (2 min)';
+        $('audioStatus').textContent = 'Paused';
+        return;
+      }
+      const u = new SpeechSynthesisUtterance(curSection.audioScript);
+      u.rate = speechRate;
+      u.onend = () => {
+        $('btnPlayAudio').textContent = '▶ Replay';
+        $('audioStatus').textContent = 'Briefing complete — ready for quiz!';
+      };
+      window.speechSynthesis.speak(u);
+      $('btnPlayAudio').textContent = '⏹ Stop';
+      $('audioStatus').textContent = `Playing at ${speechRate.toFixed(2)}x...`;
+    });
+
+    $('btnRateAudio').addEventListener('click', () => {
+      speechRate = speechRate === 1.0 ? 1.25 : speechRate === 1.25 ? 1.5 : 1.0;
+      $('btnRateAudio').textContent = `${speechRate}x`;
+    });
+
+    $('btnStartQuiz').addEventListener('click', () => {
+      quizQueue = [...curSection.questions];
+      qIdx = 0;
+      showView('vQuiz');
+      renderQuestion();
+    });
+
+    $('btnReviewMisses').addEventListener('click', () => {
+      const missIds = new Set(Object.keys(progress.misses).filter((id) => progress.misses[id] > 0));
+      quizQueue = DATA.sections.flatMap((s) => s.questions).filter((q) => missIds.has(q.id));
+      if (!quizQueue.length) return;
+      qIdx = 0;
+      showView('vQuiz');
+      renderQuestion();
+    });
+
+    function renderQuestion() {
+      const q = quizQueue[qIdx];
+      $('qProgress').textContent = `${qIdx + 1} / ${quizQueue.length}`;
+      $('qPrompt').textContent = q.prompt;
+      $('qExplain').style.display = 'none';
+      $('btnNextQ').style.display = 'none';
+      const letters = ['A', 'B', 'C', 'D'];
+      $('qOptions').innerHTML = q.options.map((opt, idx) => `
+        <button class="opt-btn" data-idx="${idx}">
+          <span class="opt-letter">${letters[idx]}</span>
+          <span>${opt}</span>
+        </button>
+      `).join('');
+
+      document.querySelectorAll('.opt-btn').forEach((btn) => {
+        btn.addEventListener('click', () => handleAnswer(Number(btn.dataset.idx)));
+      });
+    }
+
+    function handleAnswer(picked) {
+      const q = quizQueue[qIdx];
+      const buttons = document.querySelectorAll('.opt-btn');
+      buttons.forEach((b, i) => {
+        b.disabled = true;
+        if (i === q.answerIdx) b.classList.add('correct');
+        else if (i === picked) b.classList.add('wrong');
+      });
+
+      progress.totalAnswered = (progress.totalAnswered || 0) + 1;
+      if (picked === q.answerIdx) {
+        progress.mastered[q.id] = (progress.mastered[q.id] || 0) + 1;
+        if (progress.misses[q.id]) {
+          progress.misses[q.id] = Math.max(0, progress.misses[q.id] - 1);
+          if (progress.misses[q.id] === 0) delete progress.misses[q.id];
+        }
+      } else {
+        // FSRS-lite miss-review: requires 2 consecutive right answers to clear
+        progress.misses[q.id] = 2;
+      }
+      saveProgress();
+
+      $('qExplain').style.display = 'block';
+      $('qExplain').innerHTML = `<strong>${picked === q.answerIdx ? '✓ Correct' : '✕ Review Needed (queued in Misses)'}</strong><br>${q.explanation}<div class="sub" style="margin-top:6px;">Citation: ${q.sourceRef}</div>`;
+      $('btnNextQ').style.display = 'block';
+      $('btnNextQ').textContent = qIdx + 1 < quizQueue.length ? 'Next Question →' : 'Finish Drill ✓';
+    }
+
+    $('btnNextQ').addEventListener('click', () => {
+      if (qIdx + 1 < quizQueue.length) {
+        qIdx++;
+        renderQuestion();
+      } else {
+        renderHome();
+        showView('vHome');
+      }
+    });
+
+    $('btnBackHome1').addEventListener('click', () => { renderHome(); showView('vHome'); });
+    $('btnBackHome2').addEventListener('click', () => { renderHome(); showView('vHome'); });
+
+    fetch('./data/pstar.json').then((r) => r.json()).then((d) => {
+      DATA = d;
+      renderHome();
+    });
+  </script>
+</body>
+</html>

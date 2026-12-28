@@ -1,0 +1,228 @@
+{
+  "track": "PSTAR (TP 11919)",
+  "version": "1.0",
+  "sourceNotice": "100% original study drills compiled strictly from public Transport Canada CARs, TC AIM (2026-2), and TP 11919.",
+  "ladder": [
+    { "id": "pstar", "name": "PSTAR (Pre-Solo)", "status": "Live (Free)", "active": true },
+    { "id": "ppl", "name": "PPL (Private Pilot)", "status": "Next · CA$29", "active": false },
+    { "id": "cpl", "name": "CPL (Commercial)", "status": "Planned · CA$39", "active": false },
+    { "id": "inrat", "name": "INRAT (Instrument)", "status": "Planned · CA$39", "active": false },
+    { "id": "iatra", "name": "IATRA / ATPL", "status": "Planned · CA$39", "active": false }
+  ],
+  "sections": [
+    {
+      "id": "pstar-01",
+      "code": "Section 1",
+      "title": "Collision Avoidance & Right of Way",
+      "minutes": 3,
+      "audioScript": "Welcome to PSTAR Section 1: Collision Avoidance and Right of Way, from CAR 602.19 and TC AIM RAC. Remember the priority order from least manoeuvrable to most manoeuvrable: Balloons first, then gliders, then airships, then power-driven heavier-than-air aircraft. When two power-driven aircraft converge at roughly the same altitude, the aircraft that has the other on its right must give way. When approaching head-on, both aircraft alter heading to the right. An overtaking aircraft keeps out of the way by altering heading to the right until well clear. Finally, an aircraft on final approach to land has right of way over aircraft in flight or operating on the surface, and between two landing aircraft, the lower aircraft has right of way.",
+      "bullets": [
+        "Right-of-way hierarchy: Balloon → Glider → Airship → Power-driven aircraft (CAR 602.19).",
+        "Converging at same altitude: give way to the aircraft on your RIGHT.",
+        "Head-on: BOTH aircraft alter heading to the RIGHT.",
+        "Overtaking: keep clear by altering heading to the RIGHT; aircraft on final has right of way (lower aircraft first)."
+      ],
+      "citations": ["CAR 602.19 (Right of Way)", "TC AIM RAC 1.10"],
+      "questions": [
+        {
+          "id": "q1-1",
+          "prompt": "Two power-driven aircraft are converging at approximately the same altitude. Which aircraft has the right of way?",
+          "options": [
+            "The aircraft that has the other on its left",
+            "The aircraft that has the other on its right",
+            "The faster aircraft",
+            "The heavier aircraft"
+          ],
+          "answerIdx": 0,
+          "explanation": "Under CAR 602.19(4), when two aircraft of the same category converge at approximately the same altitude, the aircraft that has the other on its RIGHT must give way — meaning the aircraft with the other on its LEFT has the right of way.",
+          "sourceRef": "CAR 602.19(4) · TP 11919 Sec 1"
+        },
+        {
+          "id": "q1-2",
+          "prompt": "When two power-driven aircraft approach head-on and there is a danger of collision, each pilot must:",
+          "options": [
+            "Climb 500 feet and maintain heading",
+            "Alter heading to the left",
+            "Alter heading to the right",
+            "Descend 500 feet and turn left"
+          ],
+          "answerIdx": 2,
+          "explanation": "Both pilots must alter heading to the right so each passes well clear on the other's left side.",
+          "sourceRef": "CAR 602.19(5) · TP 11919 Sec 1"
+        },
+        {
+          "id": "q1-3",
+          "prompt": "Which aircraft has priority over all other aircraft categories listed below?",
+          "options": [
+            "A glider towing another glider",
+            "A balloon",
+            "An airship",
+            "A power-driven aircraft towing a glider"
+          ],
+          "answerIdx": 1,
+          "explanation": "Balloons are the least manoeuvrable and have right of way over gliders, airships, and power-driven aircraft (except an aircraft in distress).",
+          "sourceRef": "CAR 602.19(2) · TP 11919 Sec 1"
+        },
+        {
+          "id": "q1-4",
+          "prompt": "When overtaking another aircraft in flight, you must pass well clear by altering heading to the:",
+          "options": [
+            "Left",
+            "Right",
+            "Left while climbing",
+            "Either side, whichever has better visibility"
+          ],
+          "answerIdx": 1,
+          "explanation": "An overtaking aircraft must keep out of the way of the overtaken aircraft by altering heading to the right until well clear.",
+          "sourceRef": "CAR 602.19(6) · TP 11919 Sec 1"
+        }
+      ]
+    },
+    {
+      "id": "pstar-02",
+      "code": "Section 2",
+      "title": "Visual Signals & Tower Light Gun",
+      "minutes": 3,
+      "audioScript": "PSTAR Section 2 covers Visual Signals and ATC light gun signals from TC AIM RAC 4.2. Memorize the difference between IN FLIGHT and ON THE GROUND. In flight: steady green means cleared to land; flashing green means return for landing; steady red means give way and continue circling; flashing red means airport unsafe, do not land; flashing white means land at this aerodrome and proceed to apron. On the ground: steady green is cleared for takeoff; flashing green is cleared to taxi; steady red is STOP; flashing red is taxi clear of the landing area; flashing white is return to starting point. Alternating red and green ALWAYS means exercise extreme caution.",
+      "bullets": [
+        "Steady Green: Cleared to LAND (in flight) · Cleared for TAKEOFF (on ground).",
+        "Flashing Green: Return for landing (in flight) · Cleared to TAXI (on ground).",
+        "Steady Red: Give way & circle (in flight) · STOP (on ground).",
+        "Flashing Red: Airport unsafe, DO NOT LAND (in flight) · Taxi clear of landing area (on ground).",
+        "Alternating Red/Green: Exercise EXTREME CAUTION (both)."
+      ],
+      "citations": ["TC AIM RAC 4.2.10 (Light Signals)", "CAR 602.96"],
+      "questions": [
+        {
+          "id": "q2-1",
+          "prompt": "While in flight without radio, you receive a FLASHING RED light from the control tower. What does it mean?",
+          "options": [
+            "Give way to other aircraft and continue circling",
+            "Airport unsafe — do not land",
+            "Return for landing and wait for steady green",
+            "Exercise extreme caution"
+          ],
+          "answerIdx": 1,
+          "explanation": "In flight, a flashing red light means the aerodrome is unsafe — do not land. Steady red means give way and continue circling.",
+          "sourceRef": "TC AIM RAC 4.2.10 · TP 11919 Sec 2"
+        },
+        {
+          "id": "q2-2",
+          "prompt": "While taxiing on the ground, the tower directs a FLASHING WHITE light at your aircraft. You must:",
+          "options": [
+            "Stop immediately",
+            "Taxi clear of the runway in use",
+            "Return to your starting point on the airport",
+            "Proceed to the runway holding position"
+          ],
+          "answerIdx": 2,
+          "explanation": "On the ground, a flashing white light directs the pilot to return to the starting point on the aerodrome.",
+          "sourceRef": "TC AIM RAC 4.2.10 · TP 11919 Sec 2"
+        },
+        {
+          "id": "q2-3",
+          "prompt": "What does an ALTERNATING RED AND GREEN light signal mean to an aircraft in flight or on the ground?",
+          "options": [
+            "Radio failure acknowledged",
+            "Cleared to cross active runway",
+            "Exercise extreme caution",
+            "Hold present position"
+          ],
+          "answerIdx": 2,
+          "explanation": "Alternating red and green is a general warning signal meaning exercise extreme caution in both flight and ground operations.",
+          "sourceRef": "TC AIM RAC 4.2.10 · TP 11919 Sec 2"
+        }
+      ]
+    },
+    {
+      "id": "pstar-03",
+      "code": "Section 3",
+      "title": "Communications & Transponder Codes",
+      "minutes": 3,
+      "audioScript": "PSTAR Section 3 covers Communications and Transponder Codes from TC AIM COM and RAC. Memorize the three emergency squawk codes: 7700 for emergency, 7600 for two-way radio communications failure, and 7500 for unlawful interference or hijacking. For standard VFR below 12,500 feet ASL, squawk 1200 unless assigned another code by ATC. Emergency voice frequency is 121.5 MHz. Use MAYDAY spoken three times for distress — grave and imminent danger — and PAN-PAN spoken three times for urgency.",
+      "bullets": [
+        "Emergency Squawks: 7700 (Emergency) · 7600 (Radio Failure) · 7500 (Hijack).",
+        "Standard VFR Squawk: 1200 (at or below 12,500 ft ASL; 1400 above 12,500 ft ASL).",
+        "Distress call: MAYDAY ×3 (imminent danger) · Urgency call: PAN-PAN ×3.",
+        "Emergency VHF frequency: 121.5 MHz."
+      ],
+      "citations": ["TC AIM COM 5.10", "TC AIM RAC 1.9 (Transponder)"],
+      "questions": [
+        {
+          "id": "q3-1",
+          "prompt": "Which transponder code indicates a two-way radio communications failure?",
+          "options": ["7500", "7600", "7700", "1200"],
+          "answerIdx": 1,
+          "explanation": "Squawk 7600 for radio failure (memory aid: '76 — radio needs a fix'). 7700 is emergency, 7500 is unlawful interference.",
+          "sourceRef": "TC AIM RAC 1.9.2 · TP 11919 Sec 3"
+        },
+        {
+          "id": "q3-2",
+          "prompt": "Unless otherwise instructed by ATC, what transponder code should a VFR aircraft squawk at or below 12,500 ft ASL?",
+          "options": ["1000", "1200", "1400", "2000"],
+          "answerIdx": 1,
+          "explanation": "Standard Canadian VFR transponder code is 1200 at or below 12,500 ft ASL, and 1400 above 12,500 ft ASL.",
+          "sourceRef": "TC AIM RAC 1.9.2 · TP 11919 Sec 3"
+        },
+        {
+          "id": "q3-3",
+          "prompt": "You have an urgent situation concerning aircraft safety, but are NOT in grave and imminent danger requiring immediate assistance. What radiotelephony prefix do you use?",
+          "options": ["MAYDAY, MAYDAY, MAYDAY", "PAN-PAN, PAN-PAN, PAN-PAN", "SECURITE, SECURITE, SECURITE", "EMERGENCY, EMERGENCY"],
+          "answerIdx": 1,
+          "explanation": "PAN-PAN spoken three times signals an urgency condition; MAYDAY spoken three times is reserved for distress (grave and imminent danger).",
+          "sourceRef": "TC AIM COM 5.10 · TP 11919 Sec 3"
+        }
+      ]
+    },
+    {
+      "id": "pstar-04",
+      "code": "Section 4",
+      "title": "Aerodromes & Uncontrolled Circuits",
+      "minutes": 3,
+      "audioScript": "PSTAR Section 4 covers Aerodromes and Uncontrolled Circuits from CAR 602.96 and TC AIM RAC 4.5. Unless specified otherwise in the Canada Flight Supplement, all circuits are LEFT-HAND at 1,000 feet AGL. At an uncontrolled aerodrome, never join straight onto base or final if you can safely fly the standard circuit; join mid-downwind at circuit altitude, or cross overhead at least 500 feet above circuit altitude before descending on the non-active side. Always verify Mandatory Frequency (MF) versus Aerodrome Traffic Frequency (ATF) in the CFS — MF requires two-way radio communication within the specified radius, typically 5 NM.",
+      "bullets": [
+        "Standard circuit: LEFT-HAND turns at 1,000 ft AGL (unless CFS specifies right-hand).",
+        "Uncontrolled join: cross overhead ≥500 ft above circuit altitude, descend on dead side, join mid-downwind.",
+        "MF (Mandatory Frequency): 2-way radio required (typically 5 NM / 3,000 ft AGL).",
+        "ATF (Aerodrome Traffic Frequency): broadcast intentions; no ground station required."
+      ],
+      "citations": ["CAR 602.96–602.104", "TC AIM RAC 4.5.2"],
+      "questions": [
+        {
+          "id": "q4-1",
+          "prompt": "Unless otherwise specified in the Canada Flight Supplement (CFS), all turns in an aerodrome traffic circuit must be made to the:",
+          "options": ["Right at 1,000 ft AGL", "Left at 1,000 ft AGL", "Left at 500 ft AGL", "Right at 1,500 ft AGL"],
+          "answerIdx": 1,
+          "explanation": "CAR 602.96(3)(c) requires all turns to be made to the left unless a right-hand circuit is published in the CFS.",
+          "sourceRef": "CAR 602.96(3)(c) · TP 11919 Sec 4"
+        },
+        {
+          "id": "q4-2",
+          "prompt": "When approaching an uncontrolled aerodrome to join the circuit from the opposite side, you should cross overhead at least:",
+          "options": [
+            "At circuit altitude (1,000 ft AGL)",
+            "500 feet above circuit altitude",
+            "1,500 feet above circuit altitude",
+            "200 feet above circuit altitude"
+          ],
+          "answerIdx": 1,
+          "explanation": "Cross overhead at least 500 ft above circuit altitude (1,500 ft AGL standard), observe wind and traffic, then descend on the non-active side to join mid-downwind.",
+          "sourceRef": "TC AIM RAC 4.5.2 · TP 11919 Sec 4"
+        },
+        {
+          "id": "q4-3",
+          "prompt": "A white 'X' painted on a runway threshold indicates:",
+          "options": [
+            "Displaced threshold — available for takeoff only",
+            "Runway is closed",
+            "Helicopter landing pad",
+            "Glider operations in progress"
+          ],
+          "answerIdx": 1,
+          "explanation": "A white X (or yellow X on taxiways) indicates a closed runway or maneuvering area — do not land or taxi on it.",
+          "sourceRef": "TC AIM AGA 5.4 · TP 11919 Sec 4"
+        }
+      ]
+    }
+  ]
+}
