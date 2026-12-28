@@ -3,472 +3,603 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
-  <meta name="theme-color" content="#0b1220" />
+  <meta name="theme-color" content="#0f4c81" />
   <title>CanAvStudy — 0 to Airline Captain</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <style>
     :root{
-      --bg:#0b1220; --card:#131d31; --card2:#192640; --border:#243454;
-      --text:#f1f5f9; --muted:#94a3b8; --accent:#38bdf8; --accent2:#818cf8;
-      --good:#22c55e; --bad:#ef4444; --warn:#f59e0b;
+      --bg:#f1f5f9;
+      --paper:#ffffff;
+      --ink:#0f172a;
+      --muted:#64748b;
+      --rule:#e2e8f0;
+      --blue:#0f4c81;
+      --blue-dark:#0b3a63;
+      --sky:#0284c7;
+      --blue-soft:#eff6ff;
+      --blue-line:#bfdbfe;
+      --orange:#ea580c;
+      --orange-dark:#c2410c;
+      --orange-line:#fdba74;
+      --green:#15803d;
+      --green-bg:#dcfce7;
+      --red:#b91c1c;
+      --red-bg:#fee2e2;
+      --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      --sans:-apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif;
     }
     *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
     body{
-      margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif;
-      background:var(--bg); color:var(--text); line-height:1.45;
+      margin:0;
+      background:var(--bg);
+      color:var(--ink);
+      font-family:var(--sans);
+      line-height:1.45;
       padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
     }
-    .wrap{max-width:680px; margin:0 auto; padding:12px 14px 48px;}
-    header{display:flex; align-items:center; justify-content:space-between; gap:10px; padding:4px 0 10px;}
-    .brand{display:flex; align-items:center; gap:9px;}
-    .logo{width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,#0284c7,#6366f1); display:grid; place-items:center; font-weight:800; font-size:15px;}
-    h1{margin:0; font-size:16px; letter-spacing:-.2px;}
-    .sub{font-size:11px; color:var(--muted);}
-    .pill{font-size:11px; padding:4px 9px; border-radius:999px; background:var(--card2); border:1px solid var(--border); color:var(--accent); font-weight:600; white-space:nowrap;}
+    .app{max-width:560px; margin:0 auto; padding:14px 14px 44px;}
 
-    /* Rating/Exam Tabs */
+    /* Header */
+    .top{
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      background:var(--paper); border:1px solid var(--rule); border-radius:10px;
+      padding:11px 13px; margin-bottom:10px;
+    }
+    .brand{display:flex; align-items:center; gap:10px;}
+    .mark{
+      width:34px; height:34px; background:var(--blue); color:#fff; border-radius:8px;
+      display:grid; place-items:center; font-weight:800; font-size:13px; letter-spacing:.3px;
+      flex:0 0 auto;
+    }
+    h1{margin:0; font-size:16px; font-weight:800; letter-spacing:-.2px;}
+    .sub{font-size:10px; color:var(--muted); font-weight:600; letter-spacing:.25px;}
+    .streak{
+      font-size:11.5px; font-weight:700; padding:4px 9px; border-radius:999px;
+      background:var(--blue-soft); color:var(--blue); border:1px solid var(--blue-line);
+      white-space:nowrap;
+    }
+
+    /* Tabs */
     .tabs{
-      display:flex; gap:6px; overflow-x:auto; padding:4px 0 10px; margin-bottom:4px;
+      display:flex; gap:6px; overflow-x:auto; margin:0 0 12px; padding-bottom:2px;
       scrollbar-width:none; -webkit-overflow-scrolling:touch;
     }
     .tabs::-webkit-scrollbar{display:none;}
     .tab{
-      flex:0 0 auto; padding:7px 12px; border-radius:999px; font-size:12px; font-weight:700;
-      background:var(--card); border:1px solid var(--border); color:var(--muted); cursor:pointer;
+      flex:0 0 auto; padding:6px 11px; font-size:11.5px; font-weight:700;
+      color:var(--muted); background:var(--paper); border:1px solid var(--rule);
+      border-radius:7px; cursor:pointer; white-space:nowrap;
+      transition:background .12s, color .12s, border-color .12s;
     }
-    .tab.active{background:var(--accent); color:#04121d; border-color:var(--accent);}
-    .tab.priv{border-color:#6366f1;}
-    .tab.priv.active{background:linear-gradient(135deg,#38bdf8,#818cf8); color:#04121d; border-color:transparent;}
+    .tab.on{background:var(--blue); color:#fff; border-color:var(--blue);}
+    .tab.priv:not(.on){border-color:#cbd5e1; color:#334155;}
 
-    .track-banner{
-      background:var(--card); border:1px solid var(--border); border-radius:12px;
-      padding:10px 12px; margin-bottom:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap;
+    /* Private Unlock Box */
+    .priv-card{
+      background:var(--paper); border:1px solid var(--rule); border-left:4px solid var(--blue);
+      border-radius:10px; padding:12px; margin-bottom:12px;
     }
-    .track-banner h2{margin:0; font-size:14px;}
-    .track-banner .desc{font-size:11.5px; color:var(--muted);}
-
-    /* Private BYO-Manual Box */
-    .byo-box{
-      background:#111c33; border:1px dashed #6366f1; border-radius:12px;
-      padding:11px 12px; margin-bottom:12px;
+    .priv-card.unlocked{border-left-color:var(--green); padding:9px 12px;}
+    .priv-head{display:flex; justify-content:space-between; align-items:center; gap:8px; flex-wrap:wrap;}
+    .priv-title{font-size:12.5px; font-weight:800; color:var(--ink);}
+    .priv-note{font-size:11.5px; color:var(--muted); margin-top:4px;}
+    .priv-row{display:flex; gap:7px; align-items:center; flex-wrap:wrap; margin-top:9px;}
+    .pass-input{
+      flex:1; min-width:160px; padding:8px 10px; border-radius:7px;
+      border:1px solid #cbd5e1; background:#f8fafc; color:var(--ink);
+      font-size:13px; font-family:var(--sans); outline:none;
     }
-    .byo-box .row{display:flex; align-items:center; justify-content:space-between; gap:8px; flex-wrap:wrap;}
-    .byo-box .title{font-size:12.5px; font-weight:700; color:#c7d2fe;}
-    .byo-box .note{font-size:11.5px; color:var(--muted); margin-top:4px;}
+    .pass-input:focus{border-color:var(--blue); background:#fff;}
+    .priv-err{font-size:11.5px; color:var(--red); font-weight:600; margin-top:6px;}
 
-    .stats{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin:8px 0 12px;}
-    .stat{background:var(--card); border:1px solid var(--border); border-radius:11px; padding:8px 10px;}
-    .stat .k{font-size:10.5px; color:var(--muted); text-transform:uppercase; letter-spacing:.4px;}
-    .stat .v{font-size:17px; font-weight:700; margin-top:2px;}
+    /* Hero Card */
+    .hero-card{
+      background:var(--blue); color:#fff; border-radius:12px; padding:16px; margin-bottom:12px;
+    }
+    .eyebrow{font-family:var(--mono); font-size:10px; color:#bae6fd; font-weight:700; letter-spacing:.5px;}
+    .hero-title{font-size:18px; font-weight:800; margin:4px 0 4px; line-height:1.25;}
+    .hero-meta{font-size:12px; color:#e0f2fe; margin-bottom:13px;}
+    .hero-actions{display:flex; gap:8px; flex-wrap:wrap;}
+    .btn-main{
+      flex:1; min-width:160px; background:#fff; color:var(--blue); border:none; border-radius:8px;
+      padding:10px 12px; font-weight:800; font-size:13px; cursor:pointer;
+    }
+    .btn-main:hover{background:#f8fafc;}
+    .btn-sec{
+      background:rgba(255,255,255,.15); color:#fff; border:1px solid rgba(255,255,255,.35);
+      border-radius:8px; padding:10px 12px; font-weight:700; font-size:12.5px; cursor:pointer;
+    }
+    .btn-sec:hover{background:rgba(255,255,255,.22);}
 
-    .card{background:var(--card); border:1px solid var(--border); border-radius:13px; padding:13px; margin-bottom:10px;}
-    .sec-head{display:flex; align-items:flex-start; justify-content:space-between; gap:8px;}
-    .sec-code{font-size:11px; color:var(--accent); font-weight:700; text-transform:uppercase; letter-spacing:.4px;}
-    .sec-title{font-size:14.5px; font-weight:700; margin:2px 0 5px;}
-    .meta{font-size:11.5px; color:var(--muted); display:flex; gap:8px; flex-wrap:wrap;}
-    .badge{font-size:10.5px; padding:2px 7px; border-radius:6px; background:#0f172a; border:1px solid var(--border); color:#cbd5e1;}
-    .badge.done{border-color:rgba(34,197,94,.45); color:#86efac;}
-    .badge.priv{border-color:rgba(129,140,248,.5); color:#c7d2fe;}
+    /* Metrics */
+    .metrics{display:grid; grid-template-columns:repeat(3,1fr); gap:8px; margin-bottom:12px;}
+    .m{
+      background:var(--paper); border:1px solid var(--rule); border-radius:10px;
+      padding:10px 8px; text-align:center;
+    }
+    .mv{font-family:var(--mono); font-size:18px; font-weight:800; color:var(--blue);}
+    .mk{font-size:10.5px; color:var(--muted); margin-top:2px; font-weight:600;}
 
+    /* Readiness & Exam Bar Card */
+    .bar-card{
+      background:var(--paper); border:1px solid var(--rule); border-radius:10px;
+      padding:12px; margin-bottom:12px;
+    }
+    .bar-head{display:flex; justify-content:space-between; align-items:center; gap:8px; font-size:12px; font-weight:700; margin-bottom:7px;}
+    .mono{font-family:var(--mono); color:var(--muted); font-size:11px;}
+    .track{height:8px; background:#e2e8f0; border-radius:999px; overflow:hidden;}
+    .fill{height:100%; background:var(--sky); border-radius:999px; transition:width .25s ease;}
+    .exam-strip{
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      margin-top:10px; padding-top:10px; border-top:1px solid var(--rule); flex-wrap:wrap;
+    }
+    .exam-copy{font-size:11.5px; color:var(--muted);}
+
+    /* Spaced Repetition Alert */
+    .alert-row{
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      background:var(--paper); border:1px solid var(--orange-line); border-left:4px solid var(--orange);
+      border-radius:10px; padding:11px 12px; margin-bottom:14px;
+    }
+    .a-lbl{font-size:9.5px; font-weight:800; color:var(--orange-dark); letter-spacing:.4px;}
+    .a-txt{font-size:12.5px; font-weight:700; color:var(--ink);}
+
+    /* Buttons */
     .btn{
-      appearance:none; border:0; border-radius:9px; padding:9px 13px; font-weight:700; font-size:13px;
-      cursor:pointer; display:inline-flex; align-items:center; justify-content:center; gap:6px;
+      background:var(--blue); color:#fff; border:none; border-radius:7px;
+      padding:8px 12px; font-size:12.5px; font-weight:700; cursor:pointer;
     }
-    .btn-primary{background:var(--accent); color:#04121d;}
-    .btn-indigo{background:linear-gradient(135deg,#38bdf8,#818cf8); color:#04121d;}
-    .btn-ghost{background:var(--card2); color:var(--text); border:1px solid var(--border);}
-    .btn-sm{padding:6px 10px; font-size:12px;}
-    .btn-full{width:100%;}
-
-    .audio-bar{
-      display:flex; align-items:center; gap:7px; flex-wrap:wrap;
-      background:#0e172a; border:1px solid var(--border); border-radius:10px; padding:9px; margin:9px 0;
+    .btn:hover{background:var(--blue-dark);}
+    .btn:disabled{opacity:.45; cursor:not-allowed;}
+    .btn-outline{
+      background:#fff; color:var(--blue); border:1px solid var(--blue-line); border-radius:7px;
+      padding:7px 11px; font-size:12px; font-weight:700; cursor:pointer;
     }
-    .speed{margin-left:auto; display:flex; gap:4px;}
-    .speed button{padding:4px 7px; border-radius:6px; border:1px solid var(--border); background:var(--card); color:var(--muted); font-size:11px; font-weight:700; cursor:pointer;}
-    .speed button.active{background:var(--accent); color:#04121d; border-color:var(--accent);}
+    .btn-outline:hover{background:var(--blue-soft);}
+    .btn-ghost{
+      background:#f1f5f9; color:#334155; border:1px solid var(--rule); border-radius:7px;
+      padding:7px 11px; font-size:12px; font-weight:700; cursor:pointer;
+    }
+    .btn-sm{
+      background:var(--orange); color:#fff; border:none; border-radius:7px;
+      padding:7px 12px; font-size:12px; font-weight:700; cursor:pointer; flex:0 0 auto;
+    }
 
-    .bullets{margin:8px 0 10px; padding-left:18px;}
-    .bullets li{margin:5px 0; font-size:13.5px; color:#e2e8f0;}
-    .cites{display:flex; gap:5px; flex-wrap:wrap; margin-top:7px;}
+    /* Section header & Package List */
+    .sec-hdr{
+      display:flex; justify-content:space-between; align-items:center;
+      font-size:11px; font-weight:800; color:var(--muted); margin-bottom:7px; letter-spacing:.4px;
+    }
+    .mod-list{
+      background:var(--paper); border:1px solid var(--rule); border-radius:10px; overflow:hidden;
+    }
+    .mod{
+      display:flex; justify-content:space-between; align-items:center; gap:10px;
+      padding:12px; border-bottom:1px solid var(--rule); cursor:pointer;
+      transition:background .1s;
+    }
+    .mod:last-child{border-bottom:none;}
+    .mod:hover{background:#f8fafc;}
+    .m-code{font-family:var(--mono); font-size:10px; color:var(--muted); font-weight:700;}
+    .m-title{font-size:13.5px; font-weight:700; margin-top:2px; color:var(--ink);}
+    .m-sub{font-size:11px; color:var(--muted); margin-top:2px;}
+    .tag{
+      font-size:11px; font-weight:700; padding:4px 8px; border-radius:6px;
+      background:#f1f5f9; color:#475569; white-space:nowrap; flex:0 0 auto;
+    }
+    .tag.ok{background:var(--green-bg); color:var(--green);}
+    .tag.go{background:var(--blue); color:#fff;}
+    .tag.read{background:var(--blue-soft); color:var(--blue);}
 
-    .q-prog{font-size:11.5px; color:var(--muted); display:flex; justify-content:space-between; margin-bottom:6px;}
-    .q-text{font-size:15px; font-weight:700; margin:4px 0 11px;}
-    .opts{display:grid; gap:7px;}
+    /* Sub-view navigation & Stepper */
+    .view-bar{
+      display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;
+    }
+    .stepper{
+      display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:12px;
+    }
+    .step-pill{
+      background:var(--paper); border:1px solid var(--rule); border-radius:8px;
+      padding:8px 10px; font-size:11.5px; font-weight:700; color:var(--muted);
+      text-align:center; cursor:pointer;
+    }
+    .step-pill.active{background:var(--blue); color:#fff; border-color:var(--blue);}
+    .step-pill.done{background:var(--green-bg); color:var(--green); border-color:#86efac;}
+
+    /* Teach Points Cards */
+    .panel{
+      background:var(--paper); border:1px solid var(--rule); border-radius:12px;
+      padding:16px; margin-bottom:12px;
+    }
+    .panel-top{
+      display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;
+    }
+    .cite-chip{
+      font-family:var(--mono); font-size:10.5px; font-weight:700;
+      padding:3px 8px; border-radius:6px; background:var(--blue-soft); color:var(--blue);
+      border:1px solid var(--blue-line); display:inline-block;
+    }
+    .mode-switch{
+      display:inline-flex; background:#f1f5f9; border:1px solid var(--rule); border-radius:7px; padding:2px;
+    }
+    .mode-btn{
+      border:none; background:transparent; color:var(--muted); font-size:11px; font-weight:700;
+      padding:4px 9px; border-radius:5px; cursor:pointer;
+    }
+    .mode-btn.on{background:#fff; color:var(--ink); box-shadow:0 1px 2px rgba(15,23,42,.08);}
+    .point-title{font-size:17px; font-weight:800; color:var(--ink); margin:8px 0 8px; line-height:1.3;}
+    .point-body{font-size:14px; color:#1e293b; line-height:1.6; margin:0 0 14px;}
+    .point-nav{display:flex; justify-content:space-between; align-items:center; gap:8px; margin-top:12px;}
+
+    .sheet-item{
+      padding:12px 0; border-bottom:1px solid var(--rule);
+    }
+    .sheet-item:last-child{border-bottom:none; padding-bottom:0;}
+    .sheet-num{font-family:var(--mono); font-size:10px; font-weight:700; color:var(--blue);}
+    .sheet-title{font-size:14px; font-weight:800; margin:2px 0 4px;}
+    .sheet-body{font-size:13px; color:#334155; line-height:1.55; margin:0;}
+
+    /* Quiz & Exam */
+    .q-prompt{font-size:15.5px; font-weight:800; color:var(--ink); margin:8px 0 14px; line-height:1.4;}
+    .opts{display:flex; flex-direction:column; gap:8px;}
     .opt{
-      text-align:left; background:var(--card2); border:1.5px solid var(--border); color:var(--text);
-      padding:10px 11px; border-radius:10px; font-size:13.5px; cursor:pointer; display:flex; gap:9px; align-items:flex-start;
+      display:flex; align-items:flex-start; gap:10px; text-align:left; width:100%;
+      background:#fff; border:1.5px solid var(--rule); border-radius:9px;
+      padding:11px 12px; font-size:13.5px; color:var(--ink); cursor:pointer; line-height:1.4;
+      font-family:var(--sans);
     }
-    .opt .ltr{font-weight:800; color:var(--accent); min-width:16px;}
-    .opt.correct{border-color:var(--good); background:rgba(34,197,94,.14);}
-    .opt.wrong{border-color:var(--bad); background:rgba(239,68,68,.14);}
-    .opt:disabled{cursor:default; opacity:.95;}
+    .opt:hover:not(:disabled){border-color:var(--blue); background:#f8fafc;}
+    .opt .ltr{
+      font-family:var(--mono); font-size:11.5px; font-weight:800;
+      width:22px; height:22px; border-radius:5px; background:#f1f5f9; color:#475569;
+      display:grid; place-items:center; flex:0 0 auto; margin-top:1px;
+    }
+    .opt.selected{border-color:var(--blue); background:var(--blue-soft);}
+    .opt.selected .ltr{background:var(--blue); color:#fff;}
+    .opt.correct{border-color:var(--green); background:var(--green-bg);}
+    .opt.correct .ltr{background:var(--green); color:#fff;}
+    .opt.wrong{border-color:var(--red); background:var(--red-bg);}
+    .opt.wrong .ltr{background:var(--red); color:#fff;}
 
-    .explain{margin-top:11px; padding:10px; border-radius:9px; background:#0e172a; border-left:3px solid var(--accent); font-size:12.5px;}
-    .explain .ref{margin-top:5px; font-size:11px; color:var(--accent); font-weight:700;}
-    .nav-row{display:flex; gap:8px; margin-top:11px;}
-    .hide{display:none !important;}
-    .footer-note{text-align:center; font-size:11px; color:var(--muted); margin-top:16px;}
+    .fb{
+      margin-top:12px; padding:11px 12px; border-radius:9px; font-size:13px; line-height:1.5;
+    }
+    .fb.good{background:var(--green-bg); border:1px solid #86efac; color:#14532d;}
+    .fb.bad{background:var(--red-bg); border:1px solid #fca5a5; color:#7f1d1d;}
+    .fb-title{font-weight:800; margin-bottom:4px;}
+
+    /* Summary & Exam Dots */
+    .exam-dots{display:flex; flex-wrap:wrap; gap:5px; margin-bottom:12px;}
+    .dot{
+      width:24px; height:24px; border-radius:6px; border:1px solid var(--rule);
+      background:#fff; color:var(--muted); font-family:var(--mono); font-size:10.5px;
+      font-weight:700; display:grid; place-items:center; cursor:pointer;
+    }
+    .dot.cur{border-color:var(--blue); color:var(--blue); box-shadow:0 0 0 1px var(--blue);}
+    .dot.ans{background:var(--blue); color:#fff; border-color:var(--blue);}
+    .score-big{font-family:var(--mono); font-size:34px; font-weight:800; color:var(--blue); margin:4px 0;}
+    .pass-badge{
+      display:inline-block; font-size:11.5px; font-weight:800; padding:4px 10px; border-radius:999px;
+      margin-bottom:8px;
+    }
+    .pass-badge.pass{background:var(--green-bg); color:var(--green);}
+    .pass-badge.fail{background:var(--red-bg); color:var(--red);}
+
+    .review-item{
+      border-top:1px solid var(--rule); padding:11px 0;
+    }
+    .review-item:first-child{border-top:none;}
+    .footer-note{
+      text-align:center; font-size:11px; color:var(--muted); margin-top:18px;
+    }
+    .hidden{display:none !important;}
   </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
+<div class="app">
+  <header class="top">
     <div class="brand">
-      <div class="logo">CA</div>
+      <div class="mark">CA</div>
       <div>
         <h1>CanAvStudy</h1>
-        <div class="sub">0-to-Airline Captain · Offline PWA</div>
+        <div class="sub">0-TO-AIRLINE CAPTAIN · DAILY PACKAGES</div>
       </div>
     </div>
-    <span class="pill" id="offlinePill">Offline Ready</span>
+    <div class="streak" id="streakBadge">1d streak</div>
   </header>
 
-  <nav class="tabs" id="tabBar" aria-label="Ratings and Training Tracks"></nav>
+  <nav class="tabs" id="tabsBar" aria-label="Study tracks"></nav>
 
-  <!-- HOME / TRACK VIEW -->
-  <section id="viewHome">
-    <div class="track-banner">
-      <div>
-        <h2 id="trackTitle">PSTAR</h2>
-        <div class="desc" id="trackSub">Pre-Solo Air Regs</div>
-      </div>
-      <span class="badge" id="trackCount">0 modules</span>
+  <!-- DASHBOARD VIEW -->
+  <main id="viewHome">
+    <div id="privateBox" class="priv-card hidden"></div>
+
+    <section class="hero-card" id="heroCard"></section>
+
+    <section class="metrics" id="metricsGrid"></section>
+
+    <section class="bar-card" id="readinessCard"></section>
+
+    <section class="alert-row hidden" id="srAlert"></section>
+
+    <div class="sec-hdr">
+      <span id="pkgListHeading">DAILY STUDY PACKAGES</span>
+      <span class="mono">OFFLINE READY</span>
     </div>
+    <section class="mod-list" id="pkgList"></section>
 
-    <div class="byo-box hide" id="byoBox">
-      <div class="row">
-        <div class="title">🔒 Private Manuals (AES-256 Passcode Protected)</div>
-        <button class="btn btn-ghost btn-sm hide" id="btnClearPack">Lock &amp; Clear</button>
-      </div>
-      <div class="row" id="passcodeRow" style="margin-top:8px;">
-        <input type="password" id="passcodeInput" placeholder="Enter your passcode" autocomplete="current-password"
-          style="flex:1; min-width:160px; padding:8px 10px; border-radius:8px; border:1px solid var(--border); background:#0b1220; color:var(--text); font-size:13px;" />
-        <button class="btn btn-indigo btn-sm" id="btnUnlockPack">Unlock Manuals</button>
-        <input type="file" id="packFileInput" accept=".json,application/json" class="hide" />
-        <button class="btn btn-ghost btn-sm" id="btnImportPack" title="Or import a local JSON file">.json</button>
-      </div>
-      <div class="note" id="byoStatus">
-        Enter your passcode to decrypt your private Airline Initial &amp; Captain Upgrade manuals locally in your browser (AES-256-GCM).
-      </div>
-    </div>
+    <div class="footer-note" id="footerNote">100% citation-linked Canadian aviation study packages · Works offline</div>
+  </main>
 
-    <div class="stats">
-      <div class="stat"><div class="k">Done</div><div class="v" id="stDone">0/0</div></div>
-      <div class="stat"><div class="k">Score</div><div class="v" id="stAcc">—</div></div>
-      <div class="stat"><div class="k">Missed</div><div class="v" id="stMiss">0</div></div>
-    </div>
+  <!-- TEACH POINTS VIEW (STEP 1) -->
+  <main id="viewTeach" class="hidden"></main>
 
-    <div class="card hide" id="reviewBanner" style="border-color:rgba(245,158,11,.5); background:#1d1a14;">
-      <div class="sec-head">
-        <div>
-          <div class="sec-code" style="color:var(--warn);">Spaced Repetition Queue</div>
-          <div class="sec-title" id="reviewTitle">Review missed questions</div>
-        </div>
-        <button class="btn btn-primary btn-sm" id="btnStartReview">Drill Now</button>
-      </div>
-    </div>
+  <!-- PACKAGE QUIZ VIEW (STEP 2) -->
+  <main id="viewQuiz" class="hidden"></main>
 
-    <div id="sectionList"></div>
-  </section>
+  <!-- END-OF-TRACK EXAM VIEW (STEP 3) -->
+  <main id="viewExam" class="hidden"></main>
 
-  <!-- BRIEFING VIEW -->
-  <section id="viewBrief" class="hide">
-    <button class="btn btn-ghost btn-sm" id="btnBackHome1">← All Modules</button>
-    <div class="card" style="margin-top:9px;">
-      <div class="sec-code" id="bCode"></div>
-      <div class="sec-title" id="bTitle"></div>
-      <div class="audio-bar">
-        <button class="btn btn-primary btn-sm" id="btnSpeak">▶ Listen</button>
-        <button class="btn btn-ghost btn-sm" id="btnStopSpeak">■ Stop</button>
-        <div class="speed" id="speedBtns">
-          <button data-rate="1" class="active">1.0×</button>
-          <button data-rate="1.25">1.25×</button>
-          <button data-rate="1.5">1.5×</button>
-        </div>
-      </div>
-      <ul class="bullets" id="bBullets"></ul>
-      <div class="cites" id="bCites"></div>
-      <div class="nav-row">
-        <button class="btn btn-primary btn-full" id="btnStartQuiz">Start Quiz →</button>
-      </div>
-    </div>
-  </section>
-
-  <!-- QUIZ VIEW -->
-  <section id="viewQuiz" class="hide">
-    <button class="btn btn-ghost btn-sm" id="btnBackHome2">← Exit Quiz</button>
-    <div class="card" style="margin-top:9px;">
-      <div class="q-prog"><span id="qCounter">Q 1 / 4</span><span id="qSectionTag"></span></div>
-      <div class="q-text" id="qText"></div>
-      <div class="opts" id="qOpts"></div>
-      <div class="explain hide" id="qExplain">
-        <div id="qExpBody"></div>
-        <div class="ref" id="qExpRef"></div>
-      </div>
-      <div class="nav-row">
-        <button class="btn btn-primary btn-full hide" id="btnNextQ">Next →</button>
-      </div>
-    </div>
-  </section>
-
-  <div class="footer-note">Public tabs: 100% Transport Canada CARs / TC AIM · Private manual packs stay strictly on your device.</div>
+  <input type="file" id="packFileInput" accept=".json,application/json" class="hidden" />
 </div>
 
 <script>
-const STATE_KEY = 'canavstudy_v2_state';
-const PRIV_KEY  = 'canavstudy_private_pack_v1';
+const $ = id => document.getElementById(id);
+const STORE_KEY = 'canavstudy_state_v2';
+const PRIV_KEY = 'canavstudy_private_pack_v2';
 
 let DATA = null;
 let ACTIVE_TAB = 'pstar';
-let PRIVATE_PACK = loadPrivatePack();
+let SPEAKING = false;
+
 let STATE = loadState();
-let CURRENT_SEC = null;
-let QUIZ_QUEUE = [];
+let PRIVATE_PACK = loadPrivatePack();
+
+// Session state for active views
+let CUR_PKG = null;
+let TEACH_IDX = 0;
+let TEACH_MODE = 'cards'; // 'cards' | 'sheet'
+
+let QUIZ_QS = [];
 let QUIZ_IDX = 0;
-let SPEECH_RATE = 1.0;
+let QUIZ_SCORE = 0;
+let QUIZ_ANSWERED = false;
+let QUIZ_IS_SR = false;
 
-function loadState(){
+let EXAM_QS = [];
+let EXAM_ANS = {}; // idx -> choiceIdx
+let EXAM_IDX = 0;
+let EXAM_SUBMITTED = false;
+
+function loadState() {
   try {
-    const s = JSON.parse(localStorage.getItem(STATE_KEY));
-    if (s && s.completed) return s;
-  } catch {}
-  return { completed:{}, answered:0, correct:0, missed:{}, activeTab:'pstar' };
+    const raw = localStorage.getItem(STORE_KEY);
+    if (raw) {
+      const s = JSON.parse(raw);
+      return {
+        activeTab: s.activeTab || 'pstar',
+        streak: s.streak || 1,
+        lastStudyDate: s.lastStudyDate || null,
+        taughtPkgs: s.taughtPkgs || {},
+        pkgScores: s.pkgScores || {}, // pkgId -> { bestPct, correct, total }
+        answered: s.answered || {},   // qId -> true/false
+        missed: s.missed || {},       // qId -> { trackId, pkgId, count }
+        examBest: s.examBest || {}    // trackId -> bestPct
+      };
+    }
+  } catch (_) {}
+  return {
+    activeTab: 'pstar', streak: 1, lastStudyDate: null,
+    taughtPkgs: {}, pkgScores: {}, answered: {}, missed: {}, examBest: {}
+  };
 }
-function saveState(){ localStorage.setItem(STATE_KEY, JSON.stringify(STATE)); }
-
-function loadPrivatePack(){
-  try { return JSON.parse(localStorage.getItem(PRIV_KEY)); } catch { return null; }
+function saveState() {
+  try { localStorage.setItem(STORE_KEY, JSON.stringify(STATE)); } catch (_) {}
 }
-function savePrivatePack(p){
-  PRIVATE_PACK = p;
-  if (p) localStorage.setItem(PRIV_KEY, JSON.stringify(p));
-  else localStorage.removeItem(PRIV_KEY);
+function bumpStreak() {
+  const today = new Date().toISOString().slice(0, 10);
+  if (STATE.lastStudyDate === today) return;
+  if (STATE.lastStudyDate) {
+    const prev = new Date(STATE.lastStudyDate + 'T00:00:00Z');
+    const now = new Date(today + 'T00:00:00Z');
+    const diff = Math.round((now - prev) / 86400000);
+    STATE.streak = diff === 1 ? (STATE.streak || 0) + 1 : 1;
+  } else {
+    STATE.streak = Math.max(1, STATE.streak || 1);
+  }
+  STATE.lastStudyDate = today;
+  saveState();
 }
 
-const $ = id => document.getElementById(id);
+function loadPrivatePack() {
+  try {
+    const raw = localStorage.getItem(PRIV_KEY);
+    return raw ? JSON.parse(raw) : null;
+  } catch (_) { return null; }
+}
+function savePrivatePack(pack) {
+  PRIVATE_PACK = pack;
+  try {
+    if (pack) localStorage.setItem(PRIV_KEY, JSON.stringify(pack));
+    else localStorage.removeItem(PRIV_KEY);
+  } catch (_) {}
+}
 
-function getSectionsForTab(tabId){
-  const pub = (DATA && DATA.sectionsByTrack && DATA.sectionsByTrack[tabId]) || [];
-  if (PRIVATE_PACK && PRIVATE_PACK.tracks && PRIVATE_PACK.tracks[tabId] && PRIVATE_PACK.tracks[tabId].length){
-    return PRIVATE_PACK.tracks[tabId].map(s => ({ ...s, _isPrivate: true }));
+function esc(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function stopSpeech() {
+  if ('speechSynthesis' in window) {
+    try { window.speechSynthesis.cancel(); } catch (_) {}
+  }
+  SPEAKING = false;
+}
+function speakText(text, btnEl) {
+  if (!('speechSynthesis' in window)) {
+    alert('Audio briefing is not supported in this browser.');
+    return;
+  }
+  if (SPEAKING) {
+    stopSpeech();
+    if (btnEl) btnEl.textContent = btnEl.dataset.idle || '▶ Listen (1.25×)';
+    return;
+  }
+  stopSpeech();
+  const u = new SpeechSynthesisUtterance(text);
+  u.rate = 1.2;
+  u.onend = () => {
+    SPEAKING = false;
+    if (btnEl) btnEl.textContent = btnEl.dataset.idle || '▶ Listen (1.25×)';
+  };
+  SPEAKING = true;
+  if (btnEl) btnEl.textContent = '■ Stop Audio';
+  window.speechSynthesis.speak(u);
+}
+
+function getTabObj(id = ACTIVE_TAB) {
+  return (DATA && DATA.tabs.find(t => t.id === id)) || { id, label: id.toUpperCase(), subtitle: '', passMark: 70 };
+}
+
+function getPackages(trackId = ACTIVE_TAB) {
+  if (!DATA) return [];
+  const pub = (DATA.sectionsByTrack && DATA.sectionsByTrack[trackId]) || [];
+  if (PRIVATE_PACK && PRIVATE_PACK.tracks && PRIVATE_PACK.tracks[trackId] && PRIVATE_PACK.tracks[trackId].length) {
+    return PRIVATE_PACK.tracks[trackId];
   }
   return pub;
 }
 
-function getAllActiveSections(){
-  if (!DATA) return [];
-  return DATA.tabs.flatMap(t => getSectionsForTab(t.id));
+function getTeachPoints(pkg) {
+  if (pkg.teachPoints && pkg.teachPoints.length) return pkg.teachPoints;
+  const fallbackCite = (pkg.citations && pkg.citations[0]) || pkg.code || '';
+  if (pkg.bullets && pkg.bullets.length) {
+    return pkg.bullets.map(b => {
+      const idx = b.indexOf(':');
+      if (idx > 0 && idx < 65) {
+        return { title: b.slice(0, idx).trim(), citation: fallbackCite, body: b.slice(idx + 1).trim() };
+      }
+      return { title: 'Key Point', citation: fallbackCite, body: b };
+    });
+  }
+  return (pkg.questions || []).map(q => ({
+    title: q.topic || 'Key Concept',
+    citation: q.sourceRef || fallbackCite,
+    body: q.explanation || q.prompt
+  }));
 }
 
-function showView(name){
+function getMissedForTrack(trackId = ACTIVE_TAB) {
+  const pkgs = getPackages(trackId);
+  const out = [];
+  for (const pkg of pkgs) {
+    for (const q of (pkg.questions || [])) {
+      if (STATE.missed[q.id]) out.push({ q, pkg });
+    }
+  }
+  return out;
+}
+
+function showView(name) {
   stopSpeech();
-  ['viewHome','viewBrief','viewQuiz'].forEach(v => $(v).classList.toggle('hide', v !== name));
-  window.scrollTo({top:0, behavior:'instant'});
+  ['viewHome', 'viewTeach', 'viewQuiz', 'viewExam'].forEach(v => {
+    $(v).classList.toggle('hidden', v !== name);
+  });
+  window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-function renderTabs(){
-  const bar = $('tabBar');
-  bar.innerHTML = '';
-  DATA.tabs.forEach(t => {
-    const b = document.createElement('button');
-    b.className = 'tab' + (t.id === ACTIVE_TAB ? ' active' : '') + (t.privateSupported ? ' priv' : '');
-    b.textContent = t.label;
-    b.onclick = () => {
-      ACTIVE_TAB = t.id;
-      STATE.activeTab = t.id;
+function renderTabs() {
+  const shortLabels = {
+    'pstar': 'PSTAR', 'roca': 'ROC-A', 'ppl': 'PPL', 'cpl': 'CPL',
+    'inrat': 'INRAT', 'iatra': 'IATRA', 'atpl': 'ATPL',
+    'airline-initial': 'Initial', 'captain-upgrade': 'Upgrade'
+  };
+  $('tabsBar').innerHTML = DATA.tabs.map(t => {
+    const cls = ['tab', t.id === ACTIVE_TAB ? 'on' : '', t.privateSupported ? 'priv' : ''].filter(Boolean).join(' ');
+    const lockDot = t.privateSupported && !(PRIVATE_PACK && PRIVATE_PACK.tracks && PRIVATE_PACK.tracks[t.id]) ? ' 🔒' : '';
+    return `<button class="${cls}" data-tab="${esc(t.id)}">${esc(shortLabels[t.id] || t.label)}${lockDot}</button>`;
+  }).join('');
+  $('tabsBar').querySelectorAll('.tab').forEach(btn => {
+    btn.onclick = () => {
+      ACTIVE_TAB = btn.dataset.tab;
+      STATE.activeTab = ACTIVE_TAB;
       saveState();
+      renderTabs();
+      renderHome();
       showView('viewHome');
+    };
+  });
+}
+
+function renderPrivateBox() {
+  const tab = getTabObj();
+  const box = $('privateBox');
+  if (!tab.privateSupported) {
+    box.classList.add('hidden');
+    return;
+  }
+  box.classList.remove('hidden');
+  const hasPriv = !!(PRIVATE_PACK && PRIVATE_PACK.tracks && PRIVATE_PACK.tracks[ACTIVE_TAB]);
+  if (hasPriv) {
+    box.className = 'priv-card unlocked';
+    const iniCount = (PRIVATE_PACK.tracks['airline-initial'] || []).length;
+    const upgCount = (PRIVATE_PACK.tracks['captain-upgrade'] || []).length;
+    box.innerHTML = `
+      <div class="priv-head">
+        <div class="priv-title">✓ Private Manuals Unlocked · ${iniCount} Initial + ${upgCount} Upgrade Daily Packages</div>
+        <button class="btn-ghost" id="btnLockPack">Lock &amp; Clear</button>
+      </div>
+    `;
+    $('btnLockPack').onclick = () => {
+      savePrivatePack(null);
       renderTabs();
       renderHome();
     };
-    bar.appendChild(b);
-  });
-}
-
-function renderHome(){
-  const tabMeta = DATA.tabs.find(t => t.id === ACTIVE_TAB) || DATA.tabs[0];
-  const secs = getSectionsForTab(ACTIVE_TAB);
-
-  $('trackTitle').textContent = tabMeta.label;
-  $('trackSub').textContent = tabMeta.subtitle;
-  const totalQs = secs.reduce((n,s)=>n+(s.questions?s.questions.length:0), 0);
-  $('trackCount').textContent = `${secs.length} module${secs.length===1?'':'s'} · ${totalQs} Qs`;
-
-  // BYO Private Manual Box
-  const showByo = !!tabMeta.privateSupported;
-  $('byoBox').classList.toggle('hide', !showByo);
-  if (showByo){
-    if (PRIVATE_PACK && PRIVATE_PACK.tracks){
-      const initN = (PRIVATE_PACK.tracks['airline-initial']||[]).reduce((a,s)=>a+s.questions.length,0);
-      const upgN  = (PRIVATE_PACK.tracks['captain-upgrade']||[]).reduce((a,s)=>a+s.questions.length,0);
-      $('byoStatus').textContent = `Unlocked locally on this device: ${initN} Airline Initial Qs · ${upgN} Captain Upgrade Qs. Tap Lock & Clear anytime.`;
-      $('btnClearPack').classList.remove('hide');
-      $('passcodeRow').classList.add('hide');
-    } else {
-      $('byoStatus').textContent = "Enter your passcode to decrypt your private Airline Initial & Captain Upgrade manuals locally in your browser (AES-256-GCM).";
-      $('btnClearPack').classList.add('hide');
-      $('passcodeRow').classList.remove('hide');
-    }
-  }
-
-  // Stats for active tab
-  const doneInTab = secs.filter(s => STATE.completed[s.id]).length;
-  $('stDone').textContent = `${doneInTab}/${secs.length}`;
-  $('stAcc').textContent = STATE.answered ? Math.round((STATE.correct/STATE.answered)*100) + '%' : '—';
-
-  const tabQIds = new Set(secs.flatMap(s => (s.questions||[]).map(q => q.id)));
-  const missedInTab = Object.keys(STATE.missed).filter(id => tabQIds.has(id));
-  $('stMiss').textContent = missedInTab.length;
-
-  $('reviewBanner').classList.toggle('hide', missedInTab.length === 0);
-  if (missedInTab.length){
-    $('reviewTitle').textContent = `${missedInTab.length} missed ${tabMeta.label} question${missedInTab.length>1?'s':''} due`;
-  }
-
-  const list = $('sectionList');
-  list.innerHTML = '';
-  secs.forEach(sec => {
-    const done = !!STATE.completed[sec.id];
-    const div = document.createElement('div');
-    div.className = 'card';
-    div.innerHTML = `
-      <div class="sec-head">
-        <div>
-          <div class="sec-code">${sec.code} · ~${sec.minutes || 3} min</div>
-          <div class="sec-title">${sec.title}</div>
-          <div class="meta">
-            <span>${(sec.questions||[]).length} questions</span>
-            ${sec._isPrivate ? '<span class="badge priv">Private Manual</span>' : ''}
-            ${done ? '<span class="badge done">✓ Completed</span>' : '<span class="badge">Ready</span>'}
-          </div>
-        </div>
-        <button class="btn btn-primary btn-sm">${done ? 'Redo' : 'Start'}</button>
-      </div>`;
-    div.querySelector('button').onclick = () => openBriefing(sec);
-    list.appendChild(div);
-  });
-}
-
-function openBriefing(sec){
-  CURRENT_SEC = sec;
-  $('bCode').textContent = `${sec.code} · ~${sec.minutes || 3} min`;
-  $('bTitle').textContent = sec.title;
-  $('bBullets').innerHTML = (sec.bullets||[]).map(b => `<li>${b}</li>`).join('');
-  $('bCites').innerHTML = (sec.citations||[]).map(c => `<span class="badge">${c}</span>`).join('');
-  showView('viewBrief');
-}
-
-function stopSpeech(){
-  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
-}
-function playSpeech(){
-  if (!('speechSynthesis' in window) || !CURRENT_SEC) return;
-  stopSpeech();
-  const u = new SpeechSynthesisUtterance(CURRENT_SEC.audioScript || CURRENT_SEC.title);
-  u.lang = 'en-CA'; u.rate = SPEECH_RATE;
-  window.speechSynthesis.speak(u);
-}
-
-function startQuiz(questions, tag){
-  QUIZ_QUEUE = questions;
-  QUIZ_IDX = 0;
-  $('qSectionTag').textContent = tag;
-  showView('viewQuiz');
-  renderQuestion();
-}
-
-function renderQuestion(){
-  const q = QUIZ_QUEUE[QUIZ_IDX];
-  $('qCounter').textContent = `Q ${QUIZ_IDX+1} / ${QUIZ_QUEUE.length}`;
-  $('qText').textContent = q.prompt;
-  $('qExplain').classList.add('hide');
-  $('btnNextQ').classList.add('hide');
-
-  const opts = $('qOpts');
-  opts.innerHTML = '';
-  const letters = ['A','B','C','D'];
-  q.options.forEach((txt, idx) => {
-    const b = document.createElement('button');
-    b.className = 'opt';
-    b.innerHTML = `<span class="ltr">${letters[idx]}.</span><span>${txt}</span>`;
-    b.onclick = () => selectOption(idx);
-    opts.appendChild(b);
-  });
-}
-
-function selectOption(idx){
-  const q = QUIZ_QUEUE[QUIZ_IDX];
-  const btns = [...$('qOpts').querySelectorAll('button')];
-  btns.forEach((b, i) => {
-    b.disabled = true;
-    if (i === q.answerIdx) b.classList.add('correct');
-    else if (i === idx) b.classList.add('wrong');
-  });
-  STATE.answered++;
-  if (idx === q.answerIdx){
-    STATE.correct++;
-    delete STATE.missed[q.id];
   } else {
-    STATE.missed[q.id] = Date.now();
+    box.className = 'priv-card';
+    box.innerHTML = `
+      <div class="priv-head">
+        <div class="priv-title">🔒 Private Company Manuals (AES-256 Encrypted)</div>
+      </div>
+      <div class="priv-note">Enter your passcode to decrypt your Airline Initial &amp; Captain Upgrade daily study packages locally in this browser.</div>
+      <div class="priv-row">
+        <input type="password" id="passcodeInput" class="pass-input" placeholder="Passcode" autocomplete="current-password" />
+        <button class="btn" id="btnUnlockPack">Unlock</button>
+        <button class="btn-outline" id="btnImportPack">Import JSON</button>
+      </div>
+      <div class="priv-err hidden" id="privErr"></div>
+    `;
+    $('btnUnlockPack').onclick = unlockWithPasscode;
+    $('passcodeInput').addEventListener('keydown', e => { if (e.key === 'Enter') unlockWithPasscode(); });
+    $('btnImportPack').onclick = () => $('packFileInput').click();
   }
-  saveState();
-  $('qExpBody').textContent = (idx === q.answerIdx ? 'Correct. ' : 'Not quite. ') + (q.explanation || '');
-  $('qExpRef').textContent = 'Source: ' + (q.sourceRef || 'Manual');
-  $('qExplain').classList.remove('hide');
-  $('btnNextQ').textContent = QUIZ_IDX === QUIZ_QUEUE.length - 1 ? 'Finish Module ✓' : 'Next Question →';
-  $('btnNextQ').classList.remove('hide');
 }
 
-$('btnNextQ').onclick = () => {
-  if (QUIZ_IDX < QUIZ_QUEUE.length - 1){
-    QUIZ_IDX++;
-    renderQuestion();
-  } else {
-    if (CURRENT_SEC) { STATE.completed[CURRENT_SEC.id] = Date.now(); saveState(); }
-    showView('viewHome');
-    renderHome();
-  }
-};
-
-$('btnStartQuiz').onclick = () => CURRENT_SEC && startQuiz(CURRENT_SEC.questions, CURRENT_SEC.code);
-$('btnStartReview').onclick = () => {
-  CURRENT_SEC = null;
-  const secs = getSectionsForTab(ACTIVE_TAB);
-  const all = secs.flatMap(s => s.questions || []);
-  const qs = all.filter(q => STATE.missed[q.id]);
-  if (qs.length) startQuiz(qs, 'Miss Review');
-};
-$('btnBackHome1').onclick = () => { showView('viewHome'); renderHome(); };
-$('btnBackHome2').onclick = () => { showView('viewHome'); renderHome(); };
-$('btnSpeak').onclick = playSpeech;
-$('btnStopSpeak').onclick = stopSpeech;
-$('speedBtns').onclick = e => {
-  const b = e.target.closest('button[data-rate]');
-  if (!b) return;
-  SPEECH_RATE = parseFloat(b.dataset.rate);
-  $('speedBtns').querySelectorAll('button').forEach(x => x.classList.toggle('active', x === b));
-};
-
-// Passcode Unlock (PBKDF2-SHA256 + AES-256-GCM in browser Web Crypto)
-function b64ToBytes(b64){
+function b64ToBytes(b64) {
   const bin = atob(b64);
-  const arr = new Uint8Array(bin.length);
-  for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
-  return arr;
+  const out = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i);
+  return out;
 }
-async function unlockWithPasscode(){
-  const pw = ($('passcodeInput').value || '').trim();
-  if (!pw) return;
+
+async function unlockWithPasscode() {
+  const pass = ($('passcodeInput').value || '').trim();
+  const errEl = $('privErr');
   const btn = $('btnUnlockPack');
+  if (!pass) {
+    errEl.textContent = 'Enter your passcode first.';
+    errEl.classList.remove('hidden');
+    return;
+  }
   btn.disabled = true; btn.textContent = 'Unlocking…';
+  errEl.classList.add('hidden');
   try {
-    const enc = await fetch('./data/private-pack.enc.json').then(r => {
-      if (!r.ok) throw new Error('Encrypted pack not found');
-      return r.json();
-    });
-    const encUtf8 = new TextEncoder().encode(pw);
-    const baseKey = await crypto.subtle.importKey('raw', encUtf8, 'PBKDF2', false, ['deriveKey']);
+    const res = await fetch('./data/private-pack.enc.json');
+    if (!res.ok) throw new Error('Encrypted pack not found');
+    const enc = await res.json();
+    const baseKey = await crypto.subtle.importKey(
+      'raw', new TextEncoder().encode(pass), 'PBKDF2', false, ['deriveKey']
+    );
     const aesKey = await crypto.subtle.deriveKey(
       { name: 'PBKDF2', salt: b64ToBytes(enc.salt), iterations: enc.iterations || 300000, hash: 'SHA-256' },
       baseKey,
@@ -482,21 +613,559 @@ async function unlockWithPasscode(){
       b64ToBytes(enc.ct)
     );
     const parsed = JSON.parse(new TextDecoder().decode(ptBuf));
-    if (!parsed || !parsed.tracks) throw new Error('Invalid decrypted pack');
-    $('passcodeInput').value = '';
+    if (!parsed || !parsed.tracks) throw new Error('Invalid pack');
     savePrivatePack(parsed);
+    renderTabs();
     renderHome();
-  } catch (err) {
-    $('byoStatus').textContent = 'Incorrect passcode (or decryption failed). Please try again.';
-  } finally {
-    btn.disabled = false; btn.textContent = 'Unlock Manuals';
+  } catch (_) {
+    errEl.textContent = 'Incorrect passcode. Please try again.';
+    errEl.classList.remove('hidden');
+    btn.disabled = false; btn.textContent = 'Unlock';
   }
 }
-$('btnUnlockPack').onclick = unlockWithPasscode;
-$('passcodeInput').addEventListener('keydown', e => { if (e.key === 'Enter') unlockWithPasscode(); });
 
-// Private Pack Import / Clear
-$('btnImportPack').onclick = () => $('packFileInput').click();
+function renderHome() {
+  $('streakBadge').textContent = `${STATE.streak || 1}d streak`;
+  renderPrivateBox();
+
+  const tab = getTabObj();
+  const pkgs = getPackages();
+  const totalPkgs = pkgs.length;
+  const totalQs = pkgs.reduce((a, p) => a + (p.questions || []).length, 0);
+  const donePkgs = pkgs.filter(p => STATE.pkgScores[p.id] && STATE.pkgScores[p.id].bestPct >= (tab.passMark || 70)).length;
+  const answeredCorrect = pkgs.reduce((a, p) => a + (p.questions || []).filter(q => STATE.answered[q.id] === true).length, 0);
+  const readiness = totalQs ? Math.round((answeredCorrect / totalQs) * 100) : 0;
+  const missedList = getMissedForTrack();
+
+  // Next daily package to study
+  const nextIdx = pkgs.findIndex(p => !(STATE.pkgScores[p.id] && STATE.pkgScores[p.id].bestPct >= (tab.passMark || 70)));
+  const heroPkg = nextIdx >= 0 ? pkgs[nextIdx] : pkgs[0];
+  const allDone = totalPkgs > 0 && nextIdx === -1;
+
+  if (heroPkg) {
+    const pts = getTeachPoints(heroPkg);
+    const qCount = (heroPkg.questions || []).length;
+    const cites = (heroPkg.citations || []).slice(0, 2).join(' · ') || heroPkg.code;
+    const dayLabel = `DAY ${String(heroPkg.dayNum || (nextIdx >= 0 ? nextIdx + 1 : 1)).padStart(2, '0')}`;
+
+    if (allDone) {
+      $('heroCard').innerHTML = `
+        <div class="eyebrow">ALL DAILY PACKAGES COMPLETE · ${esc(tab.label.toUpperCase())}</div>
+        <div class="hero-title">Ready for Your ${esc(tab.label)} Final Exam</div>
+        <div class="hero-meta">${totalPkgs} daily packages studied · ${totalQs} exam questions · ${tab.passMark}% pass mark</div>
+        <div class="hero-actions">
+          <button class="btn-main" id="btnHeroExam">Take Track Final Exam →</button>
+          <button class="btn-sec" id="btnHeroReview">Review Day 01</button>
+        </div>
+      `;
+      $('btnHeroExam').onclick = () => startTrackExam();
+      $('btnHeroReview').onclick = () => openTeachPackage(pkgs[0]);
+    } else {
+      $('heroCard').innerHTML = `
+        <div class="eyebrow">TODAY'S DAILY PACKAGE · ${esc(tab.label.toUpperCase())} · ${dayLabel}</div>
+        <div class="hero-title">${esc(heroPkg.title)}</div>
+        <div class="hero-meta">${pts.length} teach points → ${qCount}-Q quiz at end · ~${heroPkg.minutes || 4} min · ${esc(cites)}</div>
+        <div class="hero-actions">
+          <button class="btn-main" id="btnHeroStart">Start Daily Package →</button>
+          <button class="btn-sec" id="btnHeroAudio" data-idle="▶ Listen (1.25×)">▶ Listen (1.25×)</button>
+        </div>
+      `;
+      $('btnHeroStart').onclick = () => openTeachPackage(heroPkg);
+      $('btnHeroAudio').onclick = () => {
+        const script = heroPkg.audioScript || pts.map((pt, i) => `Point ${i+1}: ${pt.title}. ${pt.body}`).join(' ');
+        speakText(script, $('btnHeroAudio'));
+      };
+    }
+  } else {
+    $('heroCard').innerHTML = `
+      <div class="eyebrow">${esc(tab.label.toUpperCase())}</div>
+      <div class="hero-title">No daily packages loaded yet</div>
+      <div class="hero-meta">Unlock your private manuals or pick another track tab above.</div>
+    `;
+  }
+
+  $('metricsGrid').innerHTML = `
+    <div class="m"><div class="mv">${readiness}%</div><div class="mk">Readiness</div></div>
+    <div class="m"><div class="mv">${donePkgs} / ${totalPkgs}</div><div class="mk">Packages</div></div>
+    <div class="m"><div class="mv">${missedList.length}</div><div class="mk">Missed Due</div></div>
+  `;
+
+  const bestExam = STATE.examBest[ACTIVE_TAB];
+  const examMeta = bestExam != null ? `Best exam: ${bestExam}%` : `${totalQs} Qs in exam pool`;
+  $('readinessCard').innerHTML = `
+    <div class="bar-head">
+      <span>Exam Readiness · ${esc(tab.label)} (${tab.passMark || 70}% pass)</span>
+      <span class="mono">${answeredCorrect} / ${totalQs} Qs</span>
+    </div>
+    <div class="track"><div class="fill" style="width:${readiness}%"></div></div>
+    <div class="exam-strip">
+      <div class="exam-copy">Finish daily packages, then sit the end-of-track exam · <span class="mono">${esc(examMeta)}</span></div>
+      <button class="${allDone ? 'btn' : 'btn-outline'}" id="btnStartTrackExam" ${totalQs === 0 ? 'disabled' : ''}>Take Track Exam →</button>
+    </div>
+  `;
+  $('btnStartTrackExam').onclick = () => startTrackExam();
+
+  if (missedList.length > 0) {
+    $('srAlert').classList.remove('hidden');
+    $('srAlert').innerHTML = `
+      <div>
+        <div class="a-lbl">SPACED REPETITION DUE</div>
+        <div class="a-txt">${missedList.length} missed ${missedList.length === 1 ? 'point' : 'points'} ready to clear</div>
+      </div>
+      <button class="btn-sm" id="btnReviewMissed">Review</button>
+    `;
+    $('btnReviewMissed').onclick = () => startSpacedRepReview(missedList);
+  } else {
+    $('srAlert').classList.add('hidden');
+  }
+
+  $('pkgListHeading').textContent = `DAILY STUDY PACKAGES · ${tab.label.toUpperCase()}`;
+  $('pkgList').innerHTML = pkgs.map((p, idx) => {
+    const pts = getTeachPoints(p);
+    const qCount = (p.questions || []).length;
+    const score = STATE.pkgScores[p.id];
+    const taught = !!STATE.taughtPkgs[p.id];
+    const dayCode = `DAY ${String(p.dayNum || idx + 1).padStart(2, '0')}`;
+    const cite = (p.citations && p.citations[0]) || p.code || '';
+    let badgeHtml = `<span class="tag">${pts.length} pts · ${qCount} Qs</span>`;
+    if (score && score.bestPct >= (tab.passMark || 70)) {
+      badgeHtml = `<span class="tag ok">✓ ${score.bestPct}%</span>`;
+    } else if (score) {
+      badgeHtml = `<span class="tag read">${score.bestPct}% · Retry</span>`;
+    } else if (idx === nextIdx) {
+      badgeHtml = `<span class="tag go">Start →</span>`;
+    } else if (taught) {
+      badgeHtml = `<span class="tag read">Quiz ready</span>`;
+    }
+    return `
+      <div class="mod" data-pkg="${esc(p.id)}">
+        <div>
+          <div class="m-code">${esc(dayCode)}${cite ? ' · ' + esc(cite) : ''}</div>
+          <div class="m-title">${esc(p.title)}</div>
+          <div class="m-sub">${pts.length} teach points → ${qCount}-Q quiz · ~${p.minutes || 4} min</div>
+        </div>
+        ${badgeHtml}
+      </div>
+    `;
+  }).join('');
+
+  $('pkgList').querySelectorAll('.mod').forEach(el => {
+    el.onclick = () => {
+      const pkg = pkgs.find(p => p.id === el.dataset.pkg);
+      if (pkg) openTeachPackage(pkg);
+    };
+  });
+}
+
+/* ==================== STEP 1: TEACH POINTS ==================== */
+function openTeachPackage(pkg) {
+  CUR_PKG = pkg;
+  TEACH_IDX = 0;
+  renderTeach();
+  showView('viewTeach');
+}
+
+function renderTeach() {
+  const pkg = CUR_PKG;
+  const pts = getTeachPoints(pkg);
+  const qCount = (pkg.questions || []).length;
+  const dayCode = `DAY ${String(pkg.dayNum || 1).padStart(2, '0')}`;
+  const isLast = TEACH_IDX >= pts.length - 1;
+  const pt = pts[TEACH_IDX] || { title: pkg.title, citation: '', body: '' };
+  const pct = pts.length ? Math.round(((TEACH_IDX + 1) / pts.length) * 100) : 100;
+
+  let bodyHtml = '';
+  if (TEACH_MODE === 'cards') {
+    bodyHtml = `
+      <div class="panel">
+        <div class="panel-top">
+          <span class="cite-chip">${esc(pt.citation || pkg.code || 'STUDY POINT')}</span>
+          <span class="mono">Point ${TEACH_IDX + 1} of ${pts.length}</span>
+        </div>
+        <div class="track" style="margin-bottom:14px;"><div class="fill" style="width:${pct}%"></div></div>
+        <div class="point-title">${esc(pt.title)}</div>
+        <p class="point-body">${esc(pt.body)}</p>
+        <div class="point-nav">
+          <button class="btn-ghost" id="btnPrevPt" ${TEACH_IDX === 0 ? 'disabled' : ''}>← Prev</button>
+          <button class="btn-outline" id="btnSpeakPt" data-idle="🔊 Listen">🔊 Listen</button>
+          ${isLast
+            ? `<button class="btn" id="btnStartPkgQuiz">Start ${qCount}-Q Quiz →</button>`
+            : `<button class="btn" id="btnNextPt">Got it · Next →</button>`}
+        </div>
+      </div>
+    `;
+  } else {
+    bodyHtml = `
+      <div class="panel">
+        <div class="panel-top">
+          <span class="cite-chip">${esc(dayCode)} BRIEFING SHEET</span>
+          <button class="btn-outline" id="btnSpeakAll" data-idle="▶ Listen All">▶ Listen All</button>
+        </div>
+        ${pts.map((item, i) => `
+          <div class="sheet-item">
+            <div class="sheet-num">POINT ${String(i + 1).padStart(2, '0')}${item.citation ? ' · ' + esc(item.citation) : ''}</div>
+            <div class="sheet-title">${esc(item.title)}</div>
+            <p class="sheet-body">${esc(item.body)}</p>
+          </div>
+        `).join('')}
+        <div style="margin-top:14px; display:flex; justify-content:flex-end;">
+          <button class="btn" id="btnStartPkgQuiz">Done Reading · Start ${qCount}-Q Quiz →</button>
+        </div>
+      </div>
+    `;
+  }
+
+  $('viewTeach').innerHTML = `
+    <div class="view-bar">
+      <button class="btn-ghost" id="btnBackHome">← Dashboard</button>
+      <div class="mode-switch">
+        <button class="mode-btn ${TEACH_MODE === 'cards' ? 'on' : ''}" id="modeCards">Cards</button>
+        <button class="mode-btn ${TEACH_MODE === 'sheet' ? 'on' : ''}" id="modeSheet">All Points</button>
+      </div>
+    </div>
+
+    <div class="stepper">
+      <div class="step-pill active">1. Teach Points (${pts.length})</div>
+      <div class="step-pill" id="jumpQuiz">2. Package Quiz (${qCount})</div>
+    </div>
+
+    <div style="margin:0 0 10px;">
+      <div class="m-code">${esc(dayCode)} · ${esc(getTabObj().label.toUpperCase())}</div>
+      <div style="font-size:16px; font-weight:800;">${esc(pkg.title)}</div>
+    </div>
+
+    ${bodyHtml}
+  `;
+
+  $('btnBackHome').onclick = () => { renderHome(); showView('viewHome'); };
+  $('modeCards').onclick = () => { TEACH_MODE = 'cards'; renderTeach(); };
+  $('modeSheet').onclick = () => { TEACH_MODE = 'sheet'; renderTeach(); };
+  $('jumpQuiz').onclick = () => startPackageQuiz(pkg);
+
+  if ($('btnPrevPt')) $('btnPrevPt').onclick = () => { stopSpeech(); TEACH_IDX = Math.max(0, TEACH_IDX - 1); renderTeach(); };
+  if ($('btnNextPt')) $('btnNextPt').onclick = () => { stopSpeech(); TEACH_IDX = Math.min(pts.length - 1, TEACH_IDX + 1); renderTeach(); };
+  if ($('btnSpeakPt')) $('btnSpeakPt').onclick = () => speakText(`${pt.title}. ${pt.body}`, $('btnSpeakPt'));
+  if ($('btnSpeakAll')) $('btnSpeakAll').onclick = () => {
+    const full = pts.map((x, i) => `Point ${i + 1}, ${x.title}. ${x.body}`).join(' ');
+    speakText(full, $('btnSpeakAll'));
+  };
+  if ($('btnStartPkgQuiz')) $('btnStartPkgQuiz').onclick = () => {
+    STATE.taughtPkgs[pkg.id] = true;
+    bumpStreak();
+    saveState();
+    startPackageQuiz(pkg);
+  };
+}
+
+/* ==================== STEP 2: PACKAGE QUIZ ==================== */
+function startPackageQuiz(pkg) {
+  CUR_PKG = pkg;
+  QUIZ_IS_SR = false;
+  QUIZ_QS = (pkg.questions || []).slice();
+  QUIZ_IDX = 0;
+  QUIZ_SCORE = 0;
+  QUIZ_ANSWERED = false;
+  renderQuiz();
+  showView('viewQuiz');
+}
+
+function startSpacedRepReview(missedList) {
+  CUR_PKG = { id: '__sr__', title: 'Spaced Repetition Review', dayNum: 0, code: 'REVIEW' };
+  QUIZ_IS_SR = true;
+  QUIZ_QS = missedList.map(x => x.q);
+  QUIZ_IDX = 0;
+  QUIZ_SCORE = 0;
+  QUIZ_ANSWERED = false;
+  renderQuiz();
+  showView('viewQuiz');
+}
+
+function renderQuiz() {
+  if (QUIZ_IDX >= QUIZ_QS.length) {
+    renderQuizSummary();
+    return;
+  }
+  const q = QUIZ_QS[QUIZ_IDX];
+  const pct = Math.round(((QUIZ_IDX + 1) / QUIZ_QS.length) * 100);
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+
+  $('viewQuiz').innerHTML = `
+    <div class="view-bar">
+      <button class="btn-ghost" id="btnQuizBack">${QUIZ_IS_SR ? '← Dashboard' : '← Review Points'}</button>
+      <span class="mono">Question ${QUIZ_IDX + 1} of ${QUIZ_QS.length}</span>
+    </div>
+
+    ${QUIZ_IS_SR ? '' : `
+      <div class="stepper">
+        <div class="step-pill done" id="backToTeach">✓ 1. Teach Points</div>
+        <div class="step-pill active">2. Package Quiz</div>
+      </div>
+    `}
+
+    <div class="panel">
+      <div class="panel-top">
+        <span class="cite-chip">${esc(q.sourceRef || q.citation || (CUR_PKG && CUR_PKG.code) || 'QUIZ')}</span>
+        <span class="mono">${esc(q.topic || (CUR_PKG && CUR_PKG.title) || '')}</span>
+      </div>
+      <div class="track" style="margin-bottom:12px;"><div class="fill" style="width:${pct}%"></div></div>
+      <div class="q-prompt">${esc(q.prompt)}</div>
+      <div class="opts" id="quizOpts">
+        ${(q.options || []).map((opt, idx) => `
+          <button class="opt" data-idx="${idx}">
+            <span class="ltr">${letters[idx] || idx + 1}</span>
+            <span>${esc(opt)}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div id="quizFb"></div>
+      <div id="quizNextRow" class="hidden" style="margin-top:12px; display:flex; justify-content:flex-end;">
+        <button class="btn" id="btnQuizNext">${QUIZ_IDX === QUIZ_QS.length - 1 ? 'Finish Quiz →' : 'Next Question →'}</button>
+      </div>
+    </div>
+  `;
+
+  $('btnQuizBack').onclick = () => {
+    if (QUIZ_IS_SR) { renderHome(); showView('viewHome'); }
+    else { renderTeach(); showView('viewTeach'); }
+  };
+  if ($('backToTeach')) $('backToTeach').onclick = () => { renderTeach(); showView('viewTeach'); };
+
+  $('quizOpts').querySelectorAll('.opt').forEach(btn => {
+    btn.onclick = () => {
+      if (QUIZ_ANSWERED) return;
+      QUIZ_ANSWERED = true;
+      const pick = Number(btn.dataset.idx);
+      const right = q.answerIdx;
+      const isGood = pick === right;
+      bumpStreak();
+      STATE.answered[q.id] = isGood;
+      if (isGood) {
+        QUIZ_SCORE++;
+        delete STATE.missed[q.id];
+      } else {
+        STATE.missed[q.id] = { trackId: ACTIVE_TAB, pkgId: CUR_PKG.id, count: ((STATE.missed[q.id] && STATE.missed[q.id].count) || 0) + 1 };
+      }
+      saveState();
+
+      $('quizOpts').querySelectorAll('.opt').forEach(b => {
+        b.disabled = true;
+        const i = Number(b.dataset.idx);
+        if (i === right) b.classList.add('correct');
+        else if (i === pick && !isGood) b.classList.add('wrong');
+      });
+
+      $('quizFb').innerHTML = `
+        <div class="fb ${isGood ? 'good' : 'bad'}">
+          <div class="fb-title">${isGood ? '✓ Correct' : '✕ Review this point'}</div>
+          <div>${esc(q.explanation || '')}</div>
+        </div>
+      `;
+      $('quizNextRow').classList.remove('hidden');
+      $('btnQuizNext').onclick = () => {
+        QUIZ_IDX++;
+        QUIZ_ANSWERED = false;
+        renderQuiz();
+      };
+    };
+  });
+}
+
+function renderQuizSummary() {
+  const total = QUIZ_QS.length || 1;
+  const pct = Math.round((QUIZ_SCORE / total) * 100);
+  const tab = getTabObj();
+  const passed = pct >= (tab.passMark || 70);
+
+  if (!QUIZ_IS_SR && CUR_PKG) {
+    STATE.taughtPkgs[CUR_PKG.id] = true;
+    const prev = STATE.pkgScores[CUR_PKG.id];
+    STATE.pkgScores[CUR_PKG.id] = {
+      bestPct: prev ? Math.max(prev.bestPct, pct) : pct,
+      correct: QUIZ_SCORE,
+      total
+    };
+    saveState();
+  }
+
+  const pkgs = getPackages();
+  const curIdx = pkgs.findIndex(p => p.id === CUR_PKG.id);
+  const nextPkg = !QUIZ_IS_SR && curIdx >= 0 && curIdx + 1 < pkgs.length ? pkgs[curIdx + 1] : null;
+
+  $('viewQuiz').innerHTML = `
+    <div class="view-bar">
+      <button class="btn-ghost" id="btnSumHome">← Dashboard</button>
+      <span class="mono">${QUIZ_IS_SR ? 'REVIEW COMPLETE' : 'DAILY PACKAGE COMPLETE'}</span>
+    </div>
+
+    <div class="panel" style="text-align:center;">
+      <span class="pass-badge ${passed ? 'pass' : 'fail'}">${passed ? '✓ PACKAGE MASTERED' : 'NEEDS ONE MORE PASS'}</span>
+      <div class="score-big">${pct}%</div>
+      <div style="font-size:14px; font-weight:700; margin-bottom:4px;">${QUIZ_SCORE} of ${total} correct · ${esc(CUR_PKG.title)}</div>
+      <div style="font-size:12px; color:var(--muted); margin-bottom:16px;">
+        ${QUIZ_IS_SR ? 'Cleared items were removed from your Spaced Repetition queue.' : 'Missed questions were added to your Spaced Repetition queue automatically.'}
+      </div>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        ${nextPkg ? `<button class="btn" id="btnNextPkg">Next Daily Package (Day ${String(nextPkg.dayNum || curIdx + 2).padStart(2, '0')}) →</button>` : `<button class="btn" id="btnGoExam">Take ${esc(tab.label)} Final Exam →</button>`}
+        ${!QUIZ_IS_SR ? `<button class="btn-outline" id="btnRetakePkg">Review Points &amp; Retake</button>` : ''}
+        <button class="btn-ghost" id="btnDoneHome">Dashboard</button>
+      </div>
+    </div>
+  `;
+
+  $('btnSumHome').onclick = $('btnDoneHome').onclick = () => { renderHome(); showView('viewHome'); };
+  if ($('btnNextPkg')) $('btnNextPkg').onclick = () => openTeachPackage(nextPkg);
+  if ($('btnGoExam')) $('btnGoExam').onclick = () => startTrackExam();
+  if ($('btnRetakePkg')) $('btnRetakePkg').onclick = () => openTeachPackage(CUR_PKG);
+}
+
+/* ==================== STEP 3: END-OF-TRACK EXAM ==================== */
+function startTrackExam() {
+  const pkgs = getPackages();
+  const pool = [];
+  for (const p of pkgs) {
+    for (const q of (p.questions || [])) {
+      pool.push({ ...q, _pkgTitle: p.title, _dayCode: `Day ${String(p.dayNum || 1).padStart(2, '0')}` });
+    }
+  }
+  // Fisher-Yates shuffle, cap at 20 questions
+  for (let i = pool.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [pool[i], pool[j]] = [pool[j], pool[i]];
+  }
+  EXAM_QS = pool.slice(0, Math.min(20, pool.length));
+  EXAM_ANS = {};
+  EXAM_IDX = 0;
+  EXAM_SUBMITTED = false;
+  renderExam();
+  showView('viewExam');
+}
+
+function renderExam() {
+  const tab = getTabObj();
+  if (EXAM_SUBMITTED) {
+    renderExamResults();
+    return;
+  }
+  const q = EXAM_QS[EXAM_IDX];
+  const letters = ['A', 'B', 'C', 'D', 'E'];
+  const answeredCount = Object.keys(EXAM_ANS).length;
+
+  $('viewExam').innerHTML = `
+    <div class="view-bar">
+      <button class="btn-ghost" id="btnExitExam">← Exit Exam</button>
+      <span class="mono">${esc(tab.label.toUpperCase())} FINAL EXAM · ${answeredCount}/${EXAM_QS.length} ANSWERED</span>
+    </div>
+
+    <div class="exam-dots" id="examDots">
+      ${EXAM_QS.map((_, i) => `
+        <button class="dot ${i === EXAM_IDX ? 'cur' : ''} ${EXAM_ANS[i] != null ? 'ans' : ''}" data-i="${i}">${i + 1}</button>
+      `).join('')}
+    </div>
+
+    <div class="panel">
+      <div class="panel-top">
+        <span class="cite-chip">${esc(q._dayCode)} · EXAM Q${EXAM_IDX + 1}</span>
+        <span class="mono">Pass mark: ${tab.passMark || 70}%</span>
+      </div>
+      <div class="q-prompt">${esc(q.prompt)}</div>
+      <div class="opts" id="examOpts">
+        ${(q.options || []).map((opt, idx) => `
+          <button class="opt ${EXAM_ANS[EXAM_IDX] === idx ? 'selected' : ''}" data-idx="${idx}">
+            <span class="ltr">${letters[idx] || idx + 1}</span>
+            <span>${esc(opt)}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div class="point-nav" style="margin-top:16px;">
+        <button class="btn-ghost" id="btnExamPrev" ${EXAM_IDX === 0 ? 'disabled' : ''}>← Prev</button>
+        ${EXAM_IDX < EXAM_QS.length - 1
+          ? `<button class="btn" id="btnExamNext">Next →</button>`
+          : `<button class="btn" id="btnExamSubmit">Submit Exam (${answeredCount}/${EXAM_QS.length})</button>`}
+      </div>
+      ${EXAM_IDX < EXAM_QS.length - 1 && answeredCount === EXAM_QS.length
+        ? `<div style="margin-top:10px; text-align:right;"><button class="btn-outline" id="btnExamSubmitEarly">Submit Exam Now →</button></div>`
+        : ''}
+    </div>
+  `;
+
+  $('btnExitExam').onclick = () => { renderHome(); showView('viewHome'); };
+  $('examDots').querySelectorAll('.dot').forEach(d => {
+    d.onclick = () => { EXAM_IDX = Number(d.dataset.i); renderExam(); };
+  });
+  $('examOpts').querySelectorAll('.opt').forEach(b => {
+    b.onclick = () => {
+      EXAM_ANS[EXAM_IDX] = Number(b.dataset.idx);
+      renderExam();
+    };
+  });
+  if ($('btnExamPrev')) $('btnExamPrev').onclick = () => { EXAM_IDX = Math.max(0, EXAM_IDX - 1); renderExam(); };
+  if ($('btnExamNext')) $('btnExamNext').onclick = () => { EXAM_IDX = Math.min(EXAM_QS.length - 1, EXAM_IDX + 1); renderExam(); };
+  const submitFn = () => { EXAM_SUBMITTED = true; bumpStreak(); renderExam(); };
+  if ($('btnExamSubmit')) $('btnExamSubmit').onclick = submitFn;
+  if ($('btnExamSubmitEarly')) $('btnExamSubmitEarly').onclick = submitFn;
+}
+
+function renderExamResults() {
+  const tab = getTabObj();
+  let correct = 0;
+  const misses = [];
+  EXAM_QS.forEach((q, i) => {
+    const pick = EXAM_ANS[i];
+    const ok = pick === q.answerIdx;
+    STATE.answered[q.id] = ok;
+    if (ok) {
+      correct++;
+      delete STATE.missed[q.id];
+    } else {
+      STATE.missed[q.id] = { trackId: ACTIVE_TAB, pkgId: '__exam__', count: ((STATE.missed[q.id] && STATE.missed[q.id].count) || 0) + 1 };
+      misses.push({ q, pick });
+    }
+  });
+  const pct = EXAM_QS.length ? Math.round((correct / EXAM_QS.length) * 100) : 0;
+  const passed = pct >= (tab.passMark || 70);
+  STATE.examBest[ACTIVE_TAB] = Math.max(STATE.examBest[ACTIVE_TAB] || 0, pct);
+  saveState();
+
+  $('viewExam').innerHTML = `
+    <div class="view-bar">
+      <button class="btn-ghost" id="btnExamHome">← Dashboard</button>
+      <span class="mono">${esc(tab.label.toUpperCase())} EXAM DEBRIEF</span>
+    </div>
+
+    <div class="panel" style="text-align:center;">
+      <span class="pass-badge ${passed ? 'pass' : 'fail'}">${passed ? '✓ EXAM PASSED' : 'BELOW PASS MARK (' + (tab.passMark || 70) + '%)'}</span>
+      <div class="score-big">${pct}%</div>
+      <div style="font-size:14px; font-weight:700; margin-bottom:14px;">${correct} of ${EXAM_QS.length} correct · ${misses.length} to review</div>
+      <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
+        <button class="btn" id="btnRetakeExam">New Shuffled Exam</button>
+        <button class="btn-outline" id="btnBackDash">Back to Dashboard</button>
+      </div>
+    </div>
+
+    ${misses.length ? `
+      <div class="sec-hdr"><span>MISSED POINTS DEBRIEF</span><span class="mono">${misses.length} ADDED TO REVIEW</span></div>
+      <div class="panel">
+        ${misses.map(({ q, pick }) => `
+          <div class="review-item">
+            <div style="display:flex; justify-content:space-between; gap:8px; flex-wrap:wrap; margin-bottom:4px;">
+              <span class="cite-chip">${esc(q.sourceRef || q._dayCode)}</span>
+              <span class="mono">${esc(q.topic || q._pkgTitle)}</span>
+            </div>
+            <div style="font-size:13.5px; font-weight:700; margin:4px 0 6px;">${esc(q.prompt)}</div>
+            <div style="font-size:12.5px; color:var(--green); font-weight:700; margin-bottom:4px;">✓ Correct: ${esc((q.options || [])[q.answerIdx] || '')}</div>
+            ${pick != null ? `<div style="font-size:12px; color:var(--red); margin-bottom:5px;">✕ Your answer: ${esc((q.options || [])[pick] || '')}</div>` : '<div style="font-size:12px; color:var(--red); margin-bottom:5px;">✕ Unanswered</div>'}
+            <div style="font-size:12.5px; color:#334155; line-height:1.5;">${esc(q.explanation || '')}</div>
+          </div>
+        `).join('')}
+      </div>
+    ` : ''}
+  `;
+
+  $('btnExamHome').onclick = $('btnBackDash').onclick = () => { renderHome(); showView('viewHome'); };
+  $('btnRetakeExam').onclick = () => startTrackExam();
+}
+
+/* Private JSON file import */
 $('packFileInput').onchange = async e => {
   const f = e.target.files && e.target.files[0];
   if (!f) return;
@@ -504,24 +1173,21 @@ $('packFileInput').onchange = async e => {
     const parsed = JSON.parse(await f.text());
     if (!parsed || !parsed.tracks) throw new Error('Invalid pack format');
     savePrivatePack(parsed);
+    renderTabs();
     renderHome();
   } catch (err) {
     alert('Could not load private pack JSON: ' + err.message);
   }
   e.target.value = '';
 };
-$('btnClearPack').onclick = () => {
-  savePrivatePack(null);
-  renderHome();
-};
 
-if ('serviceWorker' in navigator){
-  navigator.serviceWorker.register('./sw.js').catch(()=>{});
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('./sw.js').catch(() => {});
 }
 
 fetch('./data/tracks.json').then(r => r.json()).then(d => {
   DATA = d;
-  if (STATE.activeTab && DATA.tabs.some(t => t.id === STATE.activeTab)){
+  if (STATE.activeTab && DATA.tabs.some(t => t.id === STATE.activeTab)) {
     ACTIVE_TAB = STATE.activeTab;
   }
   renderTabs();

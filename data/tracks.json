@@ -4,55 +4,64 @@
       "id": "pstar",
       "label": "PSTAR",
       "subtitle": "Pre-Solo Air Regs (TP 11919) \u00b7 Free",
-      "privateSupported": false
+      "privateSupported": false,
+      "passMark": 90
     },
     {
       "id": "roca",
       "label": "ROC-A",
       "subtitle": "Restricted Operator Certificate (Aeronautical)",
-      "privateSupported": false
+      "privateSupported": false,
+      "passMark": 70
     },
     {
       "id": "ppl",
       "label": "PPL",
       "subtitle": "Private Pilot Licence (PPAER)",
-      "privateSupported": false
+      "privateSupported": false,
+      "passMark": 60
     },
     {
       "id": "cpl",
       "label": "CPL",
       "subtitle": "Commercial Pilot Licence (CPAER)",
-      "privateSupported": false
+      "privateSupported": false,
+      "passMark": 60
     },
     {
       "id": "inrat",
       "label": "INRAT",
       "subtitle": "Instrument Rating (Group 1 / 3)",
-      "privateSupported": false
+      "privateSupported": false,
+      "passMark": 70
     },
     {
       "id": "iatra",
       "label": "IATRA",
       "subtitle": "Two-Crew Aeroplane (704 / 705)",
-      "privateSupported": false
+      "privateSupported": false,
+      "passMark": 70
     },
     {
       "id": "atpl",
       "label": "ATPL",
       "subtitle": "Airline Transport (SAMRA / SARON)",
-      "privateSupported": false
+      "privateSupported": false,
+      "passMark": 70
     },
     {
       "id": "airline-initial",
       "label": "Airline Initial",
       "subtitle": "705 Type / Systems / SOPs \u00b7 BYO Private Manuals",
-      "privateSupported": true
+      "privateSupported": true,
+      "passMark": 80
     },
     {
       "id": "captain-upgrade",
       "label": "Captain Upgrade",
       "subtitle": "PIC Authority / COM / CBA \u00b7 BYO Private Manuals",
-      "privateSupported": true
+      "privateSupported": true,
+      "passMark": 80
     }
   ],
   "sectionsByTrack": {
@@ -128,6 +137,34 @@
             "explanation": "CAR 602.19(8)-(9) states that while a higher approaching aircraft gives way to a lower one, the lower aircraft shall not overtake or cut in front of a higher aircraft that is in the final stages of an approach to land.",
             "sourceRef": "CAR 602.19(8)-(9); TC AIM RAC 1.8 (Oct 1, 2026)"
           }
+        ],
+        "dayNum": 1,
+        "teachPoints": [
+          {
+            "title": "Safety overrides right of way",
+            "citation": "CAR 602.19 (TC AIM RAC 1.8, Oct 1, 2026)",
+            "body": "even with right of way, take avoiding action if there is any collision risk, and always give way to an aircraft in an emergency (CAR 602.19(1))."
+          },
+          {
+            "title": "Converging at the same altitude",
+            "citation": "CAR 602.19 (TC AIM RAC 1.8, Oct 1, 2026)",
+            "body": "give way to the aircraft on your right, except power-driven heavier-than-air gives way to airships, gliders, balloons, and aircraft towing or carrying a slung load (CAR 602.19(2))."
+          },
+          {
+            "title": "Head-on and overtaking",
+            "citation": "CAR 602.19 (TC AIM RAC 1.8, Oct 1, 2026)",
+            "body": "both aircraft alter heading to the right when approaching head-on; an overtaking aircraft alters heading to the right until entirely passed and clear (CAR 602.19(5)-(6))."
+          },
+          {
+            "title": "Landing priority",
+            "citation": "CAR 602.19 (TC AIM RAC 1.8, Oct 1, 2026)",
+            "body": "aircraft in flight or on the surface give way to aircraft landing or about to land; higher approaching aircraft give way to lower, but a lower aircraft may not overtake or cut in front of a higher aircraft on final (CAR 602.19(7)-(9))."
+          },
+          {
+            "title": "Why it matters",
+            "citation": "CAR 602.19 (TC AIM RAC 1.8, Oct 1, 2026)",
+            "body": "Before your first solo, right-of-way rules must be automatic\u2014hesitating for two seconds in a busy circuit or converging VFR corridor is how mid-airs happen."
+          }
         ]
       },
       {
@@ -199,6 +236,34 @@
             "answerIdx": 0,
             "explanation": "TC AIM RAC 4.4.7 specifies that in flight, visual signals may be acknowledged by distinct rocking of the aircraft, or at night by a single flash of a landing light.",
             "sourceRef": "TC AIM RAC 4.4.7 (Oct 1, 2026)"
+          }
+        ],
+        "dayNum": 2,
+        "teachPoints": [
+          {
+            "title": "On the ground (RAC 4.2.11, Table 4.2)",
+            "citation": "TC AIM RAC 4.2.11, Table 4.2 (Oct 1, 2026)",
+            "body": "Steady green = cleared for takeoff; flashing green = cleared to taxi; steady red = stop; flashing red = taxi clear of landing area/runway; flashing white = return to starting point."
+          },
+          {
+            "title": "In flight (RAC 4.4.7, Table 4.3)",
+            "citation": "TC AIM RAC 4.2.11, Table 4.2 (Oct 1, 2026)",
+            "body": "Steady green = cleared to land; flashing green = return for landing (followed by steady green); steady red = give way and continue circling; flashing red = aerodrome unsafe, do not land."
+          },
+          {
+            "title": "Acknowledgement on the ground by day",
+            "citation": "RAC 4.2.11",
+            "body": "full movement of rudder or ailerons at least three times in succession, or taxiing to the authorized position (RAC 4.2.11)."
+          },
+          {
+            "title": "Acknowledgement in flight",
+            "citation": "RAC 4.4.7",
+            "body": "distinct rocking of the aircraft (wings), or at night a single flash of a landing light (RAC 4.4.7)."
+          },
+          {
+            "title": "Why it matters",
+            "citation": "TC AIM RAC 4.2.11, Table 4.2 (Oct 1, 2026)",
+            "body": "A dead comm radio in a Class C or D control zone is a classic student-pilot surprise\u2014knowing every light-gun signal cold keeps you calm and legal."
           }
         ]
       },
@@ -273,6 +338,34 @@
             "explanation": "Per TC AIM RAC 4.5.6, if there is no acknowledgement of a directed transmission to a ground station or vehicle operator, reports shall be made in the broadcast format unless two-way contact is subsequently established.",
             "sourceRef": "TC AIM RAC 4.5.6 (Oct 1, 2026)"
           }
+        ],
+        "dayNum": 3,
+        "teachPoints": [
+          {
+            "title": "En-route VFR monitoring",
+            "citation": "TC AIM RAC 4.5.6 NOTE; RAC 4.2.9",
+            "body": "continuously monitor 126.7 MHz when in uncontrolled airspace or on an airway and not communicating on an MF or ATF (TC AIM RAC 4.5.6 NOTE; RAC 4.2.9)."
+          },
+          {
+            "title": "ATF frequency",
+            "citation": "TC AIM RAC 4.5.5",
+            "body": "normally the UNICOM frequency where one exists, or 123.2 MHz where no UNICOM exists (TC AIM RAC 4.5.5)."
+          },
+          {
+            "title": "MF arrival / transit timing",
+            "citation": "CAR 602.101, 602.103; TC AIM RAC 4.5.7",
+            "body": "report before entering the MF area\u2014at least 5 minutes prior where circumstances permit\u2014giving position, altitude, and intentions, and report clear when exiting (CAR 602.101, 602.103; TC AIM RAC 4.5.7)."
+          },
+          {
+            "title": "No reply on directed call",
+            "citation": "TC AIM RAC 4.5.6",
+            "body": "switch to broadcast format ('[Aerodrome] Traffic') unless two-way contact is later established with the ground station or vehicle operator (TC AIM RAC 4.5.6)."
+          },
+          {
+            "title": "Why it matters",
+            "citation": "TC AIM RAC 4.5.5, 4.5.6, 4.5.7 (Oct 1, 2026)",
+            "body": "Most Canadian student solo flying happens at uncontrolled MF/ATF aerodromes\u2014crisp, timely calls keep you predictable to every other airplane in the circuit."
+          }
         ]
       },
       {
@@ -331,6 +424,29 @@
             "explanation": "A white X (or yellow X on taxiways) indicates a closed runway or maneuvering area \u2014 do not land or taxi on it.",
             "sourceRef": "TC AIM AGA 5.4 \u00b7 TP 11919 Sec 4"
           }
+        ],
+        "dayNum": 4,
+        "teachPoints": [
+          {
+            "title": "Standard circuit",
+            "citation": "CAR 602.96\u2013602.104",
+            "body": "LEFT-HAND turns at 1,000 ft AGL (unless CFS specifies right-hand)."
+          },
+          {
+            "title": "Uncontrolled join",
+            "citation": "CAR 602.96\u2013602.104",
+            "body": "cross overhead \u2265500 ft above circuit altitude, descend on dead side, join mid-downwind."
+          },
+          {
+            "title": "MF (Mandatory Frequency)",
+            "citation": "CAR 602.96\u2013602.104",
+            "body": "2-way radio required (typically 5 NM / 3,000 ft AGL)."
+          },
+          {
+            "title": "ATF (Aerodrome Traffic Frequency)",
+            "citation": "CAR 602.96\u2013602.104",
+            "body": "broadcast intentions; no ground station required."
+          }
         ]
       }
     ],
@@ -364,6 +480,24 @@
             "explanation": "Readability 3 means 'Readable, but with difficulty' per ISED RIC-21.",
             "sourceRef": "ISED RIC-21 \u00b7 ROC-A"
           }
+        ],
+        "dayNum": 1,
+        "teachPoints": [
+          {
+            "title": "Readability scale",
+            "citation": "ISED RIC-21 (ROC-A Study Guide)",
+            "body": "1 (Unreadable) to 5 (Perfectly readable)."
+          },
+          {
+            "title": "Priority order",
+            "citation": "ISED RIC-21 (ROC-A Study Guide)",
+            "body": "Distress (MAYDAY) > Urgency (PAN-PAN) > ATC clearances > Flight safety."
+          },
+          {
+            "title": "Emergency VHF frequency",
+            "citation": "ISED RIC-21 (ROC-A Study Guide)",
+            "body": "121.5 MHz."
+          }
         ]
       }
     ],
@@ -396,6 +530,24 @@
             "answerIdx": 2,
             "explanation": "CAR 602.114 requires at least 3 SM flight visibility, 500 ft vertical, and 1 SM horizontal distance from cloud in controlled airspace.",
             "sourceRef": "CAR 602.114 \u00b7 TP 12880 (PPL)"
+          }
+        ],
+        "dayNum": 1,
+        "teachPoints": [
+          {
+            "title": "Controlled airspace VFR",
+            "citation": "CAR 602.114",
+            "body": "3 SM vis \u00b7 500 ft vertical \u00b7 1 SM horizontal from cloud (CAR 602.114)."
+          },
+          {
+            "title": "Uncontrolled <1,000 ft AGL (Day)",
+            "citation": "CAR 602.115",
+            "body": "2 SM vis \u00b7 clear of cloud (CAR 602.115)."
+          },
+          {
+            "title": "Day VFR fuel reserve",
+            "citation": "CAR 602.88",
+            "body": "destination + 30 min normal cruise (CAR 602.88)."
           }
         ]
       }
@@ -431,6 +583,24 @@
             "explanation": "CAR 602.88(3)(a)(ii) requires enough fuel to fly to the destination and thereafter for 45 minutes at normal cruising speed for night VFR.",
             "sourceRef": "CAR 602.88(3) \u00b7 TP 12881 (CPL)"
           }
+        ],
+        "dayNum": 1,
+        "teachPoints": [
+          {
+            "title": "Key Concept",
+            "citation": "CAR 404.04",
+            "body": "Category 1 medical required for CPL privileges (CAR 404.04)."
+          },
+          {
+            "title": "Night VFR fuel reserve",
+            "citation": "CAR 602.88",
+            "body": "destination + 45 min normal cruise (CAR 602.88)."
+          },
+          {
+            "title": "703 Air Taxi",
+            "citation": "CAR 401.30",
+            "body": "\u22649 passenger seats; 704 Commuter: 10\u201319 passenger seats."
+          }
         ]
       }
     ],
@@ -465,6 +635,24 @@
             "explanation": "Per CAP GEN, standard IFR alternate minima for one usable precision approach are 600 ft ceiling and 2 SM visibility (or 300 ft above HAT + 1 SM above landing vis, whichever is greater).",
             "sourceRef": "CAP GEN \u00b7 TP 691 (INRAT)"
           }
+        ],
+        "dayNum": 1,
+        "teachPoints": [
+          {
+            "title": "Standard Alternate Minima",
+            "citation": "CAP GEN",
+            "body": "Precision 600-2 \u00b7 Non-Precision 800-2 (CAP GEN)."
+          },
+          {
+            "title": "IFR Fuel",
+            "citation": "CAR 602.88",
+            "body": "Destination + Alternate (if required) + 45 min normal cruise (CAR 602.88)."
+          },
+          {
+            "title": "Key Concept",
+            "citation": "CAP GEN Alternate Minima",
+            "body": "6-6-6 / IPC currency rules under CAR 401.05."
+          }
         ]
       }
     ],
@@ -497,6 +685,24 @@
             "answerIdx": 2,
             "explanation": "RVSM airspace in Canada extends from FL290 to FL410 inclusive, allowing 1,000 ft vertical separation for approved aircraft.",
             "sourceRef": "TC AIM RAC 12.15 \u00b7 TP 13524 (IATRA)"
+          }
+        ],
+        "dayNum": 1,
+        "teachPoints": [
+          {
+            "title": "Standard Pressure Region",
+            "citation": "TC AIM RAC 8.6",
+            "body": "29.92 inHg at/above FL180 in SDA (TC AIM RAC 8.6)."
+          },
+          {
+            "title": "RVSM airspace",
+            "citation": "TC AIM RAC 8.6",
+            "body": "FL290 to FL410 inclusive (1,000 ft vertical separation)."
+          },
+          {
+            "title": "Key Concept",
+            "citation": "TC AIM RAC 8.6",
+            "body": "CAR 700 Subpart 700 FDP limits apply across 703/704/705."
           }
         ]
       }
@@ -532,6 +738,24 @@
             "explanation": "CAR 421.34(4) requires a minimum of 1,500 hours total flight time for an ATPL-A.",
             "sourceRef": "CAR 421.34 \u00b7 TP 690 (SAMRA/SARON)"
           }
+        ],
+        "dayNum": 1,
+        "teachPoints": [
+          {
+            "title": "CAR 705 Co-Authority Dispatch",
+            "citation": "CAR 705.20",
+            "body": "PIC and Flight Dispatcher share operational control."
+          },
+          {
+            "title": "CAR 700.28",
+            "citation": "CAR 705.20",
+            "body": "Max FDP varies from 9h to 13h based on report time & sectors."
+          },
+          {
+            "title": "ATPL minimum hours",
+            "citation": "CAR 421.34",
+            "body": "1,500h total including 250h PIC / PICUS (CAR 421.34)."
+          }
         ]
       }
     ],
@@ -564,6 +788,19 @@
             "explanation": "Sterile flight deck procedures eliminate non-essential conversation and duties during critical phases of flight.",
             "sourceRef": "CAR 705 Standard SOP"
           }
+        ],
+        "dayNum": 1,
+        "teachPoints": [
+          {
+            "title": "Public placeholder",
+            "citation": "CAR 705 Generic",
+            "body": "load your private JSON pack below for your actual AOM / QRH drills."
+          },
+          {
+            "title": "100% client-side",
+            "citation": "CAR 705 Generic",
+            "body": "private manual packs stay strictly in your phone's localStorage and never touch GitHub."
+          }
         ]
       }
     ],
@@ -595,6 +832,19 @@
             "answerIdx": 2,
             "explanation": "The Pilot-in-Command (PIC) holds final authority and responsibility for the operation and safety of the aircraft and all persons on board.",
             "sourceRef": "CAR 602.02 \u00b7 Captain Command"
+          }
+        ],
+        "dayNum": 1,
+        "teachPoints": [
+          {
+            "title": "Public placeholder",
+            "citation": "CAR 602.02",
+            "body": "load your private JSON pack below for your actual COM / CBA drills."
+          },
+          {
+            "title": "CAR 602.02",
+            "citation": "CAR 602.02",
+            "body": "Final authority and responsibility for the safety of the aircraft rests with the PIC."
           }
         ]
       }
