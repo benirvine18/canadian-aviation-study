@@ -176,7 +176,7 @@
         "bullets": [
           "On the ground (RAC 4.2.11, Table 4.2): Steady green = cleared for takeoff; flashing green = cleared to taxi; steady red = stop; flashing red = taxi clear of landing area/runway; flashing white = return to starting point.",
           "In flight (RAC 4.4.7, Table 4.3): Steady green = cleared to land; flashing green = return for landing (followed by steady green); steady red = give way and continue circling; flashing red = aerodrome unsafe, do not land.",
-          "Acknowledgement on the ground by day: full movement of rudder or ailerons at least three times in succession, or taxiing to the authorized position (RAC 4.2.11).",
+          "Acknowledgement on the ground by day: full movement of rudder or ailerons at least three times in succession, or taxiing to the authorized position (RAC 4.2.10).",
           "Acknowledgement in flight: distinct rocking of the aircraft (wings), or at night a single flash of a landing light (RAC 4.4.7).",
           "Why it matters: A dead comm radio in a Class C or D control zone is a classic student-pilot surprise\u2014knowing every light-gun signal cold keeps you calm and legal."
         ],
@@ -221,8 +221,8 @@
               "Turn off the beacon light."
             ],
             "answerIdx": 1,
-            "explanation": "TC AIM RAC 4.2.11 states that by day on the ground, a pilot acknowledges visual signals by full movement of rudder or ailerons, whichever is seen most easily, repeated at least three times in succession (or by taxiing to the authorized position).",
-            "sourceRef": "TC AIM RAC 4.2.11 (Oct 1, 2026)"
+            "explanation": "TC AIM RAC 4.2.10 states that by day on the ground, a pilot acknowledges visual signals by full movement of rudder or ailerons, whichever is seen most easily, repeated at least three times in succession (or by taxiing to the authorized position).",
+            "sourceRef": "TC AIM RAC 4.2.10 (Oct 1, 2026)"
           },
           {
             "id": "pstar-02-q4",
@@ -253,7 +253,7 @@
           {
             "title": "Acknowledgement on the ground by day",
             "citation": "RAC 4.2.11",
-            "body": "full movement of rudder or ailerons at least three times in succession, or taxiing to the authorized position (RAC 4.2.11)."
+            "body": "full movement of rudder or ailerons at least three times in succession, or taxiing to the authorized position (RAC 4.2.10)."
           },
           {
             "title": "Acknowledgement in flight",
