@@ -293,6 +293,40 @@
       text-align:center; font-size:11px; color:var(--muted); margin-top:18px;
     }
     .hidden{display:none !important;}
+    .app{padding-bottom:calc(96px + env(safe-area-inset-bottom));}
+    .bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--rule);padding:6px 4px calc(8px + env(safe-area-inset-bottom));}
+    .bnav-in{max-width:560px;margin:0 auto;display:flex;}
+    .bn{flex:1;border:0;background:none;color:var(--muted);font-family:var(--sans);font-size:11px;font-weight:700;padding:4px 0;cursor:pointer;border-radius:8px;}
+    .bn b{display:block;font-size:19px;line-height:1.25;filter:grayscale(1);opacity:.7;}
+    .bn.on{color:var(--blue);background:var(--blue-soft);}
+    .bn.on b{filter:none;opacity:1;}
+    .pg-title{font-size:20px;font-weight:800;margin:6px 2px 12px;}
+    .card{background:#fff;border:1px solid var(--rule);border-radius:10px;padding:12px;margin-bottom:12px;}
+    .lab{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--muted);margin:0 0 8px;letter-spacing:.4px;display:flex;justify-content:space-between;gap:8px;align-items:center;}
+    .lab button{font-family:var(--sans);border:0;background:none;color:var(--blue);font-weight:700;font-size:11px;cursor:pointer;padding:0;}
+    .seg{display:flex;gap:6px;}
+    .seg button{flex:1;border:1px solid var(--rule);background:#fff;border-radius:7px;padding:8px 4px;font-size:12px;font-weight:700;color:#475569;cursor:pointer;font-family:var(--sans);}
+    .seg button.on,.chip.on{background:var(--blue);color:#fff;border-color:var(--blue);}
+    .chips{display:flex;flex-wrap:wrap;gap:6px;}
+    .chip{border:1px solid #cbd5e1;background:#fff;border-radius:999px;padding:6px 10px;font-size:11.5px;font-weight:700;color:#334155;cursor:pointer;font-family:var(--sans);text-align:left;}
+    .row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-top:1px solid var(--rule);}
+    .lab + .row{border-top:0;padding-top:2px;}
+    .row:last-child{padding-bottom:0;}
+    .rt{font-size:13px;font-weight:700;}
+    .rs{font-size:11px;color:var(--muted);margin-top:2px;}
+    .ra{display:flex;gap:6px;align-items:center;flex:0 0 auto;}
+    .search{width:100%;background:#fff;border:2px solid var(--blue);border-radius:10px;padding:11px 12px;font-size:16px;margin-bottom:8px;font-family:var(--sans);outline:none;color:var(--ink);}
+    .inp{width:100%;border:1px solid #cbd5e1;border-radius:8px;padding:9px 10px;font-size:16px;font-family:var(--sans);background:#f8fafc;color:var(--ink);min-width:0;}
+    .tg{width:42px;height:24px;border:0;border-radius:99px;background:#cbd5e1;position:relative;cursor:pointer;flex:0 0 auto;}
+    .tg:after{content:'';position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:left .12s;}
+    .tg.on{background:var(--green);}
+    .tg.on:after{left:21px;}
+    .note{font-size:11.5px;color:var(--muted);margin-top:8px;}
+    .empty{font-size:12.5px;color:var(--muted);padding:4px 0;}
+    .flash{min-height:150px;display:flex;align-items:center;justify-content:center;text-align:center;cursor:pointer;font-size:15px;font-weight:700;line-height:1.5;}
+    .selgrp{font-size:11px;font-weight:800;color:#334155;margin:10px 0 6px;}
+    .lab + .selgrp{margin-top:0;}
+
   </style>
 </head>
 <body>
@@ -302,33 +336,17 @@
       <div class="mark">CA</div>
       <div>
         <h1>CanAvStudy</h1>
-        <div class="sub">0-TO-AIRLINE CAPTAIN · DAILY PACKAGES</div>
+        <div class="sub">0-TO-AIRLINE CAPTAIN</div>
       </div>
     </div>
     <div class="streak" id="streakBadge">1d streak</div>
   </header>
 
-  <nav class="tabs" id="tabsBar" aria-label="Study tracks"></nav>
-
-  <!-- DASHBOARD VIEW -->
   <main id="viewHome">
+    <div id="pageBefore"></div>
     <div id="privateBox" class="priv-card hidden"></div>
-
-    <section class="hero-card" id="heroCard"></section>
-
-    <section class="metrics" id="metricsGrid"></section>
-
-    <section class="bar-card" id="readinessCard"></section>
-
-    <section class="alert-row hidden" id="srAlert"></section>
-
-    <div class="sec-hdr">
-      <span id="pkgListHeading">DAILY STUDY PACKAGES</span>
-      <span class="mono">OFFLINE READY</span>
-    </div>
-    <section class="mod-list" id="pkgList"></section>
-
-    <div class="footer-note" id="footerNote">100% citation-linked Canadian aviation study packages · Works offline</div>
+    <div id="page"></div>
+    <div class="footer-note" id="footerNote">Citation-linked Canadian aviation study packages · Works offline</div>
   </main>
 
   <!-- TEACH POINTS VIEW (STEP 1) -->
@@ -342,6 +360,7 @@
 
   <input type="file" id="packFileInput" accept=".json,application/json" class="hidden" />
 </div>
+<nav class="bnav" aria-label="Main tabs"><div class="bnav-in" id="bnav"></div></nav>
 
 <script>
 const $ = id => document.getElementById(id);
@@ -508,28 +527,7 @@ function showView(name) {
   window.scrollTo({ top: 0, behavior: 'instant' });
 }
 
-function renderTabs() {
-  const shortLabels = {
-    'pstar': 'PSTAR', 'roca': 'ROC-A', 'ppl': 'PPL', 'cpl': 'CPL',
-    'inrat': 'INRAT', 'iatra': 'IATRA', 'atpl': 'ATPL',
-    'airline-initial': 'Initial', 'captain-upgrade': 'Upgrade'
-  };
-  $('tabsBar').innerHTML = DATA.tabs.map(t => {
-    const cls = ['tab', t.id === ACTIVE_TAB ? 'on' : '', t.privateSupported ? 'priv' : ''].filter(Boolean).join(' ');
-    const lockDot = t.privateSupported && !(PRIVATE_PACK && PRIVATE_PACK.tracks && PRIVATE_PACK.tracks[t.id]) ? ' 🔒' : '';
-    return `<button class="${cls}" data-tab="${esc(t.id)}">${esc(shortLabels[t.id] || t.label)}${lockDot}</button>`;
-  }).join('');
-  $('tabsBar').querySelectorAll('.tab').forEach(btn => {
-    btn.onclick = () => {
-      ACTIVE_TAB = btn.dataset.tab;
-      STATE.activeTab = ACTIVE_TAB;
-      saveState();
-      renderTabs();
-      renderHome();
-      showView('viewHome');
-    };
-  });
-}
+function renderTabs(){}
 
 function renderPrivateBox() {
   const tab = getTabObj();
@@ -624,137 +622,249 @@ async function unlockWithPasscode() {
   }
 }
 
-function renderHome() {
-  $('streakBadge').textContent = `${STATE.streak || 1}d streak`;
-  renderPrivateBox();
+/* ==================== MAIN TABS ==================== */
+const PREF_KEY = 'canavstudy_prefs_v1';
+const MAIN_TABS = [['daily','☀️','Daily'],['focus','🎯','Focus'],['exams','📝','Exams'],['courses','📚','Courses'],['progress','📈','Progress']];
+let NAV = 'daily';
+let PREFS = (() => { try { return JSON.parse(localStorage.getItem(PREF_KEY)) || null; } catch (_) { return null; } })();
+let FOCUS = { q:'', scope:'all', course:'pstar', mode:'learn' };
+let SESSION = [];
+let SESSION_IDX = -1;
+let BUY_MSG = '';
 
-  const tab = getTabObj();
-  const pkgs = getPackages();
-  const totalPkgs = pkgs.length;
-  const totalQs = pkgs.reduce((a, p) => a + (p.questions || []).length, 0);
-  const donePkgs = pkgs.filter(p => STATE.pkgScores[p.id] && STATE.pkgScores[p.id].bestPct >= (tab.passMark || 70)).length;
-  const answeredCorrect = pkgs.reduce((a, p) => a + (p.questions || []).filter(q => STATE.answered[q.id] === true).length, 0);
-  const readiness = totalQs ? Math.round((answeredCorrect / totalQs) * 100) : 0;
-  const missedList = getMissedForTrack();
-
-  // Next daily package to study
-  const nextIdx = pkgs.findIndex(p => !(STATE.pkgScores[p.id] && STATE.pkgScores[p.id].bestPct >= (tab.passMark || 70)));
-  const heroPkg = nextIdx >= 0 ? pkgs[nextIdx] : pkgs[0];
-  const allDone = totalPkgs > 0 && nextIdx === -1;
-
-  if (heroPkg) {
-    const pts = getTeachPoints(heroPkg);
-    const qCount = (heroPkg.questions || []).length;
-    const cites = (heroPkg.citations || []).slice(0, 2).join(' · ') || heroPkg.code;
-    const dayLabel = `DAY ${String(heroPkg.dayNum || (nextIdx >= 0 ? nextIdx + 1 : 1)).padStart(2, '0')}`;
-
-    if (allDone) {
-      $('heroCard').innerHTML = `
-        <div class="eyebrow">ALL DAILY PACKAGES COMPLETE · ${esc(tab.label.toUpperCase())}</div>
-        <div class="hero-title">Ready for Your ${esc(tab.label)} Final Exam</div>
-        <div class="hero-meta">${totalPkgs} daily packages studied · ${totalQs} exam questions · ${tab.passMark}% pass mark</div>
-        <div class="hero-actions">
-          <button class="btn-main" id="btnHeroExam">Take Track Final Exam →</button>
-          <button class="btn-sec" id="btnHeroReview">Review Day 01</button>
-        </div>
-      `;
-      $('btnHeroExam').onclick = () => startTrackExam();
-      $('btnHeroReview').onclick = () => openTeachPackage(pkgs[0]);
-    } else {
-      $('heroCard').innerHTML = `
-        <div class="eyebrow">TODAY'S DAILY PACKAGE · ${esc(tab.label.toUpperCase())} · ${dayLabel}</div>
-        <div class="hero-title">${esc(heroPkg.title)}</div>
-        <div class="hero-meta">${pts.length} teach points → ${qCount}-Q quiz at end · ~${heroPkg.minutes || 4} min · ${esc(cites)}</div>
-        <div class="hero-actions">
-          <button class="btn-main" id="btnHeroStart">Start Daily Package →</button>
-          <button class="btn-sec" id="btnHeroAudio" data-idle="▶ Listen (1.25×)">▶ Listen (1.25×)</button>
-        </div>
-      `;
-      $('btnHeroStart').onclick = () => openTeachPackage(heroPkg);
-      $('btnHeroAudio').onclick = () => {
-        const script = heroPkg.audioScript || pts.map((pt, i) => `Point ${i+1}: ${pt.title}. ${pt.body}`).join(' ');
-        speakText(script, $('btnHeroAudio'));
-      };
-    }
-  } else {
-    $('heroCard').innerHTML = `
-      <div class="eyebrow">${esc(tab.label.toUpperCase())}</div>
-      <div class="hero-title">No daily packages loaded yet</div>
-      <div class="hero-meta">Unlock your private manuals or pick another track tab above.</div>
-    `;
+function savePrefs(){ try { localStorage.setItem(PREF_KEY, JSON.stringify(PREFS)); } catch (_) {} }
+function initPrefs(){
+  if (!PREFS) {
+    const start = STATE.activeTab || 'pstar';
+    PREFS = { owned: [...new Set(['pstar', start])], daily: [start], minutes: 10, off: {}, assigned: [], examDate: '', bookmarks: {} };
   }
-
-  $('metricsGrid').innerHTML = `
-    <div class="m"><div class="mv">${readiness}%</div><div class="mk">Readiness</div></div>
-    <div class="m"><div class="mv">${donePkgs} / ${totalPkgs}</div><div class="mk">Packages</div></div>
-    <div class="m"><div class="mv">${missedList.length}</div><div class="mk">Missed Due</div></div>
-  `;
-
-  const bestExam = STATE.examBest[ACTIVE_TAB];
-  const examMeta = bestExam != null ? `Best exam: ${bestExam}%` : `${totalQs} Qs in exam pool`;
-  $('readinessCard').innerHTML = `
-    <div class="bar-head">
-      <span>Exam Readiness · ${esc(tab.label)} (${tab.passMark || 70}% pass)</span>
-      <span class="mono">${answeredCorrect} / ${totalQs} Qs</span>
-    </div>
-    <div class="track"><div class="fill" style="width:${readiness}%"></div></div>
-    <div class="exam-strip">
-      <div class="exam-copy">Finish daily packages, then sit the end-of-track exam · <span class="mono">${esc(examMeta)}</span></div>
-      <button class="${allDone ? 'btn' : 'btn-outline'}" id="btnStartTrackExam" ${totalQs === 0 ? 'disabled' : ''}>Take Track Exam →</button>
-    </div>
-  `;
-  $('btnStartTrackExam').onclick = () => startTrackExam();
-
-  if (missedList.length > 0) {
-    $('srAlert').classList.remove('hidden');
-    $('srAlert').innerHTML = `
-      <div>
-        <div class="a-lbl">SPACED REPETITION DUE</div>
-        <div class="a-txt">${missedList.length} missed ${missedList.length === 1 ? 'point' : 'points'} ready to clear</div>
-      </div>
-      <button class="btn-sm" id="btnReviewMissed">Review</button>
-    `;
-    $('btnReviewMissed').onclick = () => startSpacedRepReview(missedList);
-  } else {
-    $('srAlert').classList.add('hidden');
-  }
-
-  $('pkgListHeading').textContent = `DAILY STUDY PACKAGES · ${tab.label.toUpperCase()}`;
-  $('pkgList').innerHTML = pkgs.map((p, idx) => {
-    const pts = getTeachPoints(p);
-    const qCount = (p.questions || []).length;
-    const score = STATE.pkgScores[p.id];
-    const taught = !!STATE.taughtPkgs[p.id];
-    const dayCode = `DAY ${String(p.dayNum || idx + 1).padStart(2, '0')}`;
-    const cite = (p.citations && p.citations[0]) || p.code || '';
-    let badgeHtml = `<span class="tag">${pts.length} pts · ${qCount} Qs</span>`;
-    if (score && score.bestPct >= (tab.passMark || 70)) {
-      badgeHtml = `<span class="tag ok">✓ ${score.bestPct}%</span>`;
-    } else if (score) {
-      badgeHtml = `<span class="tag read">${score.bestPct}% · Retry</span>`;
-    } else if (idx === nextIdx) {
-      badgeHtml = `<span class="tag go">Start →</span>`;
-    } else if (taught) {
-      badgeHtml = `<span class="tag read">Quiz ready</span>`;
-    }
-    return `
-      <div class="mod" data-pkg="${esc(p.id)}">
-        <div>
-          <div class="m-code">${esc(dayCode)}${cite ? ' · ' + esc(cite) : ''}</div>
-          <div class="m-title">${esc(p.title)}</div>
-          <div class="m-sub">${pts.length} teach points → ${qCount}-Q quiz · ~${p.minutes || 4} min</div>
-        </div>
-        ${badgeHtml}
-      </div>
-    `;
-  }).join('');
-
-  $('pkgList').querySelectorAll('.mod').forEach(el => {
-    el.onclick = () => {
-      const pkg = pkgs.find(p => p.id === el.dataset.pkg);
-      if (pkg) openTeachPackage(pkg);
-    };
+  PREFS.off = PREFS.off || {}; PREFS.assigned = PREFS.assigned || []; PREFS.bookmarks = PREFS.bookmarks || {};
+  FOCUS.course = PREFS.daily[0] || 'pstar';
+}
+function isOwned(id){ return PREFS.owned.includes(id) || !!getTabObj(id).privateSupported; }
+function courseItems(id){ return getPackages(id).map(p => ({ pkg:p, course:id })); }
+function allItems(ids){ return ids.flatMap(courseItems); }
+function ownedIds(){ return DATA.tabs.map(t => t.id).filter(isOwned); }
+function isDone(it){ const s = STATE.pkgScores[it.pkg.id]; return !!s && s.bestPct >= (getTabObj(it.course).passMark || 70); }
+function useCourse(id){ ACTIVE_TAB = id; STATE.activeTab = id; saveState(); }
+function cite(p){ return (p.citations && p.citations[0]) || p.code || ''; }
+function itemRow(it, btnLabel, extra){
+  return `<div class="row"><div><div class="rt">${esc(it.pkg.title)}</div><div class="rs">${esc(getTabObj(it.course).label)} · ${esc(extra || cite(it.pkg))}</div></div>
+  <div class="ra"><button class="btn" data-study="${esc(it.course)}|${esc(it.pkg.id)}">${btnLabel || 'Study'}</button></div></div>`;
+}
+function findItem(key){ const i = key.indexOf('|'); const c = key.slice(0,i), id = key.slice(i+1); return courseItems(c).find(x => x.pkg.id === id); }
+function bindStudy(root, mode){
+  root.querySelectorAll('[data-study]').forEach(b => b.onclick = () => {
+    const it = findItem(b.dataset.study); if (!it) return;
+    SESSION_IDX = -1; useCourse(it.course);
+    const m = mode || FOCUS.mode;
+    if (m === 'quiz') startPackageQuiz(it.pkg);
+    else if (m === 'flash') openFlash(it.pkg);
+    else openTeachPackage(it.pkg);
   });
+}
+function renderNav(){
+  $('bnav').innerHTML = MAIN_TABS.map(([id,e,n]) => `<button class="bn ${NAV===id?'on':''}" data-nav="${id}"><b>${e}</b>${n}</button>`).join('');
+  $('bnav').querySelectorAll('.bn').forEach(b => b.onclick = () => goNav(b.dataset.nav));
+}
+function goNav(id){ NAV = id; SESSION_IDX = -1; BUY_MSG=''; renderHome(); showView('viewHome'); }
+function renderHome(){
+  SESSION_IDX = -1;
+  $('streakBadge').textContent = `${STATE.streak || 1}d streak`;
+  renderNav();
+  $('privateBox').classList.toggle('hidden', NAV !== 'courses');
+  $('pageBefore').innerHTML='';
+  $('pageBefore').after($('privateBox'));
+  ({daily:renderDaily, focus:renderFocus, exams:renderExams, courses:renderCourses, progress:renderProgress})[NAV]();
+}
+
+/* ---- Daily ---- */
+function dailyPool(){ return allItems(PREFS.daily.filter(isOwned)); }
+function buildSession(){
+  const pool = dailyPool().filter(it => !PREFS.off[it.course+'|'+it.pkg.id]);
+  const ordered = [...pool.filter(x => !isDone(x)), ...pool.filter(isDone)];
+  const out = []; let mins = 0;
+  for (const it of ordered) {
+    const m = it.pkg.minutes || 4;
+    if (out.length && mins + m > PREFS.minutes + 1) break;
+    out.push(it); mins += m;
+    if (mins >= PREFS.minutes) break;
+  }
+  return { items: out, mins, available: pool.length };
+}
+function renderDaily(){
+  const S = buildSession();
+  const pool = dailyPool();
+  const missed = PREFS.daily.filter(isOwned).flatMap(c => getMissedForTrack(c).map(x => ({...x, course:c})));
+  const first = S.items[0];
+  let hero;
+  if (first) {
+    hero = `<section class="hero-card">
+      <div class="eyebrow">TODAY · ${PREFS.minutes} MIN SESSION · ${S.items.length} TOPIC${S.items.length>1?'S':''}</div>
+      <div class="hero-title">${esc(first.pkg.title)}</div>
+      <div class="hero-meta">${esc(getTabObj(first.course).label)} · about ${S.mins} min total${S.items.length>1?` · then ${S.items.length-1} more`:''}<br>${S.mins < PREFS.minutes-2 ? 'That’s all the material available for these topics.' : 'Learn the key points, then take the quiz.'}</div>
+      <div class="hero-actions"><button class="btn-main" id="dStart">Start today’s study →</button><button class="btn-sec" id="dAudio" data-idle="▶ Listen (1.25×)">▶ Listen (1.25×)</button></div>
+    </section>`;
+  } else {
+    hero = `<section class="hero-card"><div class="eyebrow">DAILY STUDY</div><div class="hero-title">Nothing selected yet</div><div class="hero-meta">${pool.length?'Turn on at least one topic below.':'Choose a course to include in your daily study.'}</div>${pool.length?'':'<button class="btn-main" id="dCourses">Go to Courses →</button>'}</section>`;
+  }
+  const groups = PREFS.daily.filter(isOwned).map(c => `<div class="selgrp">${esc(getTabObj(c).label)}</div><div class="chips">${courseItems(c).map(it => {
+    const k = c+'|'+it.pkg.id;
+    return `<button class="chip ${PREFS.off[k]?'':'on'}" data-topic="${esc(k)}">${isDone(it)?'✓ ':''}${esc(it.pkg.title)}</button>`;}).join('')}</div>`).join('');
+  $('page').innerHTML = `<h2 class="pg-title">Daily Study</h2>${hero}
+    ${missed.length?`<section class="alert-row"><div><div class="a-lbl">MISSED QUESTIONS</div><div class="a-txt">${missed.length} missed ${missed.length===1?'question':'questions'} to review</div></div><button class="btn-sm" id="dMiss">Review</button></section>`:''}
+    <div class="card"><div class="lab">SESSION LENGTH</div><div class="seg">${[5,10,15,20].map(m=>`<button class="${PREFS.minutes===m?'on':''}" data-min="${m}">${m} min</button>`).join('')}</div></div>
+    <div class="card"><div class="lab"><span>TODAY’S TOPICS · ${S.available}/${pool.length}</span>${pool.length?'<button id="dToggleAll"></button>':''}</div>
+      ${groups || '<div class="empty">No courses in your daily study.</div>'}
+      <div class="note">Topics come from the courses you turned on in Courses.</div></div>
+    ${S.items.length>1?`<div class="card"><div class="lab">TODAY’S LINEUP</div>${S.items.map((it,i)=>`<div class="row"><div><div class="rt">${i+1}. ${esc(it.pkg.title)}</div><div class="rs">${esc(getTabObj(it.course).label)} · ~${it.pkg.minutes||4} min</div></div></div>`).join('')}</div>`:''}`;
+  if ($('dStart')) $('dStart').onclick = () => { SESSION = S.items; startSessionItem(0); };
+  if ($('dAudio')) $('dAudio').onclick = () => {
+    const txt = S.items.map(it => it.pkg.audioScript || getTeachPoints(it.pkg).map(p=>p.title+'. '+p.body).join(' ')).join(' ');
+    speakText(txt, $('dAudio'));
+  };
+  if ($('dCourses')) $('dCourses').onclick = () => goNav('courses');
+  if ($('dMiss')) $('dMiss').onclick = () => { SESSION_IDX=-1; startSpacedRepReview(missed); };
+  $('page').querySelectorAll('[data-min]').forEach(b => b.onclick = () => { PREFS.minutes = +b.dataset.min; savePrefs(); renderDaily(); });
+  $('page').querySelectorAll('[data-topic]').forEach(b => b.onclick = () => { const k=b.dataset.topic; if (PREFS.off[k]) delete PREFS.off[k]; else PREFS.off[k]=1; savePrefs(); renderDaily(); });
+  const ta = $('dToggleAll');
+  if (ta) { ta.textContent = S.available===pool.length ? 'Clear all' : 'Select all';
+    ta.onclick = () => { pool.forEach(it => { const k=it.course+'|'+it.pkg.id; if (S.available===pool.length) PREFS.off[k]=1; else delete PREFS.off[k]; }); savePrefs(); renderDaily(); }; }
+}
+function startSessionItem(i){ SESSION_IDX = i; const it = SESSION[i]; useCourse(it.course); openTeachPackage(it.pkg); }
+
+/* ---- Focus ---- */
+function pkgText(p){ return [p.title,p.code,(p.citations||[]).join(' '),(p.bullets||[]).join(' '),getTeachPoints(p).map(x=>x.title+' '+x.body+' '+(x.citation||'')).join(' '),(p.questions||[]).map(q=>q.prompt+' '+(q.topic||'')+' '+(q.explanation||'')).join(' ')].join(' ').toLowerCase(); }
+const STOP = new Set(['the','a','an','on','of','to','and','for','in','at','my','study','review','about','with']);
+function searchItems(q, ids){
+  let words = q.toLowerCase().split(/[^a-z0-9.\-\/]+/).filter(w => w && !STOP.has(w));
+  const items = allItems(ids);
+  if (!words.length) return items.map(it => ({...it, hit:''}));
+  words = words.map(w => w.length>4 ? w.replace(/(es|s)$/,'') : w);
+  return items.map(it => {
+    const title = (it.pkg.title+' '+cite(it.pkg)+' '+getTabObj(it.course).label).toLowerCase(), body = pkgText(it.pkg);
+    let score = 0, hits = 0;
+    const has = (txt,w) => w.length<=4 ? new RegExp('(^|[^a-z0-9])'+w.replace(/[.\/]/g,'\\$&')).test(txt) : txt.includes(w);
+    for (const w of words) { if (has(title,w)) { score += 3; hits++; } else if (has(body,w)) { score += 1; hits++; } }
+    const pt = getTeachPoints(it.pkg).find(x => words.some(w => (x.title+' '+x.body).toLowerCase().includes(w)));
+    return {...it, score, hits, hit: pt ? pt.title : ''};
+  }).filter(x => x.score>0)
+    .sort((a,b)=>b.hits-a.hits || b.score-a.score).filter((x,i,arr)=>x.hits===arr[0].hits);
+}
+function weakItems(limit){
+  return allItems(ownedIds()).map(it => {
+    const qs = it.pkg.questions||[];
+    const miss = qs.filter(q => STATE.missed[q.id]).length;
+    const s = STATE.pkgScores[it.pkg.id];
+    const low = s && s.bestPct < (getTabObj(it.course).passMark||70);
+    return {...it, miss, low, s};
+  }).filter(x => x.miss || x.low).sort((a,b)=>b.miss-a.miss || (a.s?a.s.bestPct:100)-(b.s?b.s.bestPct:100)).slice(0, limit||6);
+}
+function weakRow(it){ return itemRow(it,'Review', it.miss ? `${it.miss} missed` : `${it.s.bestPct}% on quiz`); }
+function renderFocus(){
+  const ids = ownedIds();
+  if (!ids.includes(FOCUS.course)) FOCUS.course = ids[0];
+  $('page').innerHTML = `<h2 class="pg-title">Focus Study</h2>
+    <input class="search" id="fq" type="search" placeholder="Search a topic, like light gun or MF" value="${esc(FOCUS.q)}" />
+    <div class="seg" style="margin-bottom:8px">${[['course','One course'],['all','My courses'],['general','General']].map(([k,l])=>`<button class="${FOCUS.scope===k?'on':''}" data-scope="${k}">${l}</button>`).join('')}</div>
+    ${FOCUS.scope==='course'?`<div class="chips" style="margin-bottom:10px">${ids.map(id=>`<button class="chip ${FOCUS.course===id?'on':''}" data-fc="${id}">${esc(getTabObj(id).label)}</button>`).join('')}</div>`:''}
+    <div class="seg" style="margin:4px 0 12px">${[['learn','Learn + quiz'],['quiz','Quiz only'],['flash','Flashcards']].map(([k,l])=>`<button class="${FOCUS.mode===k?'on':''}" data-mode="${k}">${l}</button>`).join('')}</div>
+    <div class="card" id="fres"></div>
+    <div class="card"><div class="lab">INSTRUCTOR ASSIGNED</div>
+      ${PREFS.assigned.map((a,i)=>`<div class="row"><div><div class="rt">${esc(a.text)}</div><div class="rs">Added ${esc(a.date)}</div></div><div class="ra"><button class="btn" data-aopen="${i}">Open</button><button class="btn-ghost" data-adone="${i}">Done</button></div></div>`).join('')}
+      <div class="priv-row" style="margin-top:${PREFS.assigned.length?'10px':'0'};flex-wrap:nowrap"><input class="inp" id="ainp" placeholder="Topic your instructor gave you" /><button class="btn-outline" id="aadd">Add</button></div></div>
+    <div class="card"><div class="lab">YOUR WEAK SPOTS</div>${weakItems(4).map(weakRow).join('') || '<div class="empty">Nothing flagged yet. Missed questions will show up here.</div>'}</div>`;
+  $('fq').oninput = e => { FOCUS.q = e.target.value; renderFocusResults(); };
+  $('page').querySelectorAll('[data-scope]').forEach(b => b.onclick = () => { FOCUS.scope=b.dataset.scope; renderFocus(); });
+  $('page').querySelectorAll('[data-fc]').forEach(b => b.onclick = () => { FOCUS.course=b.dataset.fc; renderFocus(); });
+  $('page').querySelectorAll('[data-mode]').forEach(b => b.onclick = () => { FOCUS.mode=b.dataset.mode; renderFocus(); });
+  const add = () => { const v=$('ainp').value.trim(); if(!v) return; PREFS.assigned.unshift({text:v,date:new Date().toLocaleDateString('en-CA')}); savePrefs(); renderFocus(); };
+  $('aadd').onclick = add; $('ainp').onkeydown = e => { if(e.key==='Enter') add(); };
+  $('page').querySelectorAll('[data-aopen]').forEach(b => b.onclick = () => { FOCUS.q = PREFS.assigned[+b.dataset.aopen].text; FOCUS.scope='general'; renderFocus(); window.scrollTo(0,0); });
+  $('page').querySelectorAll('[data-adone]').forEach(b => b.onclick = () => { PREFS.assigned.splice(+b.dataset.adone,1); savePrefs(); renderFocus(); });
+  bindStudy($('page'));
+  renderFocusResults();
+}
+function renderFocusResults(){
+  const scope = FOCUS.scope==='course' ? [FOCUS.course] : FOCUS.scope==='general' ? DATA.tabs.map(t=>t.id) : ownedIds();
+  const r = searchItems(FOCUS.q, scope);
+  const list = FOCUS.q ? r.slice(0,15) : r.slice(0, FOCUS.scope==='course'?60:6);
+  const label = FOCUS.scope==='general' ? 'GENERAL · ALL COURSES' : FOCUS.scope==='course' ? getTabObj(FOCUS.course).label.toUpperCase() : 'MY COURSES';
+  $('fres').innerHTML = `<div class="lab"><span>${FOCUS.q ? `${r.length} RESULT${r.length===1?'':'S'}` : 'BROWSE TOPICS'}</span><span>${esc(label)}</span></div>` +
+    (list.map(it => isOwned(it.course) ? itemRow(it,'Study', it.hit ? `${it.hit}` : '') :
+      `<div class="row"><div><div class="rt">${esc(it.pkg.title)}</div><div class="rs">${esc(getTabObj(it.course).label)} · locked course</div></div><button class="btn-outline" data-prev="${esc(it.course)}|${esc(it.pkg.id)}">Preview</button></div>`).join('') || '<div class="empty">No topics match that search yet. Try a shorter keyword or switch to General.</div>');
+  bindStudy($('fres'));
+  $('fres').querySelectorAll('[data-prev]').forEach(b => b.onclick = () => { const it=findItem(b.dataset.prev); useCourse(it.course); openTeachPackage(it.pkg); });
+}
+let FL = 0, FLOPEN = false;
+function openFlash(pkg){ CUR_PKG=pkg; FL=0; FLOPEN=false; renderFlash(); showView('viewTeach'); }
+function renderFlash(){
+  const pts = getTeachPoints(CUR_PKG).map(p => ({f:p.title==='Key Point'?cite(CUR_PKG):p.title, b:p.body, c:p.citation}))
+    .concat((CUR_PKG.questions||[]).map(q => ({f:q.prompt, b:((q.options||[])[q.answerIdx]||'') + (q.explanation?' — '+q.explanation:''), c:q.sourceRef||q.citation})));
+  const c = pts[FL] || {f:CUR_PKG.title,b:''};
+  $('viewTeach').innerHTML = `<div class="view-bar"><button class="btn-ghost" id="flBack">← Back</button><span class="mono">Card ${FL+1} of ${pts.length}</span></div>
+    <div style="font-size:16px;font-weight:800;margin-bottom:10px">${esc(CUR_PKG.title)}</div>
+    <div class="panel"><span class="cite-chip">${esc(c.c||'FLASHCARD')}</span><div class="flash" id="flCard">${esc(FLOPEN?c.b:c.f)}</div>
+    <div class="note" style="text-align:center">${FLOPEN?'Tap to see the front':'Tap to reveal'}</div>
+    <div class="point-nav"><button class="btn-ghost" id="flPrev" ${FL===0?'disabled':''}>← Prev</button><button class="btn" id="flNext">${FL===pts.length-1?'Finish →':'Next →'}</button></div></div>`;
+  $('flBack').onclick = () => { renderHome(); showView('viewHome'); };
+  $('flCard').onclick = () => { FLOPEN=!FLOPEN; renderFlash(); };
+  $('flPrev').onclick = () => { FL--; FLOPEN=false; renderFlash(); };
+  $('flNext').onclick = () => { if (FL>=pts.length-1) { bumpStreak(); renderHome(); showView('viewHome'); } else { FL++; FLOPEN=false; renderFlash(); } };
+}
+
+/* ---- Exams ---- */
+function countdown(){
+  if (!PREFS.examDate) return '';
+  const d = Math.ceil((new Date(PREFS.examDate+'T00:00:00') - new Date(new Date().toDateString()))/864e5);
+  return d>0 ? `${d} day${d===1?'':'s'} to go` : d===0 ? 'Exam day is today' : 'That date has passed';
+}
+function readinessOf(id){ const qs=getPackages(id).flatMap(p=>p.questions||[]); return qs.length?Math.round(qs.filter(q=>STATE.answered[q.id]===true).length/qs.length*100):0; }
+function renderExams(){
+  $('page').innerHTML = `<h2 class="pg-title">Exams</h2>
+    <div class="card"><div class="lab"><span>EXAM DATE</span><span style="color:var(--blue)">${esc(countdown())}</span></div><input type="date" class="inp" id="edate" value="${esc(PREFS.examDate||'')}" /></div>
+    ${ownedIds().map(id => { const t=getTabObj(id); const n=getPackages(id).reduce((a,p)=>a+(p.questions||[]).length,0); const best=STATE.examBest[id]; const r=readinessOf(id);
+      return `<div class="card"><div class="bar-head"><span>${esc(t.label)} practice exam</span><span class="mono">${t.passMark||70}% pass</span></div>
+      <div class="track"><div class="fill" style="width:${r}%"></div></div>
+      <div class="row" style="border:0;margin-top:2px"><div class="rs">${Math.min(20,n)} question${n===1?'':'s'} · ${r}% ready${best!=null?` · best ${best}%`:''}</div><button class="btn" data-exam="${id}" ${n?'':'disabled'}>Start</button></div></div>`; }).join('')}`;
+  $('edate').onchange = e => { PREFS.examDate=e.target.value; savePrefs(); renderExams(); };
+  $('page').querySelectorAll('[data-exam]').forEach(b => b.onclick = () => { useCourse(b.dataset.exam); startTrackExam(); });
+}
+
+/* ---- Courses ---- */
+function renderCourses(){
+  $('pageBefore').after($('privateBox'));
+  const act = ACTIVE_TAB; ACTIVE_TAB='airline-initial'; renderPrivateBox(); ACTIVE_TAB=act;
+  const meta = t => `${esc(t.subtitle)} · ${getPackages(t.id).length} package${getPackages(t.id).length===1?'':'s'}`;
+  const mine = DATA.tabs.filter(t=>isOwned(t.id)), store = DATA.tabs.filter(t=>!isOwned(t.id));
+  $('pageBefore').innerHTML = `<h2 class="pg-title">Courses</h2>`;
+  $('page').innerHTML = `<div class="card"><div class="lab"><span>MY COURSES</span><span>IN DAILY STUDY</span></div>
+    ${mine.map(t=>`<div class="row"><div><div class="rt">${esc(t.label)}${t.privateSupported&&!PRIVATE_PACK?' 🔒':''}</div><div class="rs">${meta(t)}</div></div><button class="tg ${PREFS.daily.includes(t.id)?'on':''}" data-daily="${t.id}" aria-label="Include ${esc(t.label)} in daily study"></button></div>`).join('')}</div>
+    <div class="card"><div class="lab">GET NEW PACKAGES</div>
+    ${BUY_MSG?`<div class="note" style="margin:0 0 8px;color:var(--green);font-weight:700">${esc(BUY_MSG)}</div>`:''}
+    ${store.map(t=>`<div class="row"><div><div class="rt">${esc(t.label)}</div><div class="rs">${meta(t)}</div></div><div class="ra"><button class="btn-outline" data-sample="${t.id}">Sample</button><button class="btn-sm" data-buy="${t.id}">Unlock</button></div></div>`).join('') || '<div class="empty">You have every course.</div>'}
+    <div class="note">Purchases are a preview for now, so unlocking a course won’t charge you.</div></div><div id="privSlot"></div>`;
+  $('privSlot').appendChild($('privateBox'));
+  $('page').querySelectorAll('[data-daily]').forEach(b => b.onclick = () => { const id=b.dataset.daily; PREFS.daily = PREFS.daily.includes(id)?PREFS.daily.filter(x=>x!==id):[...PREFS.daily,id]; savePrefs(); renderCourses(); });
+  $('page').querySelectorAll('[data-sample]').forEach(b => b.onclick = () => { const p=getPackages(b.dataset.sample)[0]; if(p){useCourse(b.dataset.sample); openTeachPackage(p);} });
+  $('page').querySelectorAll('[data-buy]').forEach(b => b.onclick = () => { const id=b.dataset.buy; PREFS.owned.push(id); if(!PREFS.daily.includes(id)) PREFS.daily.push(id); savePrefs(); BUY_MSG=`${getTabObj(id).label} unlocked and added to daily study.`; renderCourses(); });
+}
+
+/* ---- Progress ---- */
+function renderProgress(){
+  const ids = ownedIds();
+  const items = allItems(ids);
+  const done = items.filter(isDone).length;
+  const missed = ids.flatMap(c => getMissedForTrack(c));
+  const marks = Object.keys(PREFS.bookmarks).map(findItem).filter(Boolean);
+  $('page').innerHTML = `<h2 class="pg-title">Progress</h2>
+    <section class="metrics"><div class="m"><div class="mv">${STATE.streak||1}d</div><div class="mk">Streak</div></div><div class="m"><div class="mv">${done}/${items.length}</div><div class="mk">Topics mastered</div></div><div class="m"><div class="mv">${missed.length}</div><div class="mk">Missed</div></div></section>
+    ${PREFS.examDate?`<div class="card"><div class="lab">NEXT EXAM</div><div class="rt">${esc(countdown())} · ${esc(PREFS.examDate)}</div></div>`:''}
+    <div class="card"><div class="lab">READINESS BY COURSE</div>${ids.map(id=>{const t=getTabObj(id),r=readinessOf(id),b=STATE.examBest[id];return `<div style="margin:10px 0"><div class="bar-head"><span>${esc(t.label)}</span><span class="mono">${r}%${b!=null?` · exam ${b}%`:''}</span></div><div class="track"><div class="fill" style="width:${r}%"></div></div></div>`}).join('')}</div>
+    <div class="card"><div class="lab"><span>WEAK TOPICS</span>${missed.length?'<button id="pMiss">Review all missed</button>':''}</div>${weakItems(8).map(weakRow).join('') || '<div class="empty">No weak topics yet.</div>'}</div>
+    <div class="card"><div class="lab">BOOKMARKS</div>${marks.map(it=>itemRow(it,'Open')).join('') || '<div class="empty">Tap ☆ while studying a topic to save it here.</div>'}</div>`;
+  bindStudy($('page'),'learn');
+  if ($('pMiss')) $('pMiss').onclick = () => startSpacedRepReview(missed);
 }
 
 /* ==================== STEP 1: TEACH POINTS ==================== */
@@ -817,7 +927,7 @@ function renderTeach() {
 
   $('viewTeach').innerHTML = `
     <div class="view-bar">
-      <button class="btn-ghost" id="btnBackHome">← Dashboard</button>
+      <button class="btn-ghost" id="btnBackHome">← Back</button>
       <div class="mode-switch">
         <button class="mode-btn ${TEACH_MODE === 'cards' ? 'on' : ''}" id="modeCards">Cards</button>
         <button class="mode-btn ${TEACH_MODE === 'sheet' ? 'on' : ''}" id="modeSheet">All Points</button>
@@ -831,13 +941,14 @@ function renderTeach() {
 
     <div style="margin:0 0 10px;">
       <div class="m-code">${esc(dayCode)} · ${esc(getTabObj().label.toUpperCase())}</div>
-      <div style="font-size:16px; font-weight:800;">${esc(pkg.title)}</div>
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div style="font-size:16px; font-weight:800;">${SESSION_IDX>=0?`<span class="mono">${SESSION_IDX+1} of ${SESSION.length} today</span><br>`:''}${esc(pkg.title)}</div><button class="btn-ghost" id="bmBtn" aria-label="Bookmark topic">${PREFS.bookmarks[ACTIVE_TAB+'|'+pkg.id]?'★':'☆'}</button></div>
     </div>
 
     ${bodyHtml}
   `;
 
   $('btnBackHome').onclick = () => { renderHome(); showView('viewHome'); };
+  $('bmBtn').onclick = () => { const k=ACTIVE_TAB+'|'+pkg.id; if(PREFS.bookmarks[k]) delete PREFS.bookmarks[k]; else PREFS.bookmarks[k]=1; savePrefs(); renderTeach(); };
   $('modeCards').onclick = () => { TEACH_MODE = 'cards'; renderTeach(); };
   $('modeSheet').onclick = () => { TEACH_MODE = 'sheet'; renderTeach(); };
   $('jumpQuiz').onclick = () => startPackageQuiz(pkg);
@@ -891,7 +1002,7 @@ function renderQuiz() {
 
   $('viewQuiz').innerHTML = `
     <div class="view-bar">
-      <button class="btn-ghost" id="btnQuizBack">${QUIZ_IS_SR ? '← Dashboard' : '← Review Points'}</button>
+      <button class="btn-ghost" id="btnQuizBack">${QUIZ_IS_SR ? '← Back' : '← Review Points'}</button>
       <span class="mono">Question ${QUIZ_IDX + 1} of ${QUIZ_QS.length}</span>
     </div>
 
@@ -993,8 +1104,8 @@ function renderQuizSummary() {
 
   $('viewQuiz').innerHTML = `
     <div class="view-bar">
-      <button class="btn-ghost" id="btnSumHome">← Dashboard</button>
-      <span class="mono">${QUIZ_IS_SR ? 'REVIEW COMPLETE' : 'DAILY PACKAGE COMPLETE'}</span>
+      <button class="btn-ghost" id="btnSumHome">← Back</button>
+      <span class="mono">${QUIZ_IS_SR ? 'REVIEW COMPLETE' : (SESSION_IDX>=0 && SESSION_IDX===SESSION.length-1 ? 'SESSION COMPLETE' : 'TOPIC COMPLETE')}</span>
     </div>
 
     <div class="panel" style="text-align:center;">
@@ -1005,14 +1116,15 @@ function renderQuizSummary() {
         ${QUIZ_IS_SR ? 'Cleared items were removed from your Spaced Repetition queue.' : 'Missed questions were added to your Spaced Repetition queue automatically.'}
       </div>
       <div style="display:flex; gap:8px; justify-content:center; flex-wrap:wrap;">
-        ${nextPkg ? `<button class="btn" id="btnNextPkg">Next Daily Package (Day ${String(nextPkg.dayNum || curIdx + 2).padStart(2, '0')}) →</button>` : `<button class="btn" id="btnGoExam">Take ${esc(tab.label)} Final Exam →</button>`}
+        ${SESSION_IDX>=0 && SESSION_IDX+1<SESSION.length ? `<button class="btn" id="btnNextSess">Next topic (${SESSION_IDX+2} of ${SESSION.length}) →</button>` : ''}
         ${!QUIZ_IS_SR ? `<button class="btn-outline" id="btnRetakePkg">Review Points &amp; Retake</button>` : ''}
-        <button class="btn-ghost" id="btnDoneHome">Dashboard</button>
+        <button class="btn-ghost" id="btnDoneHome">Back</button>
       </div>
     </div>
   `;
 
   $('btnSumHome').onclick = $('btnDoneHome').onclick = () => { renderHome(); showView('viewHome'); };
+  if ($('btnNextSess')) $('btnNextSess').onclick = () => startSessionItem(SESSION_IDX+1);
   if ($('btnNextPkg')) $('btnNextPkg').onclick = () => openTeachPackage(nextPkg);
   if ($('btnGoExam')) $('btnGoExam').onclick = () => startTrackExam();
   if ($('btnRetakePkg')) $('btnRetakePkg').onclick = () => openTeachPackage(CUR_PKG);
@@ -1128,7 +1240,7 @@ function renderExamResults() {
 
   $('viewExam').innerHTML = `
     <div class="view-bar">
-      <button class="btn-ghost" id="btnExamHome">← Dashboard</button>
+      <button class="btn-ghost" id="btnExamHome">← Back</button>
       <span class="mono">${esc(tab.label.toUpperCase())} EXAM DEBRIEF</span>
     </div>
 
@@ -1190,7 +1302,7 @@ fetch('./data/tracks.json').then(r => r.json()).then(d => {
   if (STATE.activeTab && DATA.tabs.some(t => t.id === STATE.activeTab)) {
     ACTIVE_TAB = STATE.activeTab;
   }
-  renderTabs();
+  initPrefs();
   renderHome();
 });
 </script>
