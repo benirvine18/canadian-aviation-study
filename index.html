@@ -293,6 +293,22 @@
       text-align:center; font-size:11px; color:var(--muted); margin-top:18px;
     }
     .hidden{display:none !important;}
+    .lz h3{font-size:19px;margin:10px 0 8px;line-height:1.25;}
+    .lz p{font-size:14px;line-height:1.6;color:#1e293b;margin:0 0 10px;}
+    .lz-key{background:#fef9c3;border-left:4px solid #ca8a04;border-radius:8px;padding:10px 11px;font-size:14px;font-weight:700;line-height:1.45;margin:10px 0;}
+    .lz-lab{font-family:var(--mono);font-size:10px;font-weight:700;color:var(--muted);margin:14px 0 6px;letter-spacing:.4px;}
+    .lz ul{margin:0;padding-left:18px;font-size:13.5px;line-height:1.55;color:#1e293b;}
+    .lz svg{display:block;}
+    .lz-cut{display:block;width:100%;border:1px solid #cbd5e1;border-radius:8px;box-shadow:0 2px 6px rgba(15,23,42,.12);cursor:zoom-in;}
+    .lz-cap{font-size:11px;color:var(--muted);margin-top:5px;}
+    .lz-sc{background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:10px;padding:11px;font-size:13.5px;line-height:1.45;}
+    .lz-sc button{display:block;width:100%;text-align:left;border:1px solid var(--rule);background:#fff;border-radius:7px;padding:9px 10px;margin-top:7px;font-size:13px;font-family:var(--sans);cursor:pointer;color:var(--ink);}
+    .lz-sc button.ok{background:var(--green-bg);border-color:var(--green);}
+    .lz-sc button.bad{background:var(--red-bg);border-color:var(--red);}
+    #zoom{position:fixed;inset:0;z-index:50;background:rgba(15,23,42,.85);overflow:auto;padding:20px 10px;}
+    #zoom img{width:100%;max-width:900px;display:block;margin:auto;background:#fff;border-radius:6px;}
+    #zoom div{color:#fff;text-align:center;font-size:12px;margin-bottom:8px;}
+
     .app{padding-bottom:calc(96px + env(safe-area-inset-bottom));}
     .bnav{position:fixed;left:0;right:0;bottom:0;z-index:20;background:#fff;border-top:1px solid var(--rule);padding:6px 4px calc(8px + env(safe-area-inset-bottom));}
     .bnav-in{max-width:560px;margin:0 auto;display:flex;}
@@ -362,6 +378,7 @@
 </div>
 <nav class="bnav" aria-label="Main tabs"><div class="bnav-in" id="bnav"></div></nav>
 
+<script src="./lessons.js"></script>
 <script>
 const $ = id => document.getElementById(id);
 const STORE_KEY = 'canavstudy_state_v2';
@@ -490,6 +507,7 @@ function getPackages(trackId = ACTIVE_TAB) {
 }
 
 function getTeachPoints(pkg) {
+  if (LESSONS[pkg.id]) return LESSONS[pkg.id];
   if (pkg.teachPoints && pkg.teachPoints.length) return pkg.teachPoints;
   const fallbackCite = (pkg.citations && pkg.citations[0]) || pkg.code || '';
   if (pkg.bullets && pkg.bullets.length) {
@@ -712,12 +730,14 @@ function renderDaily(){
     const k = c+'|'+it.pkg.id;
     return `<button class="chip ${PREFS.off[k]?'':'on'}" data-topic="${esc(k)}">${isDone(it)?'✓ ':''}${esc(it.pkg.title)}</button>`;}).join('')}</div>`).join('');
   $('page').innerHTML = `<h2 class="pg-title">Daily Study</h2>${hero}
+    <div class="card" style="border-left:4px solid var(--sky)"><div class="lab">SAMPLE EXPANDED LESSONS</div>${Object.keys(LESSONS).map(id=>courseItems('pstar').find(x=>x.pkg.id===id)).filter(Boolean).map(it=>itemRow(it,'Open','With diagrams and manual cutouts')).join('')}</div>
     ${missed.length?`<section class="alert-row"><div><div class="a-lbl">MISSED QUESTIONS</div><div class="a-txt">${missed.length} missed ${missed.length===1?'question':'questions'} to review</div></div><button class="btn-sm" id="dMiss">Review</button></section>`:''}
     <div class="card"><div class="lab">SESSION LENGTH</div><div class="seg">${[5,10,15,20].map(m=>`<button class="${PREFS.minutes===m?'on':''}" data-min="${m}">${m} min</button>`).join('')}</div></div>
     <div class="card"><div class="lab"><span>TODAY’S TOPICS · ${S.available}/${pool.length}</span>${pool.length?'<button id="dToggleAll"></button>':''}</div>
       ${groups || '<div class="empty">No courses in your daily study.</div>'}
       <div class="note">Topics come from the courses you turned on in Courses.</div></div>
     ${S.items.length>1?`<div class="card"><div class="lab">TODAY’S LINEUP</div>${S.items.map((it,i)=>`<div class="row"><div><div class="rt">${i+1}. ${esc(it.pkg.title)}</div><div class="rs">${esc(getTabObj(it.course).label)} · ~${it.pkg.minutes||4} min</div></div></div>`).join('')}</div>`:''}`;
+  bindStudy($('page'),'learn');
   if ($('dStart')) $('dStart').onclick = () => { SESSION = S.items; startSessionItem(0); };
   if ($('dAudio')) $('dAudio').onclick = () => {
     const txt = S.items.map(it => it.pkg.audioScript || getTeachPoints(it.pkg).map(p=>p.title+'. '+p.body).join(' ')).join(' ');
@@ -867,6 +887,33 @@ function renderProgress(){
   if ($('pMiss')) $('pMiss').onclick = () => startSpacedRepReview(missed);
 }
 
+
+function lessonHtml(L, pts, qCount, isLast, pct){
+  return `<div class="panel lz">
+    <div class="panel-top"><span class="cite-chip">${esc(L.citation)}</span><span class="mono">Lesson ${TEACH_IDX+1} of ${pts.length}</span></div>
+    <div class="track"><div class="fill" style="width:${pct}%"></div></div>
+    <h3>${esc(L.title)}</h3>
+    <p>${esc(L.body)}</p>
+    <div class="lz-key">Remember: ${esc(L.key)}</div>
+    <div class="lz-lab">DIAGRAM</div>${L.diagram}
+    <div class="lz-lab">KEY POINTS</div><ul>${L.points.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>
+    <div class="lz-lab">FROM THE MANUAL</div><img class="lz-cut" id="lzCut" src="./media/${L.cut}.png" alt="Highlighted excerpt from ${esc(L.src)}" />
+    <div class="lz-cap">${esc(L.src)} · tap to zoom</div>
+    <div class="lz-lab">WHY IT MATTERS</div><p>${esc(L.why)}</p>
+    <div class="lz-lab">SCENARIO</div><div class="lz-sc" id="lzSc"><b>${esc(L.scen[0])}</b>${L.scen[1].map((o,i)=>`<button data-i="${i}">${'ABC'[i]}. ${esc(o)}</button>`).join('')}</div>
+    <div class="point-nav">
+      <button class="btn-ghost" id="btnPrevPt" ${TEACH_IDX===0?'disabled':''}>← Prev</button>
+      <button class="btn-outline" id="btnSpeakPt" data-idle="🔊 Listen">🔊 Listen</button>
+      ${isLast?`<button class="btn" id="btnStartPkgQuiz">Start ${qCount}-Q Quiz →</button>`:`<button class="btn" id="btnNextPt">Next lesson →</button>`}
+    </div></div>`;
+}
+function bindLesson(L){
+  if (!$('lzCut')) return;
+  $('lzCut').onclick = () => { const z=document.createElement('div'); z.id='zoom'; z.innerHTML=`<div>Tap anywhere to close</div><img src="${$('lzCut').src}">`; z.onclick=()=>z.remove(); document.body.appendChild(z); };
+  const bs=$('lzSc').querySelectorAll('button');
+  bs.forEach(b=>b.onclick=()=>{ const i=+b.dataset.i; bs[L.scen[2]].classList.add('ok'); if(i!==L.scen[2]) b.classList.add('bad'); bs.forEach(x=>x.disabled=true); });
+}
+
 /* ==================== STEP 1: TEACH POINTS ==================== */
 function openTeachPackage(pkg) {
   CUR_PKG = pkg;
@@ -885,7 +932,9 @@ function renderTeach() {
   const pct = pts.length ? Math.round(((TEACH_IDX + 1) / pts.length) * 100) : 100;
 
   let bodyHtml = '';
-  if (TEACH_MODE === 'cards') {
+  if (LESSONS[pkg.id]) {
+    bodyHtml = lessonHtml(pt, pts, qCount, isLast, pct);
+  } else if (TEACH_MODE === 'cards') {
     bodyHtml = `
       <div class="panel">
         <div class="panel-top">
@@ -928,7 +977,7 @@ function renderTeach() {
   $('viewTeach').innerHTML = `
     <div class="view-bar">
       <button class="btn-ghost" id="btnBackHome">← Back</button>
-      <div class="mode-switch">
+      <div class="mode-switch ${LESSONS[pkg.id]?'hidden':''}">
         <button class="mode-btn ${TEACH_MODE === 'cards' ? 'on' : ''}" id="modeCards">Cards</button>
         <button class="mode-btn ${TEACH_MODE === 'sheet' ? 'on' : ''}" id="modeSheet">All Points</button>
       </div>
@@ -948,13 +997,14 @@ function renderTeach() {
   `;
 
   $('btnBackHome').onclick = () => { renderHome(); showView('viewHome'); };
+  bindLesson(pt);
   $('bmBtn').onclick = () => { const k=ACTIVE_TAB+'|'+pkg.id; if(PREFS.bookmarks[k]) delete PREFS.bookmarks[k]; else PREFS.bookmarks[k]=1; savePrefs(); renderTeach(); };
   $('modeCards').onclick = () => { TEACH_MODE = 'cards'; renderTeach(); };
   $('modeSheet').onclick = () => { TEACH_MODE = 'sheet'; renderTeach(); };
   $('jumpQuiz').onclick = () => startPackageQuiz(pkg);
 
-  if ($('btnPrevPt')) $('btnPrevPt').onclick = () => { stopSpeech(); TEACH_IDX = Math.max(0, TEACH_IDX - 1); renderTeach(); };
-  if ($('btnNextPt')) $('btnNextPt').onclick = () => { stopSpeech(); TEACH_IDX = Math.min(pts.length - 1, TEACH_IDX + 1); renderTeach(); };
+  if ($('btnPrevPt')) $('btnPrevPt').onclick = () => { stopSpeech(); TEACH_IDX = Math.max(0, TEACH_IDX - 1); renderTeach(); window.scrollTo(0,0); };
+  if ($('btnNextPt')) $('btnNextPt').onclick = () => { stopSpeech(); TEACH_IDX = Math.min(pts.length - 1, TEACH_IDX + 1); renderTeach(); window.scrollTo(0,0); };
   if ($('btnSpeakPt')) $('btnSpeakPt').onclick = () => speakText(`${pt.title}. ${pt.body}`, $('btnSpeakPt'));
   if ($('btnSpeakAll')) $('btnSpeakAll').onclick = () => {
     const full = pts.map((x, i) => `Point ${i + 1}, ${x.title}. ${x.body}`).join(' ');
